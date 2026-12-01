@@ -282,6 +282,10 @@
     overflow-x: auto;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
+    /* 右缘渐隐：7 项在窄屏放不下，靠横滑访问；
+       没有这个提示，被切掉的尾部看起来就像坏了 */
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   }
 
   .rail-item {

@@ -27,7 +27,7 @@ const figures: Figure[] = [
     <h2 class="section-title">我的阅读账本</h2>
     <p class="rd-asof">
       <span class="rd-asof-dot"></span>
-      <span>数据快照 · 统计截至 <span class="rd-asof-date">{AS_OF_SHORT}</span> ／ 每天还在读</span>
+      <span>数据快照 · 统计截至 <span class="rd-asof-date">{AS_OF_SHORT}</span></span>
     </p>
   </div>
 
@@ -40,16 +40,14 @@ const figures: Figure[] = [
           <span class="rd-figure-label">{f.label}</span>
         </div>
       ))}
-      <p class="rd-figures-note">数据来自微信读书官方统计（2019–2026），不是估算。</p>
+      <p class="rd-figures-note">数据来自微信读书官方统计（2019–2026）。</p>
     </div>
 
     <!-- 右：分类条形图，可悬停 / 键盘聚焦读数 -->
     <div class="rd-chart">
       <div class="rd-chart-head">
         <h3 class="rd-chart-title">这 {F.totalHours} 小时读了什么</h3>
-        <span class="rd-chart-read" data-chart-read data-idle="把指针移到分类条上，看它占了多少">
-          把指针移到分类条上，看它占了多少
-        </span>
+        <span class="rd-chart-read" data-chart-read data-idle=""></span>
       </div>
 
       <ul class="rd-bars" data-bars>

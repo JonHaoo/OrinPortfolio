@@ -107,7 +107,6 @@ function phSegs(text: string): string[] {
                   <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
                 提示词全文
-                <span class="pk-hint">【】内为填空位，复制后替换</span>
               </summary>
               <pre class="pk-pre">{phSegs(p.text).map((seg) => seg.startsWith('【') ? <span class="pk-ph">{seg}</span> : seg)}</pre>
             </details>
@@ -126,7 +125,7 @@ function phSegs(text: string): string[] {
         </svg>
         返回作品集
       </a>
-      <span class="doc-end-note">提示词库 · 持续收集修订 · 长对话类提示词建议配合多轮对话模型使用</span>
+      <span class="doc-end-note">提示词库 · 持续收集修订</span>
     </div>
   </div>
 </Layout>

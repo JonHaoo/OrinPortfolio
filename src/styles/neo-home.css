@@ -89,6 +89,9 @@
 .hero-title-marker {
   background: var(--c1);
   color: #fff;
+  /* 父级 .hero-title 的 0.6px 墨描边会被这里的白字继承，
+     Chromium 在「白填充 + 深色描边」上渲染出错位断层，必须清掉 */
+  -webkit-text-stroke: 0;
   border: var(--bd) solid var(--ink);
   box-shadow: 9px 9px 0 var(--shadow);
   padding: 0 16px 6px;
@@ -153,16 +156,6 @@
 .btn-secondary:active {
   transform: translate(7px, 7px);
   box-shadow: 0 0 0 var(--shadow);
-}
-
-.hero-trust { color: var(--ink); font-size: 14px; }
-
-.trust-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--c3);
-  border: 2px solid var(--ink);
 }
 
 /* Hero 相框：反向旋转 + 更硬的阴影，和标题块形成对角张力 */

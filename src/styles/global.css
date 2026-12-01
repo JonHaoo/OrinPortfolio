@@ -420,34 +420,6 @@ a { color: inherit; text-decoration: none; }
 .btn-secondary:hover { box-shadow: 9px 9px 0 0 var(--shadow-color); }
 .btn-secondary:active { transform: translate(6px, 6px); box-shadow: none; }
 
-.hero-trust {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 15px;
-  font-weight: 500;
-  color: #141414;
-}
-
-.trust-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 6px;
-  background: var(--green-dot);
-}
-
-/* P3-1：状态语义脉冲（MOTION_GUIDE §2.5）——"开放合作·可联系"的生命体征，
-   全站唯一新增 ambient 循环；reduced-motion 下静止 */
-@media (prefers-reduced-motion: no-preference) {
-  .trust-dot {
-    animation: trust-pulse 2.4s var(--ease-slide) infinite;
-  }
-  @keyframes trust-pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.6; }
-  }
-}
-
 .hero-right {
   position: relative;
   width: 480px;
@@ -606,7 +578,6 @@ body.hero-3d-mode .hero-mode-toggle {
   .hero-title-marker,
   .hero-sub,
   .hero-cta-row,
-  .hero-trust,
   .hero-image-card,
   .hero-status-badge,
   .hero-sparkle {
@@ -632,7 +603,6 @@ body.hero-3d-mode .hero-mode-toggle {
   /* ④ 副文案与 CTA 行：依次抬升淡入 */
   .hero-sub { animation-delay: 160ms; }
   .hero-cta-row { animation-delay: 220ms; }
-  .hero-trust { animation-delay: 280ms; }
 
   /* ⑤ 插画卡：拍上去（旋转归位 + 阴影生长用 scale 表达） */
   .hero-image-card {
@@ -1543,12 +1513,6 @@ body.hero-3d-mode .hero-mode-toggle {
 }
 
 .pk-details[open] .pk-summary svg { transform: rotate(180deg); }
-
-.pk-hint {
-  font-size: 12px;
-  font-weight: 500;
-  opacity: 0.6;
-}
 
 /* 提示词全文：黑底代码块（同 doc-pre 语言） */
 .pk-pre {

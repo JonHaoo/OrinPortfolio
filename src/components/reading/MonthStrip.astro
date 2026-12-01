@@ -20,7 +20,7 @@ const fmt = (v: number) => (v >= 10 ? v.toFixed(0) : v.toFixed(1));
   {months.map((m) => (
     <div
       class={`mcol${m.hot ? ' hot' : ''}${m.future ? ' future' : ''}`}
-      data-tip={m.future ? `<b>12 月</b> · 尚未到来` : `<b>${m.m} 月</b> · ${m.hours}h${m.hot ? ' · 加速段' : ''}`}
+      data-tip={m.future ? `<b>12 月</b> · 尚未到来` : `<b>${m.m} 月</b> · ${m.hours}h`}
     >
       <span class="mnum">{m.future ? '—' : `${fmt(m.hours)}`}</span>
       <span class="mbar" style={`--h:${m.h}px`}></span>

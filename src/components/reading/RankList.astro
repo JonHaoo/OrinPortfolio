@@ -66,20 +66,14 @@ const rows = books.map((b) => ({ ...b, w: (b.hours / max) * 100 }));
   {audio && (
     <div class="rk-audio" data-tip={`<b>听书记录</b> · ${audio.hours}h · 专辑已下架，原始标题不可得`}>
       <span class="rk-rank">—</span>
-      <span class="rk-audio-note">
-        另有一条 <b>{audio.hours}h</b> 的记录属于一张<b>已下架的听书专辑</b>——
-        原始书名已不可得。它是真实档案的一部分，如实列出，不计入书籍榜。
-      </span>
+      <span class="rk-audio-note">已下架听书专辑 · 原始书名不可得</span>
       <span class="rk-hours">{audio.hours}h</span>
     </div>
   )}
 </div>
 
-<p class="rk-note">
-  <b>口径说明：</b>按在架累计阅读时长排序；微信读书不提供按书笔记数，
-  无法按笔记数另排（笔记数为全账号合计 4370 条）。前九名无一册小说——
-  两本心理学教科书（津巴多、社会性动物）整本啃完，是科班底子的证据。
-</p>
+
+
 
 <style>
   .rdx-ranklist {

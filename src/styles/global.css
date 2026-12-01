@@ -802,11 +802,6 @@ body.hero-3d-mode .hero-mode-toggle {
   transition: color var(--dur-base) var(--ease-slide);
 }
 
-.section-sub {
-  font-size: 18px;
-  color: var(--ink);
-  transition: color var(--dur-base) var(--ease-slide);
-}
 
 .chip {
   padding: 4px 12px;
@@ -871,10 +866,6 @@ body.hero-3d-mode .hero-mode-toggle {
   color: var(--yellow);
 }
 
-.footer-sub {
-  font-size: 17px;
-  color: #FFF5E6;
-}
 
 .footer-contacts {
   display: flex;
@@ -1688,13 +1679,11 @@ body.hero-3d-mode .hero-mode-toggle {
   /* 区块通用：边距收紧、字号降档 */
   .works, .about, .stats { padding: 64px 20px; gap: 36px; }
   .section-title { font-size: 36px; }
-  .section-sub { font-size: 15px; }
 
   /* 页脚：纵排 + 字号降档 */
   .site-footer { padding: 56px 20px 32px; gap: 36px; }
   .footer-top { flex-direction: column; gap: 40px; }
   .footer-headline { font-size: 34px; }
-  .footer-sub { font-size: 15px; }
   .footer-links { gap: 40px; }
   .footer-mail-btn { padding: 14px 20px; }
   .footer-mail-btn .mail-text { font-size: 15px; }
@@ -1714,35 +1703,8 @@ body.hero-3d-mode .hero-mode-toggle {
 .reading .section-tag { background: var(--pink); }
 
 /* 数据截止日期小字样：虚线贴纸，说明这是持续更新的快照 */
-.rd-asof {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  align-self: flex-start;
-  max-width: 100%;
-  padding: 7px 12px;
-  border: 2px dashed var(--card-line);
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1.6;
-  color: var(--ink);
-  transition: color var(--dur-base) var(--ease-slide), border-color var(--dur-base) var(--ease-slide);
-}
 
-.rd-asof-dot {
-  width: 9px;
-  height: 9px;
-  flex-shrink: 0;
-  background: var(--green);
-  border: 2px solid var(--card-line);
-  transition: border-color var(--dur-base) var(--ease-slide);
-}
 
-.rd-asof-date {
-  font-family: var(--font-latin);
-  font-size: 12px;
-}
 
 .rd-bars {
   display: flex;
@@ -1788,16 +1750,7 @@ body.hero-3d-mode .hero-mode-toggle {
   white-space: nowrap;
 }
 
-.rd-persona {
-  font-size: 17px;
-  line-height: 1.8;
-  font-weight: 700;
-  color: #FFF5E6;
-}
 
-.rd-persona .hl {
-  color: var(--yellow);
-}
 
 .rd-link-btn {
   display: inline-flex;
@@ -1848,8 +1801,6 @@ body.hero-3d-mode .hero-mode-toggle {
 @media (max-width: 1023px) {
   /* 截止日期小字样：移动端降档、允许换行，避免长句撑出横向滚动 */
   .reading .section-header { gap: 12px; }
-  .rd-asof { font-size: 12px; gap: 8px; padding: 6px 10px; }
-  .rd-asof-date { font-size: 11px; }
   .doc-hero-chip { max-width: 100%; }
 
   /* 首页阅读区：边距收紧、横幅纵排 */

@@ -88,7 +88,6 @@ const stages = [
             index="02"
             latin="THE JOURNEY"
             title="阅读轨迹"
-            kicker="从 2019 年注册到 2026 年进行中：一条真实的八年曲线——觉醒、登顶、稳态，以及每一天、每个小时的刻度。"
           />
 
           <div class="rdx-block">
@@ -99,19 +98,11 @@ const stages = [
           <div class="rdx-block">
             <h3 class="blk-title">2026 · 逐月<span class="blk-lat">MONTHLY</span></h3>
             <MonthStrip />
-            <p class="blk-note">
-              8–10 月明显加速（29.2 / 25.2 / 28.9 小时），日均一度接近 2024 年峰值水平；
-              年初 1–2 月的低谷拖低了全年日均（同比 −25.3%）。12 月尚未到来，如实留空。
-            </p>
           </div>
 
           <div class="rdx-block">
             <h3 class="blk-title">逐日热力图<span class="blk-lat">DAILY GRID</span></h3>
             <DayHeatmap />
-            <p class="blk-note">
-              微信读书仅提供 2026 年逐日数据——这张热力图全部为真实记录，
-              其他年份不伪造。悬停任意格子可查看当日阅读时长。
-            </p>
           </div>
 
           <div class="rdx-block">
@@ -126,7 +117,6 @@ const stages = [
             index="03"
             latin="THE MIND"
             title="阅读的心智版图"
-            kicker="读什么、反复读谁、在哪类书上停留最久——分类版图、作者偏好与时长榜单，全部可交互。"
           />
 
           <div class="rdx-block">
@@ -138,18 +128,10 @@ const stages = [
             <div class="rdx-block blk-authors">
               <h3 class="blk-title">作者偏好<span class="blk-lat">AUTHORS</span></h3>
               <AuthorBars />
-              <p class="blk-note">
-                认准了就读完：赫拉利 3 本 30.7h，清崎 / 梁永安 / 史铁生 / 余华各 4 本——
-                合计涉猎 277 位作者，这是时长前十。
-              </p>
             </div>
             <div class="rdx-block blk-pubs">
               <h3 class="blk-title">出版社偏好<span class="blk-lat">PUBLISHERS</span></h3>
               <PublisherBars />
-              <p class="blk-note">
-                中信 36 本、机工 23 本、北京联合 16 本——主流商业成长系出版社，
-                与分类结构完全一致。
-              </p>
             </div>
           </div>
 
@@ -165,7 +147,6 @@ const stages = [
             index="04"
             latin="THE PERSON"
             title="数字背后的人"
-            kicker="档案的最后，把镜头转向人：可证明的事实、可讨论的推断，与一段自述——三层分开标注。"
           />
 
           <div class="rdx-block">
@@ -180,10 +161,6 @@ const stages = [
           <div class="rdx-block">
             <h3 class="blk-title">读书之最<span class="blk-lat">THE BESTS</span></h3>
             <BestsGrid />
-            <p class="blk-note">
-              微信读书官方颁发的 12 个「读书之最」标签——
-              其中「第一本阅读」是《HTML5+CSS3 网站设计基础教程》：这份档案始于一本前端教程。
-            </p>
           </div>
 
           <div class="rdx-block">
@@ -192,19 +169,8 @@ const stages = [
           </div>
         </section>
 
-        <!-- ===== COLOPHON 尾声 ===== -->
+        <!-- ===== COLOPHON 尾声：只留返回入口 ===== -->
         <section id="colophon" data-stage="colophon" class="rdx-colophon">
-          <div class="cl-head">
-            <span class="cl-lat">COLOPHON</span>
-            <h2 class="cl-title">档案说明</h2>
-          </div>
-          <dl class="cl-list">
-            <div><dt>数据来源</dt><dd>微信读书 Agent API（/shelf/sync + /readdata/detail overall + annually 2026），由 weread-data/export_site_data.py 加工为站点数据文件</dd></div>
-            <div><dt>快照日期</dt><dd>{W.asOf}——每天仍在阅读，时长、书目与笔记持续变化；本页为该时点的静态快照</dd></div>
-            <div><dt>已知缺失</dt><dd>逐年分类分布、2022–2025 逐日数据、按书笔记数、1 条已下架听书专辑的书名——缺失之处如实标注为空，不伪造</dd></div>
-            <div><dt>口径备注</dt><dd>类型分布为官方时长权重；「最近读完」为书架在架标记口径；2026 为进行中年度，不与完整年度直接比较</dd></div>
-            <div><dt>关于推断</dt><dd>画像分析基于数据模式的推断，非人格测评；阅读行为不等于能力或经历的证明</dd></div>
-          </dl>
           <div class="cl-actions">
             <a class="btn wf-link-btn doc-back-btn" href={BASE_URL}>
               <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -212,7 +178,6 @@ const stages = [
               </svg>
               返回作品集
             </a>
-            <span class="cl-end-note">READING ARCHIVE v2.0 · EDITORIAL DATA STORYTELLING · BUILT WITH ASTRO / GSAP / LENIS</span>
           </div>
         </section>
       </div>
@@ -270,15 +235,6 @@ const stages = [
     transition: color var(--dur-base) var(--ease-slide);
   }
 
-  .blk-note {
-    margin: 16px 0 0;
-    font-size: 13.5px;
-    line-height: 1.8;
-    font-weight: 500;
-    color: var(--ink);
-    opacity: 0.75;
-    transition: color var(--dur-base) var(--ease-slide);
-  }
 
   /* 作者 / 出版社：不对称双栏 */
   .rdx-prefs {
@@ -294,63 +250,12 @@ const stages = [
     border-top: 3px solid var(--ink);
   }
 
-  .cl-head {
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-    margin-bottom: 26px;
-  }
 
-  .cl-lat {
-    padding: 4px 10px;
-    background: var(--ink);
-    color: var(--on-ink);
-    font-family: var(--font-data);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    transition: background-color var(--dur-base) var(--ease-slide),
-                color var(--dur-base) var(--ease-slide);
-  }
 
-  .cl-title {
-    font-family: var(--font-display);
-    font-size: 34px;
-    font-weight: 400;
-    color: var(--ink);
-    transition: color var(--dur-base) var(--ease-slide);
-  }
 
-  .cl-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    max-width: 860px;
-  }
 
-  .cl-list > div {
-    display: grid;
-    grid-template-columns: 120px 1fr;
-    gap: 18px;
-    padding: 13px 0;
-    border-bottom: 1.5px dashed var(--rd-line);
-  }
 
-  .cl-list dt {
-    font-size: 13px;
-    font-weight: 900;
-    color: var(--ink);
-    transition: color var(--dur-base) var(--ease-slide);
-  }
 
-  .cl-list dd {
-    font-size: 13.5px;
-    line-height: 1.75;
-    font-weight: 500;
-    color: var(--ink);
-    opacity: 0.8;
-    transition: color var(--dur-base) var(--ease-slide);
-  }
 
   .cl-actions {
     display: flex;
@@ -360,17 +265,8 @@ const stages = [
     margin-top: 34px;
   }
 
-  .cl-end-note {
-    font-family: var(--font-data);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    transition: color var(--dur-base) var(--ease-slide);
-  }
 
   @media (max-width: 1023px) {
     .rdx-prefs { grid-template-columns: 1fr; gap: 40px; }
-    .cl-list > div { grid-template-columns: 92px 1fr; }
   }
 </style>

@@ -40,11 +40,8 @@ const label = (h: number) => (h % 3 === 0 ? String(h).padStart(2, '0') : '');
   ))}
 </div>
 
-<p class="h-caption">
-  按全部阅读记录的 24 小时聚合：<b>两个真实高峰</b>——午后 14 点与凌晨 3 点，
-  深夜 2–3 点同样是主力时段；微信读书官方判定「偏好夜晚阅读」。夜晚读大部头，
-  午后啃方法论，凌晨留给最容易沉浸的那本。
-</p>
+
+
 
 <style>
   .rdx-hourchart {
@@ -104,17 +101,7 @@ const label = (h: number) => (h % 3 === 0 ? String(h).padStart(2, '0') : '');
 
   .peak .hlab, .second .hlab { color: var(--ink); }
 
-  .h-caption {
-    margin: 16px 0 0;
-    font-size: 14px;
-    line-height: 1.8;
-    font-weight: 500;
-    color: var(--ink);
-    opacity: 0.78;
-    transition: color var(--dur-base) var(--ease-slide);
-  }
 
-  .h-caption b { font-weight: 700; opacity: 1; }
 
   @media (max-width: 1023px) {
     .htag { font-size: 9px; padding: 0 4px; }

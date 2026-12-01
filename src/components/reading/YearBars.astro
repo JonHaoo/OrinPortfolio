@@ -21,7 +21,7 @@ const cols = W.years.map((y, i) => {
 
 const fmtHours = (v: number) => (v >= 100 ? v.toFixed(0) : v > 0 ? v.toFixed(1) : '0');
 const tag = (year: number): string | null =>
-  year === 2022 ? '觉醒' : year === 2024 ? '峰值' : year === 2026 ? '进行中' : null;
+  year === 2024 ? '峰值' : year === 2026 ? '进行中' : null;
 ---
 
 <div
@@ -32,7 +32,7 @@ const tag = (year: number): string | null =>
   {cols.map((c) => (
     <div
       class={`ycol${c.ongoing ? ' ongoing' : ''}${c.hours <= 1 ? ' flat' : ''}${c.year === 2024 ? ' peak' : ''}`}
-      data-tip={`<b>${c.year}</b> · ${c.hours}h${c.ongoing ? '（1–11 月，进行中）' : c.delta ? ` · 较上年 ${c.delta}` : ''}${c.year === 2024 ? ' · 峰值，日均近 1 小时' : ''}${c.year === 2022 ? ' · 从这里开始认真读' : ''}`}
+      data-tip={`<b>${c.year}</b> · ${c.hours}h${c.ongoing ? '（1–11 月，进行中）' : c.delta ? ` · 较上年 ${c.delta}` : ''}`}
     >
       <span class="ytag-slot">{tag(c.year) && <span class="ytag">{tag(c.year)}</span>}</span>
       <span class="ynum">{c.hours > 0 ? `${fmtHours(c.hours)}h` : '0'}</span>
@@ -42,17 +42,7 @@ const tag = (year: number): string | null =>
   ))}
 </div>
 
-<div class="y-notes" aria-hidden="true">
-  <span class="yn">注册后的三年，几乎没有打开过</span>
-  <span class="yn">2022 觉醒年</span>
-  <span class="yn">2024 峰值 · 日均近 1h</span>
-  <span class="yn">此后稳定在 300h 量级</span>
-</div>
 
-<p class="y-caption">
-  从 2019 年注册到 2026 年，这条轨迹和「从迷茫到系统化自我提升」的节奏完全同步；
-  <b>2026 为 1–11 月进行中数据</b>，8–10 月明显加速，不与完整年度做无条件比较。单位：小时/年。
-</p>
 
 <style>
   .rdx-yearchart {
@@ -135,45 +125,9 @@ const tag = (year: number): string | null =>
 
   .ongoing .ylab, .peak .ylab { color: var(--ink); }
 
-  /* 图下注释带 */
-  .y-notes {
-    display: flex;
-    padding: 10px 8px 0;
-    gap: 10px;
-  }
-
-  .yn {
-    flex: 1;
-    min-width: 0;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1.5;
-    color: var(--muted);
-    transition: color var(--dur-base) var(--ease-slide);
-  }
-
-  .yn:nth-child(1) { flex: 3; }
-  .yn:nth-child(2) { flex: 2; }
-  .yn:nth-child(3) { flex: 3; }
-  .yn:nth-child(4) { flex: 3; }
-
-  .y-caption {
-    margin: 18px 0 0;
-    font-size: 14px;
-    line-height: 1.8;
-    font-weight: 500;
-    color: var(--ink);
-    opacity: 0.78;
-    transition: color var(--dur-base) var(--ease-slide);
-  }
-
-  .y-caption b { font-weight: 700; color: var(--ink); opacity: 1; }
-
   @media (max-width: 1023px) {
     .ynum { font-size: 11px; }
     .ylab { font-size: 11px; }
     .ytag { font-size: 10px; padding: 1px 5px; }
-    .y-notes { flex-direction: column; gap: 4px; padding: 8px 4px 0; }
-    .yn { flex: none !important; }
   }
 </style>

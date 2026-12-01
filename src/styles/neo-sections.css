@@ -135,15 +135,6 @@
   color: var(--ink);
 }
 
-.section-sub {
-  grid-area: sub;
-  max-width: 76ch;
-  font-size: 15.5px;
-  line-height: 1.8;
-  color: var(--ink);
-  opacity: 0.72;
-  text-wrap: pretty;
-}
 
 .section-meta {
   grid-area: meta;
@@ -1209,36 +1200,8 @@
   align-items: start;
 }
 
-.reading .rd-asof {
-  grid-area: asof;
-  justify-self: end;
-  align-self: start;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  max-width: none;
-  margin: 0;
-  padding: 6px 0 0;
-  white-space: nowrap;
-  border: none;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 1.7;
-  color: var(--ink);
-  opacity: 0.64;
-}
 
-.rd-asof-dot {
-  width: 7px;
-  height: 7px;
-  flex: none;
-  background: var(--c2);
-  border: 1.5px solid var(--ink);
-}
 
-.rd-asof-date { font-size: 10.5px; }
 
 .rd-board {
   display: grid;
@@ -1297,15 +1260,6 @@
   transform: rotate(45deg) translateY(-1px);
 }
 
-.rd-figures-note {
-  margin: 16px 0 0;
-  font-family: var(--mono);
-  font-size: 10px;
-  line-height: 1.7;
-  letter-spacing: 0.02em;
-  color: var(--ink);
-  opacity: 0.62;
-}
 
 /* ---- 右：条形图 ---- */
 .rd-chart {
@@ -1452,22 +1406,7 @@ html.rv-ready .rd-chart.rv:not(.rv-in) .rd-bar { transform: scaleX(0); }
   border-top: 2px solid var(--ink);
 }
 
-.rd-persona {
-  max-width: 46ch;
-  font-size: 14.5px;
-  line-height: 1.85;
-  color: var(--ink);
-  opacity: 0.84;
-  text-wrap: pretty;
-}
 
-.rd-persona .hl {
-  background: var(--c2);
-  color: #0a0a0a;
-  padding: 0 5px;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
 
 .rd-link-btn {
   display: inline-flex;
@@ -1509,12 +1448,6 @@ html.rv-ready .rd-chart.rv:not(.rv-in) .rd-bar { transform: scaleX(0); }
   row-gap: 12px;
 }
 
-.workflow-teaser .section-sub {
-  align-self: end;
-  padding-bottom: 4px;
-  font-size: 14.5px;
-  opacity: 0.72;
-}
 
 .workflow-teaser .section-meta {
   align-self: end;
@@ -1832,7 +1765,6 @@ html.rv-ready .rd-chart.rv:not(.rv-in) .rd-bar { transform: scaleX(0); }
 
   .section-tag::before { font-size: 32px; }
   .section-title { font-size: clamp(28px, 7.6vw, 38px); }
-  .section-sub { font-size: 14.5px; }
 
   .section-meta {
     justify-self: start;
@@ -1848,11 +1780,6 @@ html.rv-ready .rd-chart.rv:not(.rv-in) .rd-bar { transform: scaleX(0); }
       'asof asof';
   }
 
-  .reading .rd-asof {
-    justify-self: start;
-    max-width: none;
-    padding-top: 0;
-  }
 
   /* 方法论：说明回到标题下方 */
   .workflow-teaser .section-header {
@@ -1863,7 +1790,6 @@ html.rv-ready .rd-chart.rv:not(.rv-in) .rd-bar { transform: scaleX(0); }
       'meta meta';
   }
 
-  .workflow-teaser .section-sub { padding-bottom: 0; }
   .workflow-teaser .section-meta { padding-top: 0; }
 
   /* 作品：索引在上，面板在下 */
@@ -1932,7 +1858,6 @@ html.rv-ready .rd-chart.rv:not(.rv-in) .rd-bar { transform: scaleX(0); }
   .rd-chart-head { flex-direction: column; align-items: flex-start; gap: 6px; }
   .rd-chart-read { text-align: left; }
   .rd-chart-foot { flex-direction: column; align-items: flex-start; gap: 18px; }
-  .rd-persona { font-size: 14px; }
 
   /* 方法论：折页改上下排列 */
   .wf-deck {

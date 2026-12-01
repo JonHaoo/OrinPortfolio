@@ -55,7 +55,7 @@ function catColor(name: string): string {
 
   {catRows.map((c, i) => (
     <details class="cb-row" data-cat={i} role="listitem">
-      <summary class="cb-summary" data-tip={`<b>${c.name}</b> · 总体 ${c.hours}h / ${c.books} 本（占 ${c.share}%）；2026 ${c.hours2026}h / ${c.books2026} 本（占 ${c.share26}%）`}>
+      <summary class="cb-summary">
         <span class="cb-cat"><i class="cc" style={`background:${catColor(c.name)}`}></i>{c.name}</span>
         <span class="cb-bars">
           <span class="bar-track">
@@ -102,12 +102,8 @@ function catColor(name: string): string {
   ))}
 </div>
 
-<p class="cb-note">
-  <b>口径说明：</b>上方为微信读书官方「偏好分类」时长权重的两个真实口径——
-  总体（2019–2026）与 2026（进行中）。微信读书不提供逐年分类数据，
-  故不虚构逐年趋势；能真实看到的是：<b class="up-t">计算机从 3% 升至 13%</b>（转型弹药），
-  <b class="down-t">经济理财从 16% 降至 8%</b>。历史类 2026 年尚无时长记录。
-</p>
+
+
 
 <style>
   .rdx-catbars {

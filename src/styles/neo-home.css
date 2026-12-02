@@ -305,8 +305,6 @@ body.hero-3d-mode .hero-mode-toggle {
   color: var(--c2);
 }
 
-.footer-sub { color: #EFE9DA; }
-
 .footer-mail-btn {
   background: var(--c2);
   color: #0A0A0A;
@@ -399,20 +397,7 @@ body.hero-3d-mode .hero-mode-toggle {
    于是浅字压亮底。用不随主题变化的 #0A0A0A 锁死。 */
 :root[data-theme='dark'] .hero-sub strong,
 :root[data-theme='dark'] .hero-status-badge,
-:root[data-theme='dark'] .about-quote-banner,
-:root[data-theme='dark'] .about-quote-text,
-:root[data-theme='dark'] .about-quote-by,
 :root[data-theme='dark'] .marquee:not(.marquee--violet) .marquee-track span,
-:root[data-theme='dark'] .project-cover,
-:root[data-theme='dark'] .stat-yellow,
-:root[data-theme='dark'] .stat-pink,
-:root[data-theme='dark'] .stat-blue,
-:root[data-theme='dark'] .stat-green,
-:root[data-theme='dark'] .soft-tag,
-:root[data-theme='dark'] .wf-chip-yellow,
-:root[data-theme='dark'] .wf-chip-pink,
-:root[data-theme='dark'] .wf-chip-blue,
-:root[data-theme='dark'] .wf-chip-green,
 :root[data-theme='dark'] .footer-mail-btn {
   color: #0A0A0A;
 }

@@ -9,9 +9,6 @@
  */
 import raw from './weread.json';
 
-export const AS_OF = raw.asOf;
-export const AS_OF_SHORT = raw.asOf.replace(/-/g, '.');
-
 const growthSharePct = Math.round(
   (raw.cats
     .filter((c) => ['个人成长', '心理', '经济理财'].includes(c.name))
@@ -66,4 +63,3 @@ export const CATEGORY_DISTRIBUTION: CategoryDatum[] = raw.cats.map((c, i, arr) =
 
 /** 阅读档案页完整数据（/reading/ 专用） */
 export const WEREAD = raw;
-export type WereadSnapshot = typeof raw;

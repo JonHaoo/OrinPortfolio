@@ -211,5 +211,3 @@ export const workCases: WorkCase[] = [
     ],
   },
 ];
-
-export const caseBySlug = new Map(workCases.map((c) => [c.slug, c]));

@@ -14,7 +14,7 @@
 
 - 首页：Hero / 作品 / 关于我 / 底气 / 阅读账本 / 方法论 / 页脚
 - 独立页面：`/reading/` 阅读档案（编辑式数据叙事：四叙事阶段 / 逐日热力图 / 双口径分类对比 / 交互式图表）、`/workflow/` 研发工作流规范、`/design-sop/` 设计 SOP、`/prompts/` 提示词库（个人常用 Prompt 六类整理，一键复制 + 分类筛选）
-- 阅读数据管线：`weread-data/export_site_data.py` 把微信读书 Agent API 原始快照加工为 `src/data/weread.json`（站点唯一数据源，更新数据只需重跑脚本）
+- 阅读数据管线：`src/data/weread.json` 是站点唯一数据源；它由仓库同级的 `weread-data/export_site_data.py` 从微信读书 Agent API 原始快照加工而来（更新数据只需重跑脚本）
 - 明暗主题切换（右上角开关，localStorage 持久化）
 - 访问统计（自有轻量埋点：PV / 停留 / 点击 / 滚动 → EdgeOne 边缘函数 + KV，见 `docs/analytics/`）
 - 1440px 设计稿等比缩放渲染；≤1023px 切流式布局
@@ -54,13 +54,14 @@ npm run preview  # 本地预览构建产物
 
 ## 文档索引
 
-- `docs/analytics/DEPLOY.md` — 访问监控：EdgeOne 部署 / KV 绑定 / 看板使用- `docs/design/DESIGN_CONFIG.md` — 视觉风格、体验模式、动效强度、响应式策略
+- `docs/analytics/DEPLOY.md` — 访问监控：EdgeOne 部署 / KV 绑定 / 看板使用
+- `docs/design/DESIGN_CONFIG.md` — 视觉风格、体验模式、动效强度、响应式策略
 - `docs/design/MOTION_GUIDE.md` — 动效规范
 - `docs/design/VISUAL_BENCHMARK.md` — 视觉验收基准
 
 ## 说明
 
 - 页面内容基于真实经历整理，项目与数据均为可核实信息；文案在 `src/components/` 与 `src/pages/` 中调整。
-- 阅读数据为快照：原始 JSON 由微信读书 Agent API 抓取（`weread-data/`），`export_site_data.py` 加工为 `src/data/weread.json`，`src/data/reading.ts` 只做视图层派生——更新时重跑脚本，首页与档案页自动同步。
+- 阅读数据为快照：原始 JSON 由微信读书 Agent API 抓取（仓库同级 `weread-data/`），`export_site_data.py` 加工为 `src/data/weread.json`，`src/data/reading.ts` 只做视图层派生——更新时重跑脚本，首页与档案页自动同步。
 
 > AI生成

@@ -136,21 +136,6 @@
 }
 
 
-.section-meta {
-  grid-area: meta;
-  align-self: start;
-  justify-self: end;
-  padding-top: 8px;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  line-height: 1.6;
-  color: var(--ink);
-  opacity: 0.62;
-  white-space: nowrap;
-}
-
 /* 原站每节都挂了 scroll-driven 揭示（from opacity 0 / clip-path 100%），
    区块在视口外时会整块消失（长截图 / 打印 / 分享图）。首页统一交给 .rv */
 :is(.about, .works, .stats, .reading, .workflow-teaser) .section-header,
@@ -1449,11 +1434,6 @@ html.rv-ready .rd-chart.rv:not(.rv-in) .rd-bar { transform: scaleX(0); }
 }
 
 
-.workflow-teaser .section-meta {
-  align-self: end;
-  padding-top: 0;
-}
-
 .wf-deck {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1766,12 +1746,6 @@ html.rv-ready .rd-chart.rv:not(.rv-in) .rd-bar { transform: scaleX(0); }
   .section-tag::before { font-size: 32px; }
   .section-title { font-size: clamp(28px, 7.6vw, 38px); }
 
-  .section-meta {
-    justify-self: start;
-    padding-top: 0;
-    font-size: 10px;
-  }
-
   /* 阅读区：快照移到标题下方 */
   .reading .section-header {
     grid-template-columns: var(--gutter) minmax(0, 1fr);
@@ -1789,8 +1763,6 @@ html.rv-ready .rd-chart.rv:not(.rv-in) .rd-bar { transform: scaleX(0); }
       'sub sub'
       'meta meta';
   }
-
-  .workflow-teaser .section-meta { padding-top: 0; }
 
   /* 作品：索引在上，面板在下 */
   .wk-switch {

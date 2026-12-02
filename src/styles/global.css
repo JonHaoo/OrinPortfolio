@@ -297,12 +297,10 @@ a { color: inherit; text-decoration: none; }
 
 /* P3-2：箭头方向性微移（MOTION_GUIDE §2.5）——箭头表"前往"，
    悬停时先走一步是最便宜的语义化微交互；transform only */
-.btn svg,
-.project-link svg {
+.btn svg {
   transition: transform var(--dur-fast) var(--ease-pop);
 }
-.btn:hover svg,
-.project-link:hover svg {
+.btn:hover svg {
   transform: translateX(4px);
 }
 
@@ -676,24 +674,10 @@ body.hero-3d-mode .hero-mode-toggle {
 }
 
 /* ---------- 区块 reveal（MOTION_GUIDE §2.2，scroll-driven CSS 渐进增强）----------
-   差异化：Works 两卡逐卡"拍上去"（阴影生长+scale，无位移）；
-   About/Stats 区块抬升 + section-tag pop；WorkflowTeaser 色块自下而上覆盖。
+   About/Stats 区块抬升 + section-tag pop。
    @supports 不满足时静态呈现——无动画≠坏体验。 */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    /* Works 两卡：拍上去（scale 0→1 + 阴影用外层伪色块表达，卡片本体无位移） */
-    .project-card {
-      animation: reveal-stamp 320ms var(--ease-pop) both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-    .project-card:nth-child(2) { animation-delay: 50ms; }
-
-    @keyframes reveal-stamp {
-      from { opacity: 0.4; transform: scale(0.9); }
-      to   { opacity: 1; transform: scale(1); }
-    }
-
     /* About / Stats 区块：整体抬升进入 */
     .about .section-header,
     .stats .section-header {
@@ -718,18 +702,6 @@ body.hero-3d-mode .hero-mode-toggle {
       from { opacity: 0; transform: scale(0.85); }
       60%  { opacity: 1; transform: scale(1.05); }
       to   { opacity: 1; transform: scale(1); }
-    }
-
-    /* WorkflowTeaser 黑色横幅：色块自下而上覆盖进入（clip-path 揭示） */
-    .workflow-banner {
-      animation: reveal-curtain 400ms var(--ease-slide) both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
-
-    @keyframes reveal-curtain {
-      from { opacity: 0.3; clip-path: inset(0 0 100% 0); }
-      to   { opacity: 1; clip-path: inset(0 0 0% 0); }
     }
   }
 }
@@ -947,12 +919,11 @@ body.hero-3d-mode .hero-mode-toggle {
 /* ---------- 无障碍：减少动效 ---------- */
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
-  .btn, .btn-primary, .btn-secondary, .btn-cta, .project-card, .stat-block, .quote-card,
+  .btn, .btn-primary, .btn-secondary, .btn-cta,
   .theme-toggle .knob, .hero-image-card, .hero-status-badge, .hero-badge, .hero-title-marker,
-  .workflow-banner, .wf-link-btn, .doc-section, .doc-pre, .doc-back-btn,
-  .site-nav a, .site-nav a::after, .project-link, .skill-chip,
-  .footer-col a, .footer-mail-btn, .about-quote-card,
-  .btn svg, .project-link svg { transition: none; }
+  .wf-link-btn, .doc-section, .doc-pre, .doc-back-btn,
+  .site-nav a, .site-nav a::after,
+  .footer-col a, .footer-mail-btn { transition: none; }
 }
 
 /* ---------- 工程方法论提炼卡（首页） ---------- */
@@ -1781,12 +1752,6 @@ body.hero-3d-mode .hero-mode-toggle {
       animation: reveal-tag-pop 240ms var(--ease-pop) both;
       animation-timeline: view();
       animation-range: entry 20% entry 70%;
-    }
-
-    .rd-banner {
-      animation: reveal-curtain 400ms var(--ease-slide) both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
     }
   }
 }

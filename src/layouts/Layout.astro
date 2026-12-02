@@ -1,10 +1,8 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import '@fontsource/archivo-black';
-import '@fontsource/noto-sans-sc/400.css';
-import '@fontsource/noto-sans-sc/500.css';
-import '@fontsource/noto-sans-sc/700.css';
-import '@fontsource/noto-sans-sc/900.css';
+// 中文正文走系统字体栈（PingFang / 微软雅黑 / Noto CJK），不再自托管 Noto Sans SC：
+// 4 字重 × 上百个中文子集 ≈ 13MB 字体池 + 600KB @font-face CSS，收益不成比例
 import '@fontsource/zcool-qingke-huangyou';
 import '@fontsource/space-grotesk/400.css';
 import '@fontsource/space-grotesk/500.css';

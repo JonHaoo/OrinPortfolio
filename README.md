@@ -6,9 +6,9 @@
 
 - [Astro](https://astro.build/) — 静态站点框架
 - 原生 CSS（自定义属性实现明暗双主题）+ 原生 TS
-- [three.js](https://threejs.org/) — Hero Q 版 3D 形象（按需加载，WebGL 不可用时自动回退平面图）
+- [three.js](https://threejs.org/) — Hero Q 版 3D 形象（点「3D」按钮才动态加载脚本与模型，默认静态海报；WebGL 不可用时自动回退）
 - [GSAP](https://gsap.com/) + ScrollTrigger、[Lenis](https://lenis.darkroom.engineering/) — `/reading/` 阅读档案页专属（滚动叙事 + 平滑滚动；触摸与 prefers-reduced-motion 走原生路径）
-- 字体自托管：ZCOOL QingKe HuangYou / Archivo Black / Noto Sans SC / Space Grotesk（@fontsource）
+- 字体：展示字 ZCOOL QingKe HuangYou / Archivo Black 与数据字 Space Grotesk 自托管（@fontsource）；中文正文走系统字体栈（PingFang / 微软雅黑 / Noto CJK），避免自托管中文字体的十几 MB 子集成本
 
 ## 功能
 

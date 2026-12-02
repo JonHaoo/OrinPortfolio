@@ -31,7 +31,9 @@ const BASE_URL = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_U
     <div class="hero-image-card" aria-hidden="true">
       <img
         class="hero-avatar-poster"
-        src={`${BASE_URL}images/hero-3d.jpg`}
+        src={`${BASE_URL}images/hero-3d.webp`}
+        width="1000"
+        height="1000"
         alt="我的 Q 版 3D 形象平面图：黑刺猬头发、圆框眼镜、手持咖啡"
       />
     </div>
@@ -63,12 +65,15 @@ const BASE_URL = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_U
 <script>
   // Hero 形象切换 + 3D 挂载（软导航纪律：document 级 astro:page-load 驱动，
   // astro:before-swap 时 dispose。module 只执行一次，监听器长存且幂等）
-  import { initHeroAvatar } from '../scripts/hero-avatar';
+  // three.js（约 640KB）按需动态加载：默认平面海报，用户点「3D」才拉取，
+  // 首屏不再为可选装饰支付脚本成本
+  import type { initHeroAvatar as InitHeroAvatar } from '../scripts/hero-avatar';
 
-  let instance: ReturnType<typeof initHeroAvatar> | null = null;
+  let instance: ReturnType<typeof InitHeroAvatar> | null = null;
+  let loading3d = false;
   const MODE_KEY = 'hero-mode';
 
-  function applyMode(mode3d: boolean, withPop = false) {
+  async function applyMode(mode3d: boolean, withPop = false) {
     document.body.classList.toggle('hero-3d-mode', mode3d);
     const btn = document.getElementById('hero-mode-toggle');
     if (btn) btn.setAttribute('aria-pressed', String(mode3d));
@@ -80,17 +85,31 @@ const BASE_URL = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_U
         instance = null;
         delete (window as any).__ORIN_AVATAR__;
       }
-      if (!instance) {
+      if (!instance && !loading3d) {
         const container = document.querySelector<HTMLElement>('.hero-avatar-canvas');
         if (container) {
+          loading3d = true;
+          let mod: typeof import('../scripts/hero-avatar');
           try {
-            instance = initHeroAvatar(container);
+            mod = await import('../scripts/hero-avatar');
+          } catch {
+            // 脚本分片加载失败（网络抖动 / 缓存过期）：回到平面图，但不锁死——
+            // 下次点击会重新尝试加载，不误报「设备不支持」
+            loading3d = false;
+            document.body.classList.remove('hero-3d-mode');
+            try { localStorage.setItem(MODE_KEY, 'flat'); } catch { /* 隐私模式忽略 */ }
+            btn?.setAttribute('aria-pressed', 'false');
+            return;
+          }
+          loading3d = false;
+          try {
+            // 加载期间用户可能已软导航离开：容器脱离文档就不再挂载
+            if (container.isConnected) instance = mod.initHeroAvatar(container);
           } catch {
             // WebGL 不可用（老设备 / 浏览器禁用 / 无 GPU）时自动回退平面图：
             // 否则相框已退场、画布又建不起来 → 人物形象整块空白，且刷新后仍是空白
             document.body.classList.remove('hero-3d-mode');
             try { localStorage.setItem(MODE_KEY, 'flat'); } catch { /* 隐私模式忽略 */ }
-            const btn = document.getElementById('hero-mode-toggle');
             if (btn) {
               btn.setAttribute('aria-pressed', 'false');
               btn.title = '当前设备不支持 3D，已显示平面图';

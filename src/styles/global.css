@@ -31,9 +31,9 @@
   /* 卡片描边：深色下翻成奶油色（对应设计稿变量绑定） */
   --card-line: #141414;
 
-  --font-display: 'ZCOOL QingKe HuangYou', 'Noto Sans SC', sans-serif;
-  --font-latin: 'Archivo Black', 'Noto Sans SC', sans-serif;
-  --font-body: 'Noto Sans SC', sans-serif;
+  --font-display: 'ZCOOL QingKe HuangYou', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --font-latin: 'Archivo Black', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
 
   /* ---------- Motion Tokens（SOP v3 §5.3 / MOTION_GUIDE §1）---------- */
   /* Duration：Fast 120ms 微交互 / Base 200ms 组件过渡 / Slow 400ms 重点转场 */
@@ -66,7 +66,7 @@
   --muted: #8A8474;
 
   /* 数据专用字体：Space Grotesk（数字/拉丁标签，tnum 表格数字） */
-  --font-data: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+  --font-data: 'Space Grotesk', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
 
   /* 编辑式结构线：比卡片描边更轻的分割线 */
   --rd-line: rgba(20, 20, 20, 0.18);
@@ -1151,7 +1151,7 @@ body.hero-3d-mode .hero-mode-toggle {
   background: var(--ink);
   border: 2px solid var(--ink);
   box-shadow: 5px 5px 0 0 var(--shadow-color);
-  font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Noto Sans SC', monospace;
+  font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'PingFang SC', monospace;
   font-size: 14px;
   line-height: 1.75;
   color: var(--on-ink);
@@ -1165,7 +1165,7 @@ body.hero-3d-mode .hero-mode-toggle {
   padding: 2px 8px;
   background: var(--yellow);
   border: 1px solid var(--card-line);
-  font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Noto Sans SC', monospace;
+  font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'PingFang SC', monospace;
   font-size: 14px;
   font-weight: 700;
   color: #141414;
@@ -1483,7 +1483,7 @@ body.hero-3d-mode .hero-mode-toggle {
   background: var(--ink);
   border: 2px solid var(--ink);
   box-shadow: 5px 5px 0 0 var(--shadow-color);
-  font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Noto Sans SC', monospace;
+  font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'PingFang SC', monospace;
   font-size: 13.5px;
   line-height: 1.85;
   color: var(--on-ink);

@@ -12,26 +12,24 @@
    伪元素要压到内容下方得靠负 z-index + isolation，容易和现有层级打架 */
 .hero,
 .works,
-.about,
-.stats,
-.reading,
-.workflow-teaser {
+.intro,
+.method,
+.reading {
   background-image: radial-gradient(rgba(10, 10, 10, 0.13) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
 /* 白色底区块改用极淡网点，避免和纸底撞成一片 */
-.about,
+.intro,
 .reading {
   background-image: radial-gradient(rgba(10, 10, 10, 0.07) 1px, transparent 1px);
 }
 
 :root[data-theme='dark'] .hero,
 :root[data-theme='dark'] .works,
-:root[data-theme='dark'] .about,
-:root[data-theme='dark'] .stats,
-:root[data-theme='dark'] .reading,
-:root[data-theme='dark'] .workflow-teaser {
+:root[data-theme='dark'] .intro,
+:root[data-theme='dark'] .method,
+:root[data-theme='dark'] .reading {
   background-image: radial-gradient(rgba(247, 243, 230, 0.1) 1px, transparent 1px);
 }
 
@@ -52,7 +50,7 @@
 }
 
 .hero-badge {
-  background: var(--c3);
+  background: var(--c1);
   color: #fff;
   border: var(--bd) solid var(--ink);
   box-shadow: 5px 5px 0 var(--shadow);
@@ -103,6 +101,41 @@
   transform: rotate(0deg) translate(-3px, -3px);
   box-shadow: 13px 13px 0 var(--shadow);
 }
+
+/* 刊头：编辑式 masthead（P1） */
+.hero-masthead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+  opacity: 0.8;
+}
+
+.hero-mast-rule { flex: 1; height: 2px; background: var(--ink); opacity: 0.35; }
+
+/* 标题逐行揭示：overflow 裁切 + 等量负 margin 保住 marker 的旋转与硬阴影 */
+.hero-title .hl-line {
+  display: block;
+  overflow: hidden;
+  padding: 10px 28px 24px 6px;
+  margin: -10px -28px -24px -6px;
+}
+
+.hero-title .hl-inner { display: inline-block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-title .hl-inner {
+    transform: translateY(112%);
+    animation: hl-rise 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+  }
+  .hero-title .hl-line:nth-child(2) .hl-inner { animation-delay: 0.24s; }
+}
+
+@keyframes hl-rise { to { transform: translateY(0); } }
 
 .hero-sub {
   font-size: 16.5px;
@@ -278,11 +311,6 @@ body.hero-3d-mode .hero-mode-toggle {
    区块在视口外时（长截图 / 分享图 / 打印）会永久卡在灰字；
    且与本文件统一的 .rv IntersectionObserver 揭示重复控制同一元素。
    统一由 .rv 接管，关掉 scroll-driven 动画。 */
-.about .section-header,
-.about .section-tag {
-  animation: none !important;
-}
-
 .col-title {
   font-family: var(--sans);
   font-size: 24px;
@@ -375,7 +403,7 @@ body.hero-3d-mode .hero-mode-toggle {
 
 /* 关于我：原站是整块蓝底，和 violet 语言的「纸面 + 局部饱和块」不一致。
    改为纸面网点，让酸绿金句横幅与白卡片成为焦点 */
-.about { background-color: var(--paper); }
+.intro { background-color: var(--paper); }
 
 /* 3D 切换钮 / 次级按钮：白底在深色态保留，文字必须锁回墨色，
    否则 var(--ink) 翻成浅色 → 白底白字 */

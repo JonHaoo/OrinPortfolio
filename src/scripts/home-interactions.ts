@@ -1,14 +1,9 @@
 /**
- * 首页五套交互。
+ * 首页交互（P1 收敛后：每节一种交互语言）。
  *
- * 设计前提（2026-11-19 第五轮 / 2026-11-20 第七轮）：每个区块用不同的布局与交互语言，
- * 但都作用在真实内容上，不做演示性组件（用户第一轮就否掉了「交互实验室」）。
- *
- * 0) 关于我 —— 旅程地图：滚动驱动进度线生长 + 站点逐个点亮
  * 1) 精选作品 —— 主从切换：左侧索引点选，右侧档案面板切换
- * 2) 能力与方法 —— 巨型标号带：点选/方向键切换 + 整块海报换色 + 证据错峰滑入
+ * 2) 能力与方法 —— 双折页：点击/回车翻开，露出四条原则（能力索引为静态编辑式条目）
  * 3) 阅读账本 —— 图表联动：悬停/聚焦分类条，其余淡出并读占比
- * 4) 我的方法论 —— 双折页：点击/回车翻开，露出四条原则
  *
  * 全部按需初始化（元素不存在直接 return），并挂在 astro:page-load 上，
  * 保证 ClientRouter 软导航回首页时重新绑定。
@@ -60,61 +55,6 @@ function initWorksSwitch(): void {
   });
 
   select(Math.max(0, tabs.findIndex((t) => t.classList.contains('is-on'))));
-}
-
-function initCapBelt(): void {
-  const belt = document.querySelector<HTMLElement>('[data-cap-belt]');
-  if (!belt || belt.dataset.beltInit) return;
-  belt.dataset.beltInit = '1';
-
-  const tabs = Array.from(belt.querySelectorAll<HTMLButtonElement>('[data-bl-tab]'));
-  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-bl-panel]'));
-  if (!tabs.length || tabs.length !== panels.length) return;
-
-  let current = 0;
-
-  const select = (index: number, moveFocus = false) => {
-    if (index === current && !panels[index].hidden) return;
-    current = index;
-
-    // tablist 语义：aria-selected + roving tabindex，键盘焦点只在当前项
-    tabs.forEach((tab, i) => {
-      const on = i === index;
-      tab.classList.toggle('on', on);
-      tab.setAttribute('aria-selected', on ? 'true' : 'false');
-      tab.tabIndex = on ? 0 : -1;
-    });
-
-    panels.forEach((panel, i) => {
-      const on = i === index;
-      panel.hidden = !on;
-      panel.classList.remove('is-current');
-      if (on) {
-        // 重播证据错峰入场：摘掉 → 强制回流 → 加回
-        void panel.offsetWidth;
-        panel.classList.add('is-current');
-      }
-    });
-
-    if (moveFocus) tabs[index].focus();
-  };
-
-  tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i)));
-
-  // 键盘：← → 顺序切换，Home / End 跳首尾
-  belt.addEventListener('keydown', (e) => {
-    const key = e.key;
-    if (key !== 'ArrowRight' && key !== 'ArrowLeft' && key !== 'Home' && key !== 'End') return;
-    e.preventDefault();
-    let to = current;
-    if (key === 'ArrowRight') to = (current + 1) % tabs.length;
-    if (key === 'ArrowLeft') to = (current - 1 + tabs.length) % tabs.length;
-    if (key === 'Home') to = 0;
-    if (key === 'End') to = tabs.length - 1;
-    select(to, true);
-  });
-
-  select(Math.max(0, tabs.findIndex((t) => t.classList.contains('on'))));
 }
 
 function initReadingBars(): void {
@@ -215,66 +155,6 @@ function initFlipCards(): void {
   });
 }
 
-/* ---- 关于我 · 旅程地图：滚动驱动进度线（2026-11-20 第七轮） ----
-   [data-journey] 上写 --jp（0→1），CSS 据此 scaleX 生长进度线；
-   4 个站点按阈值逐个点亮（.is-lit），回滚会熄灭，可来回擦洗。
-   reduced-motion：直接给终态（线全亮、站点全亮），不挂监听。
-   监听全局只挂一次、每次现查节点，兼容 ClientRouter 软导航。 */
-let journeyBound = false;
-let journeyFrame = 0;
-
-function initAboutJourney(): void {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const paint = () => {
-    const root = document.querySelector<HTMLElement>('[data-journey]');
-    if (!root) return;
-
-    if (reduce) {
-      root.style.setProperty('--jp', '1');
-      root.querySelectorAll('.ab-stop').forEach((s) => s.classList.add('is-lit'));
-      return;
-    }
-
-    const rect = root.getBoundingClientRect();
-    const vh = window.innerHeight || 1;
-    // 进入视口 82% 高度开始生长，走到 24% 高度处完成（约 0.58 屏的滚动行程）
-    const p = (vh * 0.82 - rect.top) / (vh * 0.58);
-    const jp = Math.min(1, Math.max(0, p));
-    root.style.setProperty('--jp', jp.toFixed(4));
-    root.querySelectorAll('.ab-stop').forEach((s, i) => {
-      s.classList.toggle('is-lit', jp >= (i + 0.7) / 4);
-    });
-  };
-
-  if (reduce) {
-    paint();
-    return;
-  }
-
-  const schedule = () => {
-    if (journeyFrame) return;
-    journeyFrame = requestAnimationFrame(() => {
-      journeyFrame = 0;
-      paint();
-    });
-  };
-
-  if (!journeyBound) {
-    journeyBound = true;
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    // 打印/长截图不会滚动：给终态，避免进度线停在空白轨道上（与 reveal 兜底同一动机）
-    window.addEventListener('beforeprint', () => {
-      const root = document.querySelector<HTMLElement>('[data-journey]');
-      if (!root) return;
-      root.style.setProperty('--jp', '1');
-      root.querySelectorAll('.ab-stop').forEach((s) => s.classList.add('is-lit'));
-    });
-  }
-  paint();
-}
-
 /* 书脊导航的阅读进度：右缘那条 2px 线随滚动增长。
    软导航会把 .site-rail 换成新节点，所以监听只挂一次、每次现查节点。 */
 let railBound = false;
@@ -307,9 +187,7 @@ function initRailProgress(): void {
 }
 
 export function initHomeInteractions(): void {
-  initAboutJourney();
   initWorksSwitch();
-  initCapBelt();
   initReadingBars();
   initFlipCards();
   initRailProgress();

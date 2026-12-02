@@ -282,7 +282,7 @@ const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
           // .section-sub 是 .section-header 的后代，不单独列为揭示目标，
           // 否则父子各挂一次 .rv，会出现两段错位的淡入。
           var nodes = document.querySelectorAll(
-            '.section-header, .ab-grid, .ab-route, .ab-vocab, .wk-switch, .cap-belt, .rd-chart, .wf-deck'
+            '.section-header, .intro-grid, .cap-index, .wk-switch, .rd-chart, .wf-deck'
           );
           if (!nodes.length) return;
 

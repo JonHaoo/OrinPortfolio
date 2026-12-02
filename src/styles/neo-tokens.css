@@ -79,7 +79,7 @@ html, body { overflow-x: clip; }
 
 /* --- 键盘焦点：改用橙红虚线，和 violet 语言一致 --- */
 :focus-visible {
-  outline: 3px dashed var(--c3);
+  outline: 3px dashed var(--c1);
   outline-offset: 4px;
 }
 

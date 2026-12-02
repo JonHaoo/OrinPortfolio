@@ -58,7 +58,7 @@ export const CATEGORY_DISTRIBUTION: CategoryDatum[] = raw.cats.map((c, i, arr) =
   books: `${c.books} 本`,
   pct: `${Math.round((c.hours / raw.totals.hours) * 100)}%`,
   width: `${Math.round((c.hours / arr[0].hours) * 100)}%`,
-  color: ['var(--yellow)', 'var(--pink)', 'var(--blue)', 'var(--green)'][i % 4],
+  color: ['var(--c2)', 'var(--green)'][i % 2],
 }));
 
 /** 阅读档案页完整数据（/reading/ 专用） */

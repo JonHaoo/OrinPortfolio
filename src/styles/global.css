@@ -338,7 +338,7 @@ a { color: inherit; text-decoration: none; }
 .hero-badge {
   align-self: flex-start;
   padding: 8px 16px;
-  background: var(--pink);
+  background: var(--c1);
   border: 3px solid var(--black);
   box-shadow: 4px 4px 0 0 var(--shadow-color);
   font-size: 15px;
@@ -361,7 +361,7 @@ a { color: inherit; text-decoration: none; }
 .hero-title-marker {
   display: inline-block;
   padding: 4px 18px;
-  background: var(--pink);
+  background: var(--c1);
   border: 3px solid var(--black);
   box-shadow: 6px 6px 0 0 var(--shadow-color);
   transition: box-shadow var(--dur-fast) var(--ease-pop), transform var(--dur-fast) var(--ease-pop);
@@ -570,10 +570,9 @@ body.hero-3d-mode .hero-mode-toggle {
 
 /* ---------- Hero 入场编排（MOTION_GUIDE §2.1：拍上去，一次性 ≤900ms）----------
    仅在用户未偏好减少动效时播放；结束后元素完全静态。
-   幕序：①贴纸徽章拍上 → ②标题两行抬升 → ③荧光块pop → ④副文案+CTA抬升 → ⑤插画卡拍上 → ⑥圆徽章弹入 */
+   幕序：①贴纸徽章拍上 → ②标题逐行揭示（neo-home .hl-line）→ ③副文案+CTA抬升 → ④插画卡拍上 → ⑤圆徽章弹入 */
 @media (prefers-reduced-motion: no-preference) {
   .hero-badge,
-  .hero-title-marker,
   .hero-sub,
   .hero-cta-row,
   .hero-image-card,
@@ -586,16 +585,6 @@ body.hero-3d-mode .hero-mode-toggle {
   /* ① 贴纸徽章：拍上去（scale + 旋转回位） */
   .hero-badge {
     animation: hero-stamp-badge 320ms var(--ease-pop) 0ms both;
-  }
-
-  /* ② 大标题两行：整体抬升进入（行级 stagger 由 gap 补偿，标题块整体 24px） */
-  .hero-title {
-    animation: hero-rise 240ms var(--ease-lift) 80ms both;
-  }
-
-  /* ③ 荧光块：标题落定后单独 pop（over-shoot 回落） */
-  .hero-title-marker {
-    animation: hero-pop 200ms var(--ease-pop) 300ms both;
   }
 
   /* ④ 副文案与 CTA 行：依次抬升淡入 */
@@ -679,15 +668,13 @@ body.hero-3d-mode .hero-mode-toggle {
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     /* About / Stats 区块：整体抬升进入 */
-    .about .section-header,
-    .stats .section-header {
+    .method .section-header {
       animation: reveal-rise 300ms var(--ease-lift) both;
       animation-timeline: view();
       animation-range: entry 0% entry 60%;
     }
 
-    .about .section-tag,
-    .stats .section-tag {
+    .method .section-tag {
       animation: reveal-tag-pop 240ms var(--ease-pop) both;
       animation-timeline: view();
       animation-range: entry 20% entry 70%;
@@ -782,29 +769,6 @@ body.hero-3d-mode .hero-mode-toggle {
   font-size: 13px;
   font-weight: 700;
   color: #141414;
-}
-
-/* ---------- 关于我 ---------- */
-.about {
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
-  padding: 68px 64px;
-  background: var(--blue);
-  border-top: 3px solid var(--ink);
-}
-
-.about .section-tag { background: var(--yellow); }
-
-/* ---------- 数据与信任 ---------- */
-.stats {
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
-  padding: 68px 64px;
-  background: var(--bg);
-  border-top: 3px solid var(--ink);
-  transition: background-color var(--dur-base) var(--ease-slide);
 }
 
 /* ---------- 页脚 ---------- */
@@ -913,7 +877,7 @@ body.hero-3d-mode .hero-mode-toggle {
 .footer-slogan {
   font-family: var(--font-latin);
   font-size: 13px;
-  color: var(--pink);
+  color: var(--c2);
 }
 
 /* ---------- 无障碍：减少动效 ---------- */
@@ -921,38 +885,10 @@ body.hero-3d-mode .hero-mode-toggle {
   .marquee-track { animation: none; }
   .btn, .btn-primary, .btn-secondary, .btn-cta,
   .theme-toggle .knob, .hero-image-card, .hero-status-badge, .hero-badge, .hero-title-marker,
-  .wf-link-btn, .doc-section, .doc-pre, .doc-back-btn,
+  .doc-section, .doc-pre, .doc-back-btn,
   .site-nav a, .site-nav a::after,
   .footer-col a, .footer-mail-btn { transition: none; }
 }
-
-/* ---------- 工程方法论提炼卡（首页） ---------- */
-.workflow-teaser {
-  display: flex;
-  flex-direction: column;
-  gap: 36px;
-  padding: 68px 64px;
-  background: var(--bg);
-  border-top: 3px solid var(--ink);
-  transition: background-color var(--dur-base) var(--ease-slide);
-}
-
-.workflow-teaser .section-tag { background: var(--yellow); }
-
-.wf-link-btn {
-  padding: 16px 28px;
-  background: var(--yellow);
-  border: 3px solid var(--bg);
-  box-shadow: 5px 5px 0 0 var(--bg);
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 17px;
-  font-weight: 900;
-  color: #141414;
-}
-
-.wf-link-btn:hover { box-shadow: 8px 8px 0 0 var(--bg); }
 
 /* ---------- 工作流规范完整版（fluid 阅读页） ---------- */
 .doc-page {
@@ -1648,7 +1584,7 @@ body.hero-3d-mode .hero-mode-toggle {
   }
 
   /* 区块通用：边距收紧、字号降档 */
-  .works, .about, .stats { padding: 64px 20px; gap: 36px; }
+  .works, .method, .intro { padding: 64px 20px; gap: 36px; }
   .section-title { font-size: 36px; }
 
   /* 页脚：纵排 + 字号降档 */
@@ -1670,8 +1606,6 @@ body.hero-3d-mode .hero-mode-toggle {
   border-top: 3px solid var(--ink);
   transition: background-color var(--dur-base) var(--ease-slide);
 }
-
-.reading .section-tag { background: var(--pink); }
 
 /* 数据截止日期小字样：虚线贴纸，说明这是持续更新的快照 */
 

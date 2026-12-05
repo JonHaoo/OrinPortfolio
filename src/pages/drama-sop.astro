@@ -1,0 +1,569 @@
+---
+// AI 短剧 / 漫剧 制作 SOP · 执行版
+// 内容来源：《AI短剧与AI漫剧：执行级制作SOP手册》v1.0（2026-12）
+// 取舍：只保留可执行的工序、口径、门槛和清单；不写解释性叙述与结论性口号
+import Layout from '../layouts/Layout.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+const BASE_URL = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+
+const stages = [
+  { no: 'S1', label: '剧本' },
+  { no: 'S2', label: '设定' },
+  { no: 'S3', label: '分镜' },
+  { no: 'S4', label: '出图' },
+  { no: 'S5', label: '视频' },
+  { no: 'S6', label: '音频' },
+  { no: 'S7', label: '剪辑' },
+  { no: 'S8', label: '质检' },
+];
+---
+
+<Layout
+  title="AI 短剧 / 漫剧 制作 SOP · Orin"
+  description="竖屏 AI 短剧与漫剧的执行流程：八道工序的产出物与门禁、IP 立项打分表、剧本五步法与可生成性改写、角色卡与资产冻结、分镜复核、生成模式与止损线、音频与交付规格。"
+>
+  <header class="site-header doc-header">
+    <a class="logo vt-logo" href={BASE_URL} aria-label="返回作品集首页">
+      <div class="logo-square"><span>O</span></div>
+      <span class="logo-name">ORIN.DEV</span>
+    </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href={`${BASE_URL}reading/`}>阅读</a>
+        <a href={`${BASE_URL}workflow/`}>研发 SOP</a>
+        <a href={`${BASE_URL}design-sop/`}>设计 SOP</a>
+        <a href={`${BASE_URL}drama-sop/`} class="active">短剧 SOP</a>
+        <a href={`${BASE_URL}prompts/`}>提示词库</a>
+      </nav>
+
+    <div class="nav-right">
+      <ThemeToggle />
+
+      <a class="btn btn-cta vt-cta btn-home" href={BASE_URL} aria-label="回到首页">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 0 14h-1" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="doc-wrap">
+    <!-- ===== 文档头 ===== -->
+    <div class="doc-hero">
+      <span class="doc-hero-chip">v1.0 · 执行版</span>
+      <h1 class="doc-title">AI 短剧 / 漫剧 制作 SOP</h1>
+      <p class="doc-sub">
+        竖屏短剧与漫剧的八道工序：每道工序的产出物、验收项与成本上限。
+      </p>
+      <p class="doc-meta">3–10 人团队 · 竖屏 9:16 · 单集 1–2 分钟 · 20–60 集</p>
+    </div>
+
+    <div class="doc-principles">
+      <span class="doc-prin doc-prin-yellow">8 道工序 · 3 个门禁</span>
+      <span class="doc-prin doc-prin-pink">单集 90–120 秒 · 25–45 镜</span>
+      <span class="doc-prin doc-prin-blue">20 集 14 天 / 60 集 21 天</span>
+      <span class="doc-prin doc-prin-green">文件名带版本号，改版不覆盖</span>
+    </div>
+
+    <!-- ===== §1 工序 ===== -->
+    <section class="doc-section">
+      <div class="doc-sec-head">
+        <span class="doc-sec-num">§1</span>
+        <h2 class="doc-sec-title">工序与产出物</h2>
+      </div>
+
+      <div class="dr-flow">
+        {stages.map((s) => (
+          <div class="dr-stage">
+            <span class="dr-stage-no">{s.no}</span>
+            <span class="dr-stage-label">{s.label}</span>
+          </div>
+        ))}
+      </div>
+      <p class="dr-flow-note">资产版本号贯穿全线：上一环定版的文件，下一环只引用、不重述</p>
+
+      <table class="doc-table">
+        <thead>
+          <tr><th>工序</th><th>产出物</th><th>负责人</th><th>门禁</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>S1 剧本</td><td>分集地图、单集剧本、可生成性改写稿</td><td>编剧</td><td>定稿会三人通过</td></tr>
+          <tr><td>S2 设定</td><td>角色卡、三视图、场景三视角、道具卡、资产总表</td><td>资产师</td><td>资产冻结 v1</td></tr>
+          <tr><td>S3 分镜</td><td>分镜表（镜号 / 时长 / 景别 / 运镜 / 资产版本 / 台词）</td><td>导演</td><td>10 条复核通过</td></tr>
+          <tr><td>S4 出图</td><td>定稿关键帧</td><td>资产师</td><td>关键帧与角色卡一致</td></tr>
+          <tr><td>S5 视频</td><td>分镜视频片段</td><td>抽卡师</td><td>命中率达标 / 未触止损</td></tr>
+          <tr><td>S6 音频</td><td>配音、口型、音效、BGM</td><td>音频</td><td>音色与角色卡一致</td></tr>
+          <tr><td>S7 剪辑</td><td>成片、字幕版、clean 版</td><td>剪辑</td><td>时长 ±2 秒</td></tr>
+          <tr><td>S8 质检</td><td>合规材料、交付包</td><td>质检</td><td>三段质检通过</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="doc-h3">文件命名</h3>
+      <pre class="doc-pre">角色：char_&lt;名&gt;_&lt;face|body|expr|outfit&gt;_v&lt;版本&gt;
+场景：scene_&lt;名&gt;_&lt;main|reverse|top&gt;_v&lt;版本&gt;
+镜头：EP&lt;集&gt;_S&lt;场&gt;_C&lt;镜&gt;_v&lt;版本&gt;</pre>
+      <ul class="doc-ul">
+        <li>版本号从 _v01 起，任何修改升版本，不覆盖旧版。</li>
+        <li>旧版保留，供改回与重做成本核算。</li>
+      </ul>
+    </section>
+
+    <!-- ===== §2 立项 ===== -->
+    <section class="doc-section">
+      <div class="doc-sec-head">
+        <span class="doc-sec-num">§2</span>
+        <h2 class="doc-sec-title">立项与剧本来源</h2>
+      </div>
+
+      <table class="doc-table">
+        <thead>
+          <tr><th>渠道</th><th>成本</th><th>版权状态</th><th>适用</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>平台 IP 库（漫剧专区）</td><td>免费 / 分成</td><td>清晰，需线上确权</td><td>首选</td></tr>
+          <tr><td>平台供本（承制后台选本）</td><td>0</td><td>清晰</td><td>纯承制</td></tr>
+          <tr><td>采购原创剧本</td><td>1–3 万/部；新人几百–几千</td><td>合同写明改编权、摄制权、信息网络传播权</td><td>有题材判断力</td></tr>
+          <tr><td>公版 IP 改编</td><td>0</td><td>需自查是否仍有演绎作品版权</td><td>预算紧、题材合适</td></tr>
+          <tr><td>完全原创</td><td>人力</td><td>完全自主</td><td>做差异化</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="doc-h3">平台口径</h3>
+      <ul class="doc-ul">
+        <li>IP 申请通过即授权完成，不可撤销、不可撤回；改编期内未完成要担违约责任。</li>
+        <li>个人创作者月度申请上限当前为 6 个。</li>
+        <li>一次 IP 申请只绑一部剧；改编不同版本需重新申请。</li>
+        <li>解说漫、AIGC 推书视频不在 IP 开放范围内。</li>
+        <li>剧本投稿审核门槛已从 10 集提到 30 集。</li>
+      </ul>
+
+      <h3 class="doc-h3">IP 评分表（满分 100，低于 65 不立项）</h3>
+      <table class="doc-table">
+        <thead>
+          <tr><th>项</th><th>权重</th><th>判断标准</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>前 3 集钩子</td><td>15</td><td>直接读前三章，是否有必须看下去的点</td></tr>
+          <tr><td>一句话能否说清</td><td>10</td><td>说不清即不立项</td></tr>
+          <tr><td>主角可视觉化</td><td>10</td><td>有无标志性外形 / 服装 / 动作</td></tr>
+          <tr><td>反派强度</td><td>10</td><td>反派弱则冲突弱</td></tr>
+          <tr><td>场景集中度</td><td>10</td><td>超过 8 个主场景重估预算</td></tr>
+          <tr><td>动作 / 群戏量</td><td>10</td><td>多则先评估技术可行性</td></tr>
+          <tr><td>与平台题材系数匹配</td><td>10</td><td>按当期鼓励题材</td></tr>
+          <tr><td>敏感内容</td><td>10</td><td>暴力 / 擦边 / 迷信 / 未成年，先算净化成本</td></tr>
+          <tr><td>差异化</td><td>10</td><td>与近 3 个月爆款的重合度</td></tr>
+          <tr><td>画面内文字 / 文件 / 屏幕戏</td><td>5</td><td>需改写，模型不能生成文字</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="doc-h3">版权确认清单</h3>
+      <ul class="doc-checklist">
+        <li>IP 有明确授权方；授权书或线上确权截图存档</li>
+        <li>是否已被他人改编，是否影响差异化</li>
+        <li>授权范围写全：改编权、摄制权、信息网络传播权、转授权、期限、地域</li>
+        <li>题材是否在平台限流名单内</li>
+        <li>音乐、字体、参考素材的商用授权齐备</li>
+      </ul>
+    </section>
+
+    <!-- ===== §3 剧本 ===== -->
+    <section class="doc-section">
+      <div class="doc-sec-head">
+        <span class="doc-sec-num">§3</span>
+        <h2 class="doc-sec-title">剧本五步法</h2>
+      </div>
+
+      <ol class="doc-ol">
+        <li><strong>世界观圣经</strong>：一句话故事、核心矛盾、社会规则 3 条、禁忌 3 条、视觉基调 3 个关键词。不写剧情细节。</li>
+        <li><strong>人物小传（≤4 人）</strong>：每人一个可拍摄的物理动作、一套写到颜色和材质的固定服装、一个第 8–12 集引爆的秘密。</li>
+        <li><strong>分集地图</strong>：三列——集号 / 本集唯一转折 / 集尾钩子（一个未回答的问题）。</li>
+        <li><strong>单集剧本</strong>：一集一生成，300–500 字，2–4 场戏，一句台词一行。</li>
+        <li><strong>可生成性改写</strong>：把拍不出来 / 生成不出来的内容改掉，见下表。</li>
+      </ol>
+
+      <h3 class="doc-h3">分集地图自检</h3>
+      <ul class="doc-ul">
+        <li><strong>交接测试</strong>：第 n+1 集转折是否由第 n 集钩子导致，而非仅时间靠后。</li>
+        <li><strong>重复测试</strong>：是否有两集讲同一件事。</li>
+        <li><strong>类型测试</strong>：是否连续 5 集用同一类钩子；身份 / 情感 / 认知三类轮换。</li>
+      </ul>
+
+      <h3 class="doc-h3">前 3 集节拍表</h3>
+      <table class="doc-table">
+        <thead>
+          <tr><th>集</th><th>必须发生</th><th>钩子类型</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>5 秒内立冲突；交代处境与第一层困境；给出主角目标</td><td>身份</td></tr>
+          <tr><td>2</td><td>对手登场；赌注上台面（钱 / 婚约 / 性命 / 名声选一）；主角被逼到墙角</td><td>情感</td></tr>
+          <tr><td>3</td><td>第一次反转：弱者亮底牌，或盟友翻脸</td><td>认知</td></tr>
+          <tr><td>4–5</td><td>主角第一次得手，同时埋更大隐患</td><td>身份→情感轮换</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="doc-h3">可生成性改写（八条）</h3>
+      <table class="doc-table">
+        <thead>
+          <tr><th>剧本写法</th><th>改成</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>抽象情绪（「她很伤心」）</td><td>物理动作（「她把照片扣在桌上，手指停在边缘」）</td></tr>
+          <tr><td>群体场面（&gt;3 人）</td><td>3 人以内 + 背景虚化 + 声音交代人群</td></tr>
+          <tr><td>手部精细动作（写字 / 弹琴 / 系鞋带）</td><td>中景 / 手不入画 / 后期补拍</td></tr>
+          <tr><td>画面内文字（招牌 / 手机屏 / 合同）</td><td>移到台词，或后期贴图</td></tr>
+          <tr><td>镜面、水面、玻璃反射</td><td>改机位或改磨砂材质</td></tr>
+          <tr><td>快速打斗 / 追逐</td><td>拆成起势—冲击—结果三段，中间用剪辑省略</td></tr>
+          <tr><td>长台词（&gt;25 字/句）</td><td>拆成两句，或加动作打断</td></tr>
+          <tr><td>同场景 &gt;4 人对话</td><td>改两两对话，正反打交代</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="doc-h3">字数与定稿</h3>
+      <ul class="doc-ul">
+        <li>中文配音约 250 字/分钟；90 秒戏台词＋旁白 350–400 字，动作描述不计。</li>
+        <li>剧本按秒核算，不按页核算。</li>
+        <li>定稿会：主编、导演、剪辑逐项打分，全过才进 S2；进 S2 后不再改本。</li>
+      </ul>
+    </section>
+
+    <!-- ===== §4 资产 ===== -->
+    <section class="doc-section">
+      <div class="doc-sec-head">
+        <span class="doc-sec-num">§4</span>
+        <h2 class="doc-sec-title">角色卡、场景卡与冻结</h2>
+      </div>
+
+      <h3 class="doc-h3">角色卡必填字段</h3>
+      <table class="doc-table">
+        <thead>
+          <tr><th>字段</th><th>填写要求</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>五官与骨相</td><td>脸型、眼型与瞳色、眉形、鼻梁、唇形逐项写，不写「清秀」这类概括</td></tr>
+          <tr><td>发型发色</td><td>长度、分缝、是否扎起；哪几集变化预先写明</td></tr>
+          <tr><td>固定服装</td><td>颜色（写色号或明确色名）、材质、款式、配饰</td></tr>
+          <tr><td>标志性特征</td><td>疤痕 / 痣 / 耳饰 / 戒指，写明位置</td></tr>
+          <tr><td>音色 ID</td><td>绑定配音音色，写进卡内</td></tr>
+          <tr><td>禁止项</td><td>如「不得出现笑容」「不得换发型」</td></tr>
+          <tr><td>版本号 + 变更记录</td><td>谁改的、改了什么、影响哪些集</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="doc-h3">角色图生产三步</h3>
+      <ol class="doc-ol">
+        <li><strong>定妆图</strong>：生成 6–10 张选 1 张。标准是「能否当身份证用」——五官清晰、特征独特、可被复述。</li>
+        <li><strong>三视图 + 六格表情</strong>：以定妆图为唯一人物依据，同站姿、同比例、同光位。</li>
+        <li><strong>变装</strong>：只换衣服，面部、发型、体型、光位不变。</li>
+      </ol>
+
+      <h3 class="doc-h3">场景卡</h3>
+      <ul class="doc-ul">
+        <li>每个主场景出三张：主视角 main、反打视角 reverse、俯视或全景 top。</li>
+        <li>每减一个主场景，全剧成本下降 3%–5%。</li>
+      </ul>
+
+      <h3 class="doc-h3">资产冻结与变更</h3>
+      <p class="doc-p">
+        S2 结束，所有角色卡、场景卡、道具卡打 v1 并写入资产总表。此后修改资产按顺序走：
+      </p>
+      <ol class="doc-ol">
+        <li>提出变更理由。</li>
+        <li>列出受影响的已生成镜头清单。</li>
+        <li>评估重做成本。</li>
+        <li>批准后升版本（v2），旧版保留。</li>
+        <li>更新资产总表。</li>
+      </ol>
+    </section>
+
+    <!-- ===== §5 分镜 ===== -->
+    <section class="doc-section">
+      <div class="doc-sec-head">
+        <span class="doc-sec-num">§5</span>
+        <h2 class="doc-sec-title">分镜规则与复核</h2>
+      </div>
+
+      <h3 class="doc-h3">镜头六条</h3>
+      <ul class="doc-ul">
+        <li>一个镜头只干一件事。「推门、环视、走到桌边、拿起戒指」＝四个镜头。</li>
+        <li>对话戏一律正反打，不做双人同框。</li>
+        <li>守轴线：A 始终在画面左、B 始终在右，全剧不变。</li>
+        <li>动作戏拆三段：起势（单人中景）→ 冲击（特写或空镜＋音效）→ 结果（单人反应），冲击不拍全。</li>
+        <li>每场第一个镜头是交代镜：全景或中景，交代地点。</li>
+        <li>关键情绪给 3–5 秒停顿镜，人物只做微表情。</li>
+      </ul>
+
+      <h3 class="doc-h3">平均镜长</h3>
+      <table class="doc-table">
+        <thead>
+          <tr><th>类型</th><th>平均镜长</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>漫剧</td><td>2.5–4 秒</td><td>短于 2.5 秒近似 PPT，长于 4 秒近似静态图</td></tr>
+          <tr><td>短剧对话戏</td><td>3–5 秒</td><td>正反打为主</td></tr>
+          <tr><td>短剧情绪戏</td><td>5–7 秒</td><td>允许长镜，需有微动作</td></tr>
+          <tr><td>开场 3 秒</td><td>1–2 秒/镜</td><td>快切</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="doc-h3">分镜复核 10 条（导演签核后才可生成）</h3>
+      <ul class="doc-checklist">
+        <li>时长合计 = 目标时长（±2 秒）</li>
+        <li>无单镜超 8 秒</li>
+        <li>对话戏全部正反打</li>
+        <li>轴线一致</li>
+        <li>每场有交代镜</li>
+        <li>动作戏已拆三段</li>
+        <li>无画面内文字需求</li>
+        <li>无 &gt;3 人同框</li>
+        <li>无手部精细动作特写</li>
+        <li>资产引用全部填写且版本正确</li>
+      </ul>
+
+      <h3 class="doc-h3">算力预算</h3>
+      <pre class="doc-pre">单集成本 ≈ 镜头数 × 平均抽卡次数 × 单条时长 × 单秒价格
+
+90 秒一集、40 镜、2.25 秒/镜、抽 4 次、720p 1 元/秒
+→ 40 × 4 × 2.25 × 1 = 360 元/集
+60 集算力 ≈ 2.16 万元</pre>
+    </section>
+
+    <!-- ===== §6 视频生成 ===== -->
+    <section class="doc-section">
+      <div class="doc-sec-head">
+        <span class="doc-sec-num">§6</span>
+        <h2 class="doc-sec-title">生成模式与止损</h2>
+      </div>
+
+      <table class="doc-table">
+        <thead>
+          <tr><th>模式</th><th>输入</th><th>适用</th><th>可用率</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>首帧模式</td><td>定稿关键帧</td><td>人物说话、情绪镜、静态起手</td><td>最高，默认首选</td></tr>
+          <tr><td>首尾帧模式</td><td>首帧 + 尾帧</td><td>需精确落点的动作（转身、递物、走到门口）</td><td>高，需先出两张图</td></tr>
+          <tr><td>参考视频模式</td><td>动作 / 运镜参考视频</td><td>打斗、舞蹈、复杂运镜</td><td>中</td></tr>
+          <tr><td>白模模式</td><td>白模 / 骨骼视频</td><td>多人动作、群戏、复杂调度</td><td>高，成本也高</td></tr>
+        </tbody>
+      </table>
+      <p class="doc-p">选择顺序：能变成两张图的用首尾帧；能拍参考的用参考视频；两者都不行的改剧本。</p>
+
+      <h3 class="doc-h3">降低废片率的十二条</h3>
+      <ol class="doc-ol">
+        <li>先定资产再生成，角色卡未定版不开抽。</li>
+        <li>一律图生视频，不用纯文生。</li>
+        <li>一镜一动作。</li>
+        <li>一镜一运镜（推、摇、移不同时写）。</li>
+        <li>单镜 ≤6 秒；8 秒以上出现动作走形、脸部漂移。</li>
+        <li>单人单主体，双人同框能拆就拆。</li>
+        <li>手部精细动作改中景或手出画。</li>
+        <li>不在画面里生成文字，招牌、手机屏、合同全部后期贴。</li>
+        <li>避开镜面、水面、玻璃。</li>
+        <li>复杂动作走参考视频或白模，不靠文字描述动作。</li>
+        <li>固定一段风格串，全剧复用，不每镜重写。</li>
+        <li>固定种子与参数；同场景镜头一次排完。</li>
+      </ol>
+
+      <h3 class="doc-h3">命中率目标与止损线</h3>
+      <table class="doc-table">
+        <thead>
+          <tr><th>类型</th><th>目标命中率</th><th>单镜止损线</th><th>触发后处理</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>漫剧</td><td>≥50%（2 抽 1 用）</td><td>6 次未命中</td><td>改构图 / 改参考 / 换模型</td></tr>
+          <tr><td>短剧</td><td>≥35%（3 抽 1 用）</td><td>8 次未命中</td><td>同上，或降级为静帧＋动效</td></tr>
+          <tr><td>广告</td><td>≥25%（4 抽 1 用）</td><td>10 次未命中</td><td>改设计，或该镜改实拍 / 合成</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="doc-h3">抽卡操作</h3>
+      <ul class="doc-ul">
+        <li>先出 1 条试水，命中后再生成 2–3 条变体挑最优，不一次开 8 条。</li>
+        <li>废片移入废片目录并标注原因（换脸 / 穿模），留作转场、空镜、反应镜。</li>
+      </ul>
+    </section>
+
+    <!-- ===== §7 音频 ===== -->
+    <section class="doc-section">
+      <div class="doc-sec-head">
+        <span class="doc-sec-num">§7</span>
+        <h2 class="doc-sec-title">配音、口型与音效</h2>
+      </div>
+
+      <ul class="doc-ul">
+        <li>一个角色一个音色，全剧不换，音色 ID 与角色卡绑定。</li>
+        <li>语速精确到 0.9x / 0.95x 这一级。</li>
+        <li>同一角色同一批次生成，不分次。</li>
+      </ul>
+
+      <h3 class="doc-h3">口型路线选择</h3>
+      <table class="doc-table">
+        <thead>
+          <tr><th>路线</th><th>做法</th><th>代价</th><th>适用</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>原生音画</td><td>生成视频时直接带台词与口型</td><td>改一句台词要重生成整条</td><td>台词锁死</td></tr>
+          <tr><td>后期口型</td><td>先出画面和配音，再用口型模型对齐</td><td>按秒计费；侧脸、遮挡、长台词易崩</td><td>台词会改、出海多语种</td></tr>
+        </tbody>
+      </table>
+      <p class="doc-p">判断：台词会改超过 3 次用后期，否则用原生。</p>
+
+      <h3 class="doc-h3">音效清单（按场景类型）</h3>
+      <table class="doc-table">
+        <thead>
+          <tr><th>场景</th><th>必备音效</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>室内日景</td><td>环境底噪、窗外远景声、衣物摩擦、杯子 / 纸张</td></tr>
+          <tr><td>室内夜景</td><td>空调 / 冰箱低频、钟表、脚步回响</td></tr>
+          <tr><td>冲突戏</td><td>心跳、耳鸣（高频细声）、突然静音</td></tr>
+          <tr><td>情绪戏</td><td>呼吸声、布料声、极轻环境音</td></tr>
+        </tbody>
+      </table>
+      <p class="doc-p">
+        拟音需覆盖：冰块落杯、拉链、高跟鞋落地、门轴、金属碰撞。
+      </p>
+      <p class="doc-p">
+        响度：信息流投放按 <code class="doc-code">-14 LUFS</code>，广播 / 电视按 <code class="doc-code">-23 LUFS</code>（EBU R128）或当地规范，不统一交付。
+      </p>
+    </section>
+
+    <!-- ===== §8 剪辑与交付 ===== -->
+    <section class="doc-section">
+      <div class="doc-sec-head">
+        <span class="doc-sec-num">§8</span>
+        <h2 class="doc-sec-title">剪辑与交付</h2>
+      </div>
+
+      <h3 class="doc-h3">节奏五条</h3>
+      <ol class="doc-ol">
+        <li>前 3 秒必须有事发生：无片头、无 logo、无空镜开场。</li>
+        <li>每 30 秒一个重音，对应剧本翻转点。</li>
+        <li>对话戏听句尾切，留 0.2 秒余量。</li>
+        <li>情绪戏多留 0.5 秒。</li>
+        <li>集尾停在钩子上直接黑屏，不淡出。</li>
+      </ol>
+
+      <h3 class="doc-h3">接缝处理</h3>
+      <ul class="doc-ul">
+        <li>色调不一致 → 用调整图层统一，不逐段调。</li>
+        <li>人物位置跳变 → 上一镜末尾加 3–5 帧同位置过渡镜。</li>
+        <li>动作接不上 → 中间插 0.5–1 秒空镜或道具特写，用声音连起来。</li>
+        <li>口型对不上 → 先修音频（微调语速），再剪画面（切掉嘴部特写）。</li>
+      </ul>
+
+      <h3 class="doc-h3">转场与字幕</h3>
+      <ul class="doc-ul">
+        <li>硬切覆盖 90%；叠化全片 ≤5 次；白闪 / 黑闪 ≤3 次，单次 ≤6 帧。</li>
+        <li>字幕一行 6–14 字，单行停留 ≥1.2 秒。</li>
+        <li>字幕位置避开平台右侧按钮区与底部信息区。</li>
+        <li>人名、地名全剧统一；AI 生成字幕逐条校对。</li>
+      </ul>
+
+      <h3 class="doc-h3">三段质检</h3>
+      <table class="doc-table">
+        <thead>
+          <tr><th>段</th><th>时长</th><th>执行人</th><th>检查项</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>技术</td><td>10 分钟</td><td>剪辑</td><td>时长 ±2 秒、无黑帧卡顿、音画同步、字幕无错字出框、响度达标</td></tr>
+          <tr><td>内容</td><td>20 分钟</td><td>导演</td><td>前 3 秒抓人、每 30 秒有重音、集尾钩子成立、无看不懂的段落</td></tr>
+          <tr><td>合规</td><td>15 分钟</td><td>质检 / 法务</td><td>AI 标识、无擦边暴力迷信歧视、无真实品牌机构人名、授权齐备、备案与节目编号</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="doc-h3">标识与备案</h3>
+      <ul class="doc-ul">
+        <li>显式标识：视频起始画面与播放周边显著位置，不得缩小或虚化。</li>
+        <li>隐式标识：文件元数据写入生成合成属性、服务提供者、内容编号。</li>
+        <li>微短剧每集明显位置标注；按投资额与题材分级——重点类备案公示＋发行许可证，普通类省级广电备案，其余平台自审＋节目编号。</li>
+      </ul>
+
+      <h3 class="doc-h3">交付包</h3>
+      <pre class="doc-pre">08_交付/
+├─ 成片/      EP01…EP60（字幕版 + 无字幕版）
+├─ 封面/      每集 3 版；主图用最强冲突帧 + 4–8 字标题
+├─ 文案/      标题 3 条（含钩子词）+ 简介
+├─ 素材/      高光片段 3–5 条/集（投流用）
+├─ 合规/      备案材料、授权台账、AI 标识截图
+└─ 母版/      无字幕无包装 clean 版（存档，供二次剪辑）</pre>
+    </section>
+
+    <!-- ===== §9 排期与指标 ===== -->
+    <section class="doc-section">
+      <div class="doc-sec-head">
+        <span class="doc-sec-num">§9</span>
+        <h2 class="doc-sec-title">排期与指标</h2>
+      </div>
+
+      <table class="doc-table dr-sched">
+        <thead>
+          <tr><th>阶段</th><th>20 集漫剧（14 天，3–4 人）</th><th>60 集短剧（21 天，8–10 人）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>剧本</td><td>D1–D4：立项、分集地图、前 5 集、定稿会</td><td>D1–D4：前 30 集一次过审</td></tr>
+          <tr><td>资产</td><td>D5–D6：角色卡、三视图、场景三视角、道具卡</td><td>D5–D7：与后 30 集剧本并行</td></tr>
+          <tr><td>分镜</td><td>D7–D8：全剧分镜表</td><td>D8–D10：首集与高潮集由最强导演做</td></tr>
+          <tr><td>生成</td><td>D9–D11：关键帧与视频并行</td><td>D11–D17：先交样片过平台审看，再分段并行</td></tr>
+          <tr><td>后期</td><td>D12–D13：配音、口型、音效、剪辑调色</td><td>D18–D20：精剪、调色、混音</td></tr>
+          <tr><td>交付</td><td>D14：质检、标识、备案、交付包</td><td>D21：质检、标识、备案</td></tr>
+        </tbody>
+      </table>
+      <p class="doc-p">7 天 60 集属于可上线但无返修余量的规格，仅适用于纯走量代工。</p>
+
+      <h3 class="doc-h3">五个指标</h3>
+      <table class="doc-table">
+        <thead>
+          <tr><th>指标</th><th>定义</th><th>健康值</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>抽卡命中率</td><td>可用条数 / 生成条数</td><td>漫剧 ≥50%，短剧 ≥35%</td></tr>
+          <tr><td>单分钟算力成本</td><td>算力总支出 / 成片分钟数</td><td>漫剧 ≤300 元，短剧 ≤600 元</td></tr>
+          <tr><td>单集成片工时</td><td>人时 / 集</td><td>漫剧 ≤8 人时，短剧 ≤24 人时</td></tr>
+          <tr><td>素材复用率</td><td>复用镜头数 / 总镜头数</td><td>≥15%</td></tr>
+          <tr><td>返修率</td><td>返修镜头 / 总镜头</td><td>≤10%</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="doc-h3">每日站会三问</h3>
+      <ol class="doc-ol">
+        <li>昨日命中率、废片主因。</li>
+        <li>今日卡在哪个镜头、是否换方案。</li>
+        <li>有无资产变更、影响哪些已生成镜头。</li>
+      </ol>
+
+      <h3 class="doc-h3">每剧收尾</h3>
+      <ul class="doc-ul">
+        <li>成本台账：单集算力、人时、单分钟成本。</li>
+        <li>废片归因报告：Top3 原因 + 已改的流程项。</li>
+        <li>资产复用清单。</li>
+        <li>第二部成本应比第一部低 30% 以上。</li>
+      </ul>
+    </section>
+
+    <!-- ===== §10 口径 ===== -->
+    <section class="doc-section">
+      <div class="doc-sec-head">
+        <span class="doc-sec-num">§10</span>
+        <h2 class="doc-sec-title">口径</h2>
+      </div>
+
+      <p class="doc-p">
+        内容来源：短剧创作者中心 IP 与投稿规则、漫剧 IP 库申请口径、剧本格式与节拍研究、视频模型提示词文档、AI 内容标识办法、微短剧发展管理办法、一线制作流程访谈。
+      </p>
+      <p class="doc-p">
+        平台政策、分账系数与模型能力高频变动。本页的价格、命中率、集数门槛均为量级参考，落地前按当期平台公告与广电最新文件复核；§2 的授权条款与 §8 的标识、备案要求优先复核。
+      </p>
+    </section>
+
+    <!-- ===== 文档尾 ===== -->
+    <div class="doc-end">
+      <a class="btn wf-link-btn doc-back-btn" href={BASE_URL}>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M17 10H3M3 10L9 4M3 10L9 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        返回作品集
+      </a>
+      <span class="doc-end-note">AI 短剧 / 漫剧 制作 SOP · 提炼自内部执行手册 v1.0（2026-12）· 完整版另含提示词全文库、负面词库与抽卡记录表模板</span>
+    </div>
+  </div>
+</Layout>

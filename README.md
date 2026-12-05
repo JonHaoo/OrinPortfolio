@@ -13,7 +13,7 @@
 ## 功能
 
 - 首页：Hero / 关于我 / 作品 / 方法论 / 阅读账本 / 联系方式
-- 独立页面：`/reading/` 阅读档案（编辑式数据叙事：四叙事阶段 / 逐日热力图 / 双口径分类对比 / 交互式图表）、`/workflow/` 研发工作流规范、`/design-sop/` 设计 SOP、`/prompts/` 提示词库（个人常用 Prompt 六类整理，一键复制 + 分类筛选）
+- 独立页面：`/reading/` 阅读档案（编辑式数据叙事：四叙事阶段 / 逐日热力图 / 双口径分类对比 / 交互式图表）、`/workflow/` 研发工作流规范、`/design-sop/` 设计 SOP、`/drama-sop/` 短剧制作 SOP、`/prompts/` 提示词库（个人常用 Prompt 六类整理，一键复制 + 分类筛选）
 - 阅读数据管线：`src/data/weread.json` 是站点唯一数据源；它由仓库同级的 `weread-data/export_site_data.py` 从微信读书 Agent API 原始快照加工而来（更新数据只需重跑脚本）
 - 明暗主题切换（右上角开关，localStorage 持久化）
 - 访问统计（自有轻量埋点：PV / 停留 / 点击 / 滚动 → EdgeOne 边缘函数 + KV，见 `docs/analytics/`）

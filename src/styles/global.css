@@ -35,7 +35,7 @@
   --font-latin: 'Archivo Black', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
   --font-body: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
 
-  /* ---------- Motion Tokens（SOP v3 §5.3 / MOTION_GUIDE §1）---------- */
+  /* ---------- Motion Tokens ---------- */
   /* Duration：Fast 120ms 微交互 / Base 200ms 组件过渡 / Slow 400ms 重点转场 */
   --dur-fast: 120ms;
   --dur-base: 200ms;
@@ -85,7 +85,7 @@
 
 html { background: var(--bg); }
 
-/* 平滑锚点滚动：仅在用户未偏好减少动效时启用（MOTION_GUIDE §3）*/
+/* 平滑锚点滚动：仅在用户未偏好减少动效时启用 */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
@@ -102,7 +102,7 @@ img { display: block; }
 
 a { color: inherit; text-decoration: none; }
 
-/* 键盘焦点：3px 描边 + 3px 间距，与卡片描边同语言（MOTION_GUIDE §3）*/
+/* 键盘焦点：3px 描边 + 3px 间距，与卡片描边同语言 */
 :focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
@@ -135,6 +135,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- 导航栏 ---------- */
 .site-header {
+  view-transition-name: site-header;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -194,7 +195,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* 导航高亮块：复用 hero-title-marker 荧光块语言（黄底描边块），
-   hover / active 从左向右展开（MOTION_GUIDE §2.3）*/
+   hover / active 从左向右展开 */
 .site-nav a::after {
   content: '';
   position: absolute;
@@ -212,6 +213,7 @@ a { color: inherit; text-decoration: none; }
 .site-nav a:hover::after,
 .site-nav a.active::after { transform: scaleX(1); }
 
+.site-nav a.active::after { background: var(--pink); }
 .site-nav a.active { font-weight: 700; }
 
 .nav-right {
@@ -273,7 +275,13 @@ a { color: inherit; text-decoration: none; }
   border-color: var(--card-line);
 }
 
-.theme-toggle .knob svg { transition: opacity var(--dur-fast) var(--ease-slide); }
+.theme-toggle .knob svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity var(--dur-fast) var(--ease-slide);
+}
 .theme-toggle .knob .knob-sun { opacity: 1; }
 .theme-toggle .knob .knob-moon { opacity: 0; }
 :root[data-theme='dark'] .theme-toggle .knob .knob-sun { opacity: 0; }
@@ -295,13 +303,20 @@ a { color: inherit; text-decoration: none; }
   transition: box-shadow var(--dur-fast) var(--ease-pop), transform var(--dur-fast) var(--ease-pop);
 }
 
-/* P3-2：箭头方向性微移（MOTION_GUIDE §2.5）——箭头表"前往"，
+/* 箭头方向性微移——箭头表"前往"，
    悬停时先走一步是最便宜的语义化微交互；transform only */
 .btn svg {
   transition: transform var(--dur-fast) var(--ease-pop);
 }
 .btn:hover svg {
   transform: translateX(4px);
+}
+.btn-home svg {
+  filter: drop-shadow(3px 3px 0 var(--yellow));
+}
+.btn-home:hover svg {
+  transform: translateX(-4px);
+  filter: drop-shadow(3px 3px 0 var(--pink));
 }
 
 .btn-cta {
@@ -314,8 +329,19 @@ a { color: inherit; text-decoration: none; }
   color: #141414;
 }
 
+.btn-cta.btn-home {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--ink);
+}
+
 .btn-cta:hover { box-shadow: 7px 7px 0 0 var(--shadow-color); }
 .btn-cta:active { transform: translate(4px, 4px); box-shadow: none; }
+.btn-cta.btn-home:hover { box-shadow: none; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -375,13 +401,13 @@ a { color: inherit; text-decoration: none; }
   color: #141414;
 }
 
-/* 三句能力引导词：黑底黄字小标签，与荧光标题块呼应 */
+/* 三句能力引导词：黑底强调色小标签，与标题块呼应 */
 .hero-sub strong {
   display: inline-block;
   padding: 1px 10px;
   margin-right: 4px;
   background: #141414;
-  color: var(--yellow);
+  color: #FFDC58;
   font-weight: 900;
 }
 
@@ -530,7 +556,7 @@ body.hero-3d-mode .hero-image-card .hero-avatar-poster {
   outline-offset: 2px;
 }
 
-/* 3D 激活态：黑底黄字 */
+/* 3D 激活态：黑底强调色文字 */
 body.hero-3d-mode .hero-mode-toggle {
   background: #141414;
   color: var(--yellow);
@@ -568,9 +594,9 @@ body.hero-3d-mode .hero-mode-toggle {
   height: 44px;
 }
 
-/* ---------- Hero 入场编排（MOTION_GUIDE §2.1：拍上去，一次性 ≤900ms）----------
+/* ---------- Hero 入场编排：一次性 ≤900ms ----------
    仅在用户未偏好减少动效时播放；结束后元素完全静态。
-   幕序：①贴纸徽章拍上 → ②标题逐行揭示（neo-home .hl-line）→ ③副文案+CTA抬升 → ④插画卡拍上 → ⑤圆徽章弹入 */
+   幕序：徽章与标题先后进入，随后出现副文案、CTA 与插画卡 */
 @media (prefers-reduced-motion: no-preference) {
   .hero-badge,
   .hero-sub,
@@ -662,7 +688,7 @@ body.hero-3d-mode .hero-mode-toggle {
   }
 }
 
-/* ---------- 区块 reveal（MOTION_GUIDE §2.2，scroll-driven CSS 渐进增强）----------
+/* ---------- 区块 reveal：scroll-driven CSS 渐进增强 ----------
    About/Stats 区块抬升 + section-tag pop。
    @supports 不满足时静态呈现——无动画≠坏体验。 */
 @supports (animation-timeline: view()) {
@@ -699,7 +725,7 @@ body.hero-3d-mode .hero-mode-toggle {
   overflow: hidden;
 }
 
-/* ---------- 跨页 View Transitions（MOTION_GUIDE §2.4-A）----------
+/* ---------- 跨页 View Transitions ----------
    logo / 主题开关 / CTA 在两页 header 中结构一致，挂 view-transition-name
    由 Astro <ClientRouter /> 跨页 morph 为同一实体；不支持的浏览器自动退回普通加载。 */
 .vt-logo { view-transition-name: site-logo; }
@@ -1145,7 +1171,7 @@ body.hero-3d-mode .hero-mode-toggle {
 }
 
 /* 深色模式：规范页卡片换深灰底（--surface 白底保留给首页卡片贴纸感），
-   代码块固定黑底黄字，避免奶油文字落在白卡上看不清 */
+   代码块固定黑底强调色文字，避免奶油文字落在白卡上看不清 */
 :root[data-theme='dark'] .doc-section {
   background: #333333;
 }
@@ -1170,7 +1196,7 @@ body.hero-3d-mode .hero-mode-toggle {
 
 .doc-back-btn {
   padding: 16px 32px;
-  background: var(--yellow);
+  background: var(--pink);
   border: 3px solid var(--card-line);
   box-shadow: 5px 5px 0 0 var(--shadow-color);
   display: inline-flex;
@@ -1248,7 +1274,7 @@ body.hero-3d-mode .hero-mode-toggle {
 
 /* 激活态吃自己分类的贴纸色（全部=黄），配色编码一眼可辨 */
 .pk-filter-btn.is-active {
-  background: var(--yellow);
+  background: var(--pink);
   color: #141414;
   font-weight: 700;
   box-shadow: 4px 4px 0 0 var(--shadow-color);
@@ -1342,7 +1368,7 @@ body.hero-3d-mode .hero-mode-toggle {
   gap: 8px;
   padding: 10px 16px;
   background: var(--ink);
-  color: var(--on-ink);
+  color: var(--pink);
   border: 2px solid var(--card-line);
   box-shadow: 4px 4px 0 0 var(--shadow-color);
   font-family: var(--font-body);
@@ -1429,7 +1455,7 @@ body.hero-3d-mode .hero-mode-toggle {
   transition: background var(--dur-base) var(--ease-slide), color var(--dur-base) var(--ease-slide);
 }
 
-/* 【填空位】高亮：黄字 + 虚线下划；复制走 pre.textContent 不受影响 */
+/* 【填空位】高亮：强调色文字 + 虚线下划；复制走 pre.textContent 不受影响 */
 .pk-ph {
   color: var(--yellow);
   font-weight: 700;
@@ -1449,16 +1475,16 @@ body.hero-3d-mode .hero-mode-toggle {
   border: 0;
 }
 
-/* 深色模式：卡片同 doc-section 换深灰，代码块固定黑底黄字 */
+/* 深色模式：卡片同 doc-section 换深灰，代码块固定黑底强调色文字 */
 :root[data-theme='dark'] .pk-card { background: #333333; }
 :root[data-theme='dark'] .pk-filter-btn { background: #333333; }
-:root[data-theme='dark'] .pk-filter-btn.is-active { background: var(--yellow); color: #141414; }
+:root[data-theme='dark'] .pk-filter-btn.is-active { background: var(--pink); color: #141414; }
 :root[data-theme='dark'] .pk-filter-btn.is-active[data-cat='learn'] { background: var(--pink); }
 :root[data-theme='dark'] .pk-filter-btn.is-active[data-cat='solve'] { background: var(--blue); }
 :root[data-theme='dark'] .pk-filter-btn.is-active[data-cat='decide'] { background: var(--green); }
 :root[data-theme='dark'] .pk-filter-btn.is-active[data-cat='self'] { background: var(--orange); }
 :root[data-theme='dark'] .pk-filter-btn.is-active[data-cat='build'] { background: var(--ink); color: var(--on-ink); }
-:root[data-theme='dark'] .pk-copy { background: var(--ink); color: var(--on-ink); }
+:root[data-theme='dark'] .pk-copy { background: #141414; color: var(--pink); }
 :root[data-theme='dark'] .pk-pre { background: #141414; border-color: #FFF5E6; color: #FFDC58; }
 
 @media (max-width: 720px) {
@@ -1808,7 +1834,7 @@ body.hero-3d-mode .hero-mode-toggle {
 .rdx-chip:hover { border-color: var(--ink); }
 
 .rdx-chip.is-active {
-  background: var(--yellow);
+  background: var(--pink);
   border-color: var(--ink);
   color: #141414;
 }

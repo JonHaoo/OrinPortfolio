@@ -1,0 +1,178 @@
+/* ============================================================
+   BASE — 重置与排版基线
+   ------------------------------------------------------------
+   从零重写，不引入 global.css / neo-*.css 的任何规则。
+   旧站的问题之一是 6 层样式互相覆盖（31 处类名重复定义），
+   新体系只有三层：tokens（变量）→ base（元素与排版）→ 组件 scoped。
+
+   字体策略（2026-12-03 实测决定）：
+   标题不用 ZCOOL QingKe HuangYou —— 宽扁复古体在 100px 以上笔画肥厚、
+   字与字粘连。中文标题走系统黑体栈（PingFang SC 等）的 bold，
+   拉丁与数字用 Archivo Black 制造字重对比。
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* 锚点滚动留出固定导航的高度 */
+  scroll-padding-top: 88px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--v2-paper);
+  color: var(--v2-ink);
+  font-family: var(--v2-font-body);
+  font-size: var(--v2-fs-body);
+  line-height: 1.72;
+  letter-spacing: 0.005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* 溢出裁切：旋转与出血元素不得产生横向滚动条 */
+  overflow-x: clip;
+}
+
+/* ---------- 元素重置 ---------- */
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ol, ul {
+  margin: 0;
+}
+
+ol, ul {
+  padding: 0;
+  list-style: none;
+}
+
+img, svg, video, canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* ---------- 排版基线 ---------- */
+/* 中文与拉丁之间留缝：由 CSS 直接给 letter-spacing 做不到逐字符，
+   这里用 word-spacing 兜一层，具体标题组件里再手动控制 */
+:lang(zh) {
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+
+::selection {
+  background: var(--v2-accent);
+  color: #fff;
+}
+
+/* 键盘焦点：实线，不用虚线（与编辑式的克制一致） */
+:focus-visible {
+  outline: 2px solid var(--v2-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- 通用排版元件 ---------- */
+.v2-kicker {
+  display: block;
+  font-family: var(--v2-font-data);
+  font-size: var(--v2-fs-meta);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--v2-ink-3);
+}
+
+.v2-lead {
+  font-size: var(--v2-fs-lead);
+  line-height: 1.66;
+  color: var(--v2-ink-2);
+  max-width: 56ch;
+}
+
+.v2-measure {
+  max-width: var(--v2-measure);
+}
+
+.v2-hairline {
+  height: 1px;
+  background: var(--v2-line);
+  border: 0;
+}
+
+/* 章节容器：统一节奏 */
+.v2-section {
+  padding-block: var(--v2-section-gap);
+}
+
+.v2-section--tight {
+  padding-block: var(--v2-section-gap-tight);
+}
+
+.v2-wrap {
+  width: 100%;
+  max-width: var(--v2-max-w);
+  margin-inline: auto;
+  padding-inline: var(--v2-margin);
+}
+
+/* ---------- 无障碍 ---------- */
+.v2-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 跳过导航 */
+.v2-skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--v2-ink);
+  color: var(--v2-paper);
+  font-size: 13px;
+  transform: translateY(-200%);
+  transition: transform var(--v2-dur-micro) var(--v2-ease-out-expo);
+}
+.v2-skip:focus-visible {
+  transform: translateY(0);
+}
+
+/* ---------- 降级 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

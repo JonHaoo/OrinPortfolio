@@ -1,0 +1,192 @@
+---
+// 作品 —— 三个案例纵向排列
+// 旧版是"左侧索引 + 右侧单面板"的主从切换，实际只显示一个案例，
+// 招聘方要挨个点才能看全。这里改为纵向条目：三个案例一屏半内看全，
+// 每个条目配一张系统装置图（SVG，传达机制而非模拟界面）。
+import { workCases } from '../../data/works';
+
+const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : import.meta.env.BASE_URL + '/';
+
+// 装置图与案例的对应关系：图表达的是该案例的核心结构
+const diagram: Record<string, string> = {
+  'ai-dialogue-assistant': 'system-routing.svg',
+  'ads-data-dashboard': 'system-pipeline.svg',
+  'short-drama-license-platform': 'system-architecture.svg',
+};
+---
+
+<section class="wk v2-section" id="works" aria-labelledby="wk-title">
+  <div class="wk__progress" data-works-progress aria-hidden="true"><i></i></div>
+
+  <div class="v2-wrap">
+    <header class="wk__head" data-reveal data-reveal-children>
+      <span class="v2-kicker">02 — Selected Works</span>
+      <h2 class="wk__title" id="wk-title">三个案例</h2>
+    </header>
+
+    <ol class="wk__list" data-works-list>
+      {workCases.map((w, i) => (
+        <li class="wk__item" data-work-item style={`--i:${i}`}>
+          <span class="wk__ghost" aria-hidden="true">{w.num}</span>
+          <div class="wk__info">
+            <div class="wk__meta">
+              <span class="wk__num">{w.num}</span>
+              <span class="wk__type">{w.type}</span>
+            </div>
+
+            <h3 class="wk__name">
+              {w.title}<span class="wk__accent">{w.titleAccent}</span>
+            </h3>
+
+            <p class="wk__lead">{w.lead}</p>
+
+            <ul class="wk__tags">
+              {w.chips.map((c) => <li>{c}</li>)}
+            </ul>
+
+            <a class="wk__more" href={`${BASE_URL}works/${w.slug}/`}>
+              看完整案例
+              <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M3 10H17M17 10L11 4M17 10L11 16" stroke="currentColor"
+                  stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+
+          <figure class="wk__figure">
+            <img src={`${BASE_URL}media/works/${diagram[w.slug] ?? 'system-routing.svg'}`}
+              width="1200" height="750"
+              alt={`${w.title}${w.titleAccent} 的系统结构图`}
+              loading="lazy" decoding="async" />
+          </figure>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .wk__head {
+    display: grid;
+    gap: 14px;
+    margin-bottom: clamp(40px, 5.5vw, 72px);
+  }
+
+  .wk__title {
+    font-size: var(--v2-fs-display-m);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+
+  /* 案例条目：文字与装置图交替左右，形成错落节奏 */
+  .wk__item {
+    position: relative;
+    overflow: clip;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: var(--v2-gutter);
+    align-items: center;
+    padding-block: clamp(40px, 6vw, 80px);
+    border-top: 1px solid var(--v2-line);
+  }
+  .wk__item:last-child { border-bottom: 1px solid var(--v2-line); }
+
+  .wk__info { grid-column: 1 / span 5; position: relative; z-index: 1; }
+  .wk__figure { grid-column: 7 / -1; position: relative; z-index: 1; }
+
+  /* 偶数项左右互换 */
+  .wk__item:nth-child(even) .wk__info { grid-column: 8 / -1; order: 2; }
+  .wk__item:nth-child(even) .wk__figure { grid-column: 1 / span 6; order: 1; }
+
+  .wk__meta {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .wk__num {
+    font-family: var(--v2-font-data);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--v2-accent);
+  }
+  .wk__type {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--v2-ink-3);
+  }
+
+  .wk__name {
+    font-size: clamp(24px, 2.8vw, 38px);
+    font-weight: 700;
+    line-height: 1.16;
+    letter-spacing: -0.022em;
+  }
+  .wk__accent {
+    color: var(--v2-ink-3);
+    font-weight: 400;
+  }
+
+  .wk__lead {
+    margin-top: 14px;
+    font-size: 14.5px;
+    line-height: 1.78;
+    color: var(--v2-ink-2);
+    max-width: 42ch;
+  }
+
+  .wk__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin-top: 18px;
+    font-family: var(--v2-font-data);
+    font-size: 11px;
+    color: var(--v2-ink-3);
+  }
+  .wk__tags li {
+    padding: 3px 8px;
+    border: 1px solid var(--v2-line);
+  }
+
+  .wk__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 22px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--v2-ink);
+    padding-bottom: 3px;
+    transition: color var(--v2-dur-micro) var(--v2-ease-in-out),
+                border-color var(--v2-dur-micro) var(--v2-ease-in-out);
+  }
+  .wk__more:hover { color: var(--v2-accent); border-color: var(--v2-accent); }
+  .wk__more svg { transition: transform var(--v2-dur-micro) var(--v2-ease-out-expo); }
+  .wk__more:hover svg { transform: translateX(3px); }
+
+  .wk__figure {
+    margin: 0;
+    border: 1px solid var(--v2-line);
+    background: var(--v2-paper-2);
+    overflow: hidden;
+  }
+  .wk__figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform var(--v2-dur-ui) var(--v2-ease-out-expo);
+  }
+  .wk__figure:hover img { transform: scale(1.015); }
+
+  @media (max-width: 1023px) {
+    .wk__item { grid-template-columns: 1fr; row-gap: var(--v2-sp-6); }
+    .wk__info,
+    .wk__item:nth-child(even) .wk__info { grid-column: 1; order: 1; }
+    .wk__figure,
+    .wk__item:nth-child(even) .wk__figure { grid-column: 1; order: 2; }
+    .wk__lead { max-width: 56ch; }
+  }
+</style>

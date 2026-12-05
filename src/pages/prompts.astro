@@ -22,7 +22,6 @@ function phSegs(text: string): string[] {
 ---
 
 <Layout
-  fluid
   title={`提示词库 · ${prompts.length} 条可复用 Prompt · Orin`}
   description="我自己高频复用的提示词库：按问清问题、学习、解决问题、决策、认识自己、工程开发六类整理，点「复制全文」即取用，【方括号】内替换为你的具体情况。"
 >
@@ -42,7 +41,11 @@ function phSegs(text: string): string[] {
     <div class="nav-right">
       <ThemeToggle />
 
-      <a class="btn btn-cta vt-cta" href={`${BASE_URL}#contact`}>联系我</a>
+      <a class="btn btn-cta vt-cta btn-home" href={BASE_URL} aria-label="回到首页">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 0 14h-1" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
     </div>
   </header>
 
@@ -121,7 +124,7 @@ function phSegs(text: string): string[] {
     <div class="doc-end">
       <a class="btn wf-link-btn doc-back-btn" href={BASE_URL}>
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M17 10H3M3 10L9 4M3 10L9 16" stroke="#FFDC58" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M17 10H3M3 10L9 4M3 10L9 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         返回作品集
       </a>

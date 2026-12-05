@@ -5,7 +5,6 @@ const BASE_URL = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_U
 ---
 
 <Layout
-  fluid
   title="AI 辅助研发工作流规范 · Orin"
   description="我自己沉淀并正在使用的 AI 辅助研发流程：按风险分快慢车道，小步实现，每个结论都要有证据，人保留产品判断和高风险决策权。"
 >
@@ -25,7 +24,11 @@ const BASE_URL = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_U
     <div class="nav-right">
       <ThemeToggle />
 
-      <a class="btn btn-cta vt-cta" href={`${BASE_URL}#contact`}>联系我</a>
+      <a class="btn btn-cta vt-cta btn-home" href={BASE_URL} aria-label="回到首页">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 0 14h-1" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
     </div>
   </header>
 
@@ -1135,7 +1138,7 @@ Last updated: &lt;日期&gt;
     <div class="doc-end">
       <a class="btn wf-link-btn doc-back-btn" href={BASE_URL}>
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M17 10H3M3 10L9 4M3 10L9 16" stroke="#FFDC58" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M17 10H3M3 10L9 4M3 10L9 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         返回作品集
       </a>

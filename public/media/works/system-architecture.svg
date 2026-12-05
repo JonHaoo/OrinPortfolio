@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="系统装置图：权限层以角色与模块的授权矩阵约束访问边界，四个业务模块建立在公共组件层之上，前端负责人负责技术选型、权限设计与规范制定">
+  <defs>
+    <pattern id="dot4" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#14140F" opacity="0.18"/>
+    </pattern>
+    <style>
+      .lbl   { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: 0.08em; fill: #14140F; }
+      .kicker{ font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.18em; fill: #7A776C; }
+      .num   { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 12px; fill: #7A776C; }
+      .title { font-family: -apple-system, "PingFang SC", sans-serif; font-size: 26px; font-weight: 700; fill: #14140F; letter-spacing: -0.01em; }
+      .sub   { font-family: -apple-system, "PingFang SC", sans-serif; font-size: 15px; fill: #3A3A32; }
+      .line  { stroke: #14140F; stroke-width: 1; fill: none; opacity: 0.45; }
+      .flow  { stroke: #6C3BFF; stroke-width: 1.5; fill: none; }
+      .dash  { stroke: #14140F; stroke-width: 1.25; fill: none; stroke-dasharray: 6 5; opacity: 0.5; }
+      .box   { fill: #F4F0E8; stroke: #14140F; stroke-width: 1.25; }
+      .boxa  { fill: #6C3BFF; }
+      .cell  { fill: #F4F0E8; stroke: #14140F; stroke-width: 0.75; opacity: 0.85; }
+      .on      { fill: #6C3BFF; }
+      .on-accent      { fill: #FFFFFF; }
+      .on-accent-soft { fill: #FFFFFF; opacity: 0.74; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="750" fill="#EAE5DA"/>
+  <rect width="1200" height="750" fill="url(#dot4)"/>
+
+  <text class="kicker" x="64" y="72">SYSTEM DIAGRAM / 03</text>
+  <text class="title"  x="64" y="112">分层架构 · 权限先行</text>
+  <text class="sub"    x="64" y="142">多模块系统的一致性问题，不在业务层解决，在公共层和权限层解决。</text>
+  <line class="line" x1="64" y1="168" x2="1136" y2="168"/>
+
+  <!-- ============ 01 / 权限矩阵 ============ -->
+  <text class="kicker" x="64" y="204">01 / PERMISSION — 角色 × 模块</text>
+
+  <!-- 列头（4 列，每列 76 宽 + 4 间隙，起点 x=118） -->
+  <g>
+    <text class="num" x="156" y="230" text-anchor="middle">内容方</text>
+    <text class="num" x="236" y="230" text-anchor="middle">购买方</text>
+    <text class="num" x="316" y="230" text-anchor="middle">运营</text>
+    <text class="num" x="396" y="230" text-anchor="middle">管理员</text>
+  </g>
+
+  <!-- 行头 -->
+  <g>
+    <text class="num" x="108" y="259" text-anchor="end">内容</text>
+    <text class="num" x="108" y="295" text-anchor="end">交易</text>
+    <text class="num" x="108" y="331" text-anchor="end">结算</text>
+    <text class="num" x="108" y="367" text-anchor="end">配置</text>
+  </g>
+
+  <!-- 未授权格（底板） -->
+  <g class="cell">
+    <rect x="118" y="238" width="76" height="32"/><rect x="198" y="238" width="76" height="32"/>
+    <rect x="278" y="238" width="76" height="32"/><rect x="358" y="238" width="76" height="32"/>
+    <rect x="118" y="274" width="76" height="32"/><rect x="198" y="274" width="76" height="32"/>
+    <rect x="278" y="274" width="76" height="32"/><rect x="358" y="274" width="76" height="32"/>
+    <rect x="118" y="310" width="76" height="32"/><rect x="198" y="310" width="76" height="32"/>
+    <rect x="278" y="310" width="76" height="32"/><rect x="358" y="310" width="76" height="32"/>
+    <rect x="118" y="346" width="76" height="32"/><rect x="198" y="346" width="76" height="32"/>
+    <rect x="278" y="346" width="76" height="32"/><rect x="358" y="346" width="76" height="32"/>
+  </g>
+
+  <!-- 授权格：内缩 2px 形成自然间隙，避免与底板描边叠成脏边 -->
+  <g fill="#6C3BFF">
+    <rect x="120" y="240" width="72" height="28"/><rect x="120" y="276" width="72" height="28"/>
+    <rect x="200" y="276" width="72" height="28"/><rect x="200" y="312" width="72" height="28"/>
+    <rect x="280" y="240" width="72" height="28"/><rect x="280" y="312" width="72" height="28"/>
+    <rect x="360" y="240" width="72" height="28"/><rect x="360" y="276" width="72" height="28"/>
+    <rect x="360" y="312" width="72" height="28"/><rect x="360" y="348" width="72" height="28"/>
+  </g>
+
+  <!-- 授权格内的规则说明 -->
+  <path class="dash" d="M452 290 H 500"/>
+  <text class="num" x="512" y="284">授权判断集中在路由与数据层</text>
+  <text class="num" x="512" y="302" opacity="0.66">不在每个页面里各写一遍 —— 否则六个模块六套规则</text>
+
+  <!-- ============ 02 / 业务模块 ============ -->
+  <path class="flow" d="M278 378 V 428"/>
+  <text class="kicker" x="64" y="416">02 / MODULES</text>
+
+  <g>
+    <rect class="box" x="64" y="428" width="248" height="80"/>
+    <text class="lbl" x="84" y="456">版权内容</text>
+    <text class="num" x="84" y="480">剧集 · 授权范围 · 上架</text>
+  </g>
+  <g>
+    <rect class="box" x="332" y="428" width="248" height="80"/>
+    <text class="lbl" x="352" y="456">交易撮合</text>
+    <text class="num" x="352" y="480">询价 · 订单 · 合同</text>
+  </g>
+  <g>
+    <rect class="box" x="600" y="428" width="248" height="80"/>
+    <text class="lbl" x="620" y="456">结算</text>
+    <text class="num" x="620" y="480">分账 · 对账 · 发票</text>
+  </g>
+  <g>
+    <rect class="box" x="868" y="428" width="248" height="80"/>
+    <text class="lbl" x="888" y="456">客户端</text>
+    <text class="num" x="888" y="480">多端适配 · 交互一致</text>
+  </g>
+
+  <!-- ============ 03 / 公共层 ============ -->
+  <path class="flow" d="M188 508 V 566"/>
+  <path class="flow" d="M456 508 V 566"/>
+  <path class="flow" d="M724 508 V 566"/>
+  <path class="flow" d="M992 508 V 566"/>
+
+  <text class="kicker" x="64" y="552">03 / FOUNDATION</text>
+
+  <g>
+    <rect class="boxa" x="64" y="566" width="770" height="96"/>
+    <text class="kicker on-accent-soft" x="88" y="594">SHARED LAYER</text>
+    <text class="lbl on-accent" x="88" y="620">公共组件封装 · 开发规范 · 技术选型</text>
+    <text class="num on-accent-soft" x="88" y="642">表格 / 表单 / 弹窗 / 校验统一在此</text>
+  </g>
+
+  <!-- 右侧：为什么放在这一层 -->
+  <path class="dash" d="M846 614 H 890"/>
+  <text class="num" x="902" y="608">一致性在这里被强制</text>
+  <text class="num" x="902" y="626" opacity="0.66">靠在业务层自觉，一定走形</text>
+
+  <line class="line" x1="64" y1="700" x2="1136" y2="700" opacity="0.25"/>
+  <text class="kicker" x="64" y="722">ROLE — 前端负责人：技术预研选型 · 权限设计 · 客户端开发</text>
+  <text class="num" x="1136" y="722" text-anchor="end">ORIN / 2026</text>
+</svg>

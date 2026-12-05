@@ -8,7 +8,6 @@ const BASE_URL = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_U
 ---
 
 <Layout
-  fluid
   title="AI 辅助 UI/UX 设计 SOP · Orin"
   description="一套可复用、可配置的 AI 辅助产品设计与前端开发流程：视觉风格、体验模式、动效语言三维独立决策，九维基准验收，每个结论都要有真实证据。"
 >
@@ -28,7 +27,11 @@ const BASE_URL = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_U
     <div class="nav-right">
       <ThemeToggle />
 
-      <a class="btn btn-cta vt-cta" href={`${BASE_URL}#contact`}>联系我</a>
+      <a class="btn btn-cta vt-cta btn-home" href={BASE_URL} aria-label="回到首页">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 0 14h-1" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
     </div>
   </header>
 
@@ -282,7 +285,7 @@ R3   16 → 18 / 18   移动端断点重排（四视口实测零溢出）
   · View Transition 手写 clip-path 动画必须 fill: forwards，否则终态回闪
   · 动效性能结论必须用 longtask 等非侵入指标交叉验证</pre>
       <p class="doc-p">
-        设计规则与验收记录以文档形式随源码沉淀在仓库 <code class="doc-code">docs/design/</code> 下（MOTION_GUIDE、VISUAL_BENCHMARK、DESIGN_CONFIG），流程可复现、结论可追溯——这正是我把「AI 辅助设计」当作一条可管理的工程流程而非一次性运气的核心做法。
+        设计规则从需求判断、方案取舍到验收都有明确依据，并在实际项目中持续验证。把「AI 辅助设计」作为可管理的工程流程，而不是一次性运气。
       </p>
     </section>
 
@@ -290,7 +293,7 @@ R3   16 → 18 / 18   移动端断点重排（四视口实测零溢出）
     <div class="doc-end">
       <a class="btn wf-link-btn doc-back-btn" href={BASE_URL}>
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M17 10H3M3 10L9 4M3 10L9 16" stroke="#FFDC58" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M17 10H3M3 10L9 4M3 10L9 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
         返回作品集
       </a>

@@ -24,7 +24,7 @@ const title = `${item.title}${item.titleAccent} · 过程档案 · Orin`;
 const description = item.lead;
 ---
 
-<Layout fluid title={title} description={description}>
+<Layout title={title} description={description}>
   <header class="site-header doc-header">
     <a class="logo vt-logo" href={BASE_URL} aria-label="返回作品集首页">
       <div class="logo-square"><span>O</span></div>
@@ -40,7 +40,11 @@ const description = item.lead;
 
     <div class="nav-right">
       <ThemeToggle />
-      <a class="btn btn-cta vt-cta" href={`${BASE_URL}#contact`}>联系我</a>
+      <a class="btn btn-cta vt-cta btn-home" href={BASE_URL} aria-label="回到首页">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 0 14h-1" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
     </div>
   </header>
 

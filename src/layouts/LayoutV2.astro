@@ -1,0 +1,115 @@
+---
+// Layout V2 —— 全站新底座
+// ------------------------------------------------------------
+// 与旧 Layout 的根本差异：
+//   1. 没有 .viewport-scaler / transform: scale()。旧方案把 1440 设计稿整体缩放，
+//      带来三个硬伤：vw 单位失效、position:fixed 基准错乱、pin/scrub 无法实现。
+//      这里改为真响应式：clamp + 栅格 + 断点。
+//   2. 只加载 v2/tokens.css 与 v2/base.css，不加载 global.css 与 neo-*.css。
+//   3. 语义标签：header / main / section / article / footer。
+//   4. 保留旧站已验证的机制：主题 localStorage、View Transition 扩散、
+//      ClientRouter 软导航幂等、BASE_URL 子路径、埋点。
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource/archivo-black';
+import '@fontsource/space-grotesk/400.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
+import '../styles/v2/tokens.css';
+import '../styles/v2/base.css';
+import '../styles/v2/cinema.css';
+import '../styles/v2/grid.css';
+import SiteHeader from '../components/v2/SiteHeader.astro';
+import SiteFooter from '../components/v2/SiteFooter.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** 隐藏页脚（子页面自带宽页脚时用） */
+  bare?: boolean;
+}
+
+const {
+  title = 'Orin · AI 应用开发工程师',
+  description = '企业级前端工程出身，做 AI 应用落地：提示词工程、智能助手交付、技术与业务的双向转译。',
+  bare = false,
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F4F0E8" />
+    <title>{title}</title>
+
+    <!-- 主题初始化：同步执行于解析期，避免刷新闪白。
+         data-astro-rerun 让 ClientRouter 软导航换页时重跑，否则静态默认值会重置主题 -->
+    <script is:inline data-astro-rerun>
+      (function () {
+        var t = 'light';
+        try { t = localStorage.getItem('theme') || 'light'; } catch (e) {}
+        document.documentElement.dataset.theme = t;
+        // Keep Astro's incoming document from briefly resetting the active theme to light.
+        document.addEventListener('astro:before-swap', function (event) {
+          event.newDocument.documentElement.dataset.theme =
+            document.documentElement.dataset.theme || 'light';
+        }, { once: true });
+      })();
+    </script>
+
+    <!-- 运动初始态：解析期就挂类，避免"先看见再藏起来"的闪烁。
+         reduced-motion 时不挂，页面保持完整静态排版。 -->
+    <script is:inline data-astro-rerun>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-motion');
+      }
+    </script>
+
+    <!-- 主题扩散动画：新快照层以圆形从开关位置铺开 -->
+    <style is:inline>
+      html.vt-freeze::view-transition-old(root),
+      html.vt-freeze::view-transition-new(root) {
+        animation: none;
+        mix-blend-mode: normal;
+      }
+      html.vt-freeze::view-transition-new(root) {
+        z-index: 9999;
+        clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%));
+      }
+      /* 快照捕获期冻结页面自身过渡：避免半过渡色被烙进图层，也省掉同帧样式重算 */
+      html.vt-freeze,
+      html.vt-freeze *,
+      html.vt-freeze *::before,
+      html.vt-freeze *::after {
+        transition: none !important;
+        animation-play-state: paused !important;
+      }
+      html.vt-freeze .sh__theme-dot {
+        transition: transform var(--v2-dur-ui) var(--v2-ease-out-expo) !important;
+      }
+    </style>
+  </head>
+
+  <body>
+    <ClientRouter />
+    <a class="v2-skip" href="#main">跳到主内容</a>
+    <SiteHeader />
+    <main id="main">
+      <slot />
+    </main>
+    {!bare && <SiteFooter />}
+
+    <!-- 电影感运动引擎：Lenis + ScrollTrigger，自带软导航生命周期 -->
+    <script>
+      import '../scripts/cinema';
+    </script>
+
+    <!-- 埋点：沿用已有实现，内部自行处理软导航的 PV 与停留上报 -->
+    <script>
+      import '../scripts/analytics';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,163 @@
+---
+// 页脚 —— 联系入口
+// 内容沿用旧版（邮箱 / 电话 / 导航 / GitHub），结构与样式全部重写。
+// 旧版的「DESIGNED WITH NEO-BRUTALISM」随风格变更失效，改为中性署名。
+const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : import.meta.env.BASE_URL + '/';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="sf" id="contact">
+  <div class="v2-wrap">
+    <div class="sf__head">
+      <span class="v2-kicker">Contact — 04</span>
+      <h2 class="sf__title">欢迎联系洽谈</h2>
+      <p class="sf__sub">
+        想聊 AI 落地、交付方式，或者只是想看看这套做法适不适合你的团队，直接写信。
+      </p>
+    </div>
+
+    <div class="sf__grid">
+      <div class="sf__col sf__col--wide">
+        <span class="sf__col-title">直接联系</span>
+        <a class="sf__mail" href="mailto:670243280@qq.com">670243280@qq.com</a>
+        <a class="sf__tel" href="tel:19092408896">19092408896</a>
+        <span class="sf__plain">现居广州 · 接受远程</span>
+      </div>
+
+      <nav class="sf__col" aria-label="站内导航">
+        <span class="sf__col-title">站内</span>
+        <a href="#about">关于</a>
+        <a href="#works">作品</a>
+        <a href="#method">方法</a>
+      </nav>
+
+      <nav class="sf__col" aria-label="文档">
+        <span class="sf__col-title">文档</span>
+        <a href={`${BASE_URL}workflow/`}>AI 研发工作流</a>
+        <a href={`${BASE_URL}design-sop/`}>设计 SOP</a>
+        <a href={`${BASE_URL}prompts/`}>提示词库</a>
+      </nav>
+
+      <nav class="sf__col" aria-label="外部链接">
+        <span class="sf__col-title">外部</span>
+        <a href="https://github.com/JonHaoo/OrinPortfolio" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:670243280@qq.com">邮件</a>
+      </nav>
+    </div>
+
+    <div class="sf__bottom">
+      <span>© {year} Orin</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .sf {
+    padding-block: var(--v2-section-gap-tight) var(--v2-sp-8);
+    border-top: 1px solid var(--v2-line);
+    background: var(--v2-paper);
+  }
+
+  .sf__head {
+    display: grid;
+    gap: var(--v2-sp-4);
+    padding-bottom: var(--v2-sp-9);
+  }
+
+  .sf__title {
+    font-size: var(--v2-fs-display-l);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .sf__sub {
+    max-width: 46ch;
+    font-size: var(--v2-fs-lead);
+    line-height: 1.66;
+    color: var(--v2-ink-2);
+  }
+
+  .sf__grid {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: var(--v2-sp-7) var(--v2-sp-5);
+    padding-block: var(--v2-sp-8);
+    border-top: 1px solid var(--v2-line);
+  }
+
+  .sf__col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: var(--v2-fs-small);
+  }
+
+  .sf__col-title {
+    font-family: var(--v2-font-data);
+    font-size: var(--v2-fs-meta);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--v2-ink-3);
+    margin-bottom: 4px;
+  }
+
+  .sf__col a {
+    color: var(--v2-ink-2);
+    width: fit-content;
+    position: relative;
+    transition: color var(--v2-dur-micro) var(--v2-ease-in-out);
+  }
+  .sf__col a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--v2-dur-ui) var(--v2-ease-out-expo);
+  }
+  .sf__col a:hover { color: var(--v2-ink); }
+  .sf__col a:hover::after { transform: scaleX(1); }
+
+  /* 邮箱做成大号文字链接：这是全站转化终点，不该是个小按钮 */
+  .sf__mail {
+    font-size: clamp(20px, 2.6vw, 34px) !important;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--v2-ink) !important;
+  }
+  .sf__tel {
+    font-family: var(--v2-font-data);
+    font-size: var(--v2-fs-lead) !important;
+    color: var(--v2-ink-2) !important;
+  }
+  .sf__plain { color: var(--v2-ink-3); }
+
+  .sf__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--v2-sp-4) var(--v2-sp-6);
+    padding-top: var(--v2-sp-5);
+    border-top: 1px solid var(--v2-line);
+    font-family: var(--v2-font-data);
+    font-size: var(--v2-fs-meta);
+    color: var(--v2-ink-3);
+  }
+  @media (max-width: 900px) {
+    .sf__grid { grid-template-columns: 1fr 1fr; }
+    .sf__col--wide { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 520px) {
+    .sf__grid { grid-template-columns: 1fr; }
+    .sf__bottom { flex-direction: column; gap: 6px; }
+  }
+</style>

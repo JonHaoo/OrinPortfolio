@@ -23,7 +23,6 @@ const catRows = W.cats.map((c) => {
     share26,
     w: (share / shareMax) * 100,
     w26: (share26 / shareMax) * 100,
-    delta: share26 - share,
     books26: c.books2026 > 0 ? W.finished2026.filter((b) => (b.category || '').split('-')[0] === c.name) : [],
   };
 });
@@ -64,11 +63,6 @@ function catColor(name: string): string {
           <span class="bar-track">
             <span class="bar bar-26" style={`width:${Math.max(c.w26, 1.2)}%`}></span>
           </span>
-          {c.delta !== 0 && (
-            <span class={`delta ${c.delta > 0 ? 'up' : 'down'}`}>
-              {c.delta > 0 ? '+' : ''}{c.delta}pp
-            </span>
-          )}
         </span>
         <span class="cb-val">
           <b>{c.hours}h</b> · {c.books} 本
@@ -206,23 +200,6 @@ function catColor(name: string): string {
     border: 1.5px solid var(--ink);
   }
 
-  .delta {
-    position: absolute;
-    right: 0;
-    top: -3px;
-    font-family: var(--font-data);
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1;
-    padding: 2px 5px;
-    color: #fff;
-    border: 1.5px solid var(--ink);
-    transform: translateX(-4px);
-  }
-
-  .delta.up { background: var(--orange); }
-  .delta.down { background: var(--muted); }
-
   .cb-val {
     display: flex;
     flex-direction: column;
@@ -263,7 +240,7 @@ function catColor(name: string): string {
 
   details[open] .cb-plus::after { transform: rotate(90deg); opacity: 0; }
 
-  details[open] .cb-plus { background: var(--yellow); }
+  details[open] .cb-plus { background: var(--pink); }
 
   /* 焦点面板 */
   .cb-panel {

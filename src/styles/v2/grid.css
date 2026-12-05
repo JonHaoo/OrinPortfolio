@@ -1,0 +1,67 @@
+/* ============================================================
+   HAIRLINE GRID — 首页发丝网格
+   ------------------------------------------------------------
+   借鉴 Vite 的 hairline-framed cells：极细的栏线把版面切成
+   连续的单元格。只加线，不加任何文字标签。
+
+   线与 .v2-wrap 共用同一套 max-width + margin，保证栏位对齐。
+   暗场插曲（.ci）自带不透明底色，会自然盖住网格，不需要特判。
+   ============================================================ */
+
+/* 网格线比通用 hairline 再淡一档：它要退到纸底里，不能压正文。 */
+:root { --v2-grid-line: rgba(20, 20, 15, 0.07); }
+:root[data-theme='dark'] { --v2-grid-line: rgba(242, 238, 227, 0.09); }
+
+#main {
+  position: relative;
+  isolation: isolate;
+}
+
+/* 网格层：在内容之下、纸底之上 */
+.v2-gridlines {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* 12 栏垂直发丝线，与内容栅格同宽 */
+.v2-gridlines::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--v2-margin);
+  right: var(--v2-margin);
+  background-image: linear-gradient(to right, var(--v2-grid-line) 0 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
+  background-repeat: repeat;
+}
+
+/* 最右一栏的收边线（::before 只画到 11/12） */
+.v2-gridlines::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: var(--v2-margin);
+  width: 1px;
+  background: var(--v2-grid-line);
+}
+
+/* 内容层压在网格之上 */
+#main > section {
+  position: relative;
+  z-index: 1;
+}
+
+/* 区块之间的横向通栏线：hero 与暗场自带底，不重复加 */
+#main > section:not(.hh):not(.ci) {
+  border-top: 1px solid var(--v2-line);
+}
+
+@media (max-width: 767px) {
+  /* 手机上 12 栏过密，收成 4 栏 */
+  .v2-gridlines::before { background-size: calc(100% / 4) 100%; }
+}

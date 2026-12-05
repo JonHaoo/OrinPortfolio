@@ -11,7 +11,7 @@
 //   · 拖拽：按住左右拖 → 自由旋转（释放带惯性）
 //   · 点按：跳跃 + squash & stretch（无骨骼，整模动作）
 //   · 指针悬停：整模轻微倾斜跟随
-// 生命周期（ClientRouter 软导航纪律，见 MOTION_GUIDE §4）：
+// 生命周期：
 //   挂载走 document 级 astro:page-load；astro:before-swap 时 dispose
 //   （renderer / 监听器 / 观察者 / geometry / material / texture 全回收）。
 // 调试：window.__ORIN_AVATAR__.getState()。
@@ -45,6 +45,8 @@ function curve(p: number, points: [number, number][]) {
 interface AvatarInstance {
   dispose(): void;
   popIn(): void;
+  /** 电影感镜头：0 = 全景建立镜头，1 = 长焦推近的特写 */
+  setCinema(progress: number): void;
   getState(): Record<string, unknown>;
 }
 
@@ -57,12 +59,18 @@ export function initHeroAvatar(container: HTMLElement): AvatarInstance {
 
   // ---------- 场景 / 相机 / 渲染器 ----------
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 30);
-  camera.position.set(0, 1.35, 3.55);
-  camera.lookAt(0, 1.02, 0);
+  // 电影感取景：从 42° 广角建立镜头，滚动推到 30° 长焦特写。
+  // 长焦压缩能让人物从"网页素材"变成"镜头里的主体"。
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 40);
+  camera.position.set(0, 1.42, 4.05);
+  camera.lookAt(0, 1.0, 0);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setClearColor(0x000000, 0); // 透明：卡片白底 + 海报图兜底
+  // ACES：高光滚降，避免戏剧光把烘焙贴图打出死白
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.32;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
   container.appendChild(renderer.domElement);
   const canvas = renderer.domElement;
   canvas.style.display = 'block';
@@ -76,14 +84,27 @@ export function initHeroAvatar(container: HTMLElement): AvatarInstance {
     '我的 Q 版 3D 形象：黑刺猬头、圆框眼镜、手持咖啡，可拖拽旋转、点击跳跃',
   );
 
-  // 扁平三点布光（柔和日光 + 背部补光）
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xdfe9ff, 1.15));
-  const key = new THREE.DirectionalLight(0xffffff, 1.35);
-  key.position.set(2.2, 3.2, 3.6);
-  scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffffff, 0.35);
-  rim.position.set(-2.6, 2.2, -2.4);
+  // 戏剧化布光：暖主光 + 冷补光 + 紫轮廓光。
+  // 三者色温拉开，人物才有体积；统一白光会把模型拍成平面素材。
+  scene.add(new THREE.HemisphereLight(0xf3efe2, 0x1b1626, 0.62));
+
+  const key = new THREE.SpotLight(0xfff0d8, 26, 13, Math.PI / 4.4, 0.62, 1.35);
+  key.position.set(2.7, 4.1, 3.3);
+  key.target.position.set(0, 1.05, 0);
+  scene.add(key, key.target);
+
+  const fill = new THREE.DirectionalLight(0xd8e4ff, 0.52);
+  fill.position.set(-3.1, 1.4, 2.6);
+  scene.add(fill);
+
+  const rim = new THREE.DirectionalLight(0x8b63ff, 2.0);
+  rim.position.set(-2.7, 2.5, -2.2);
   scene.add(rim);
+
+  // 轻雾：只在镜头推进后把背景压下去，避免人物"贴"在纸面上
+  scene.fog = new THREE.Fog(0x14140f, 6.5, 13);
+
+  const disposables: { geometry?: THREE.BufferGeometry; materials?: THREE.Material[] }[] = [];
 
   // 地面接触阴影（扁平贴纸风：实色半透明圆片）
   const shadow = new THREE.Mesh(
@@ -93,6 +114,56 @@ export function initHeroAvatar(container: HTMLElement): AvatarInstance {
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.y = 0.001;
   scene.add(shadow);
+
+  // ---------- 空间层：让"人物"变成"场景" ----------
+  // 只用线、点、单色：不抢人物，也不破坏极简色彩。
+  // 轨道环 / 地面网格 / 悬浮微粒都随滚动镜头一起转，形成纵深参照。
+  const ringGeo = new THREE.TorusGeometry(1.06, 0.0035, 6, 128);
+  const ringMat = new THREE.MeshBasicMaterial({
+    color: 0x6c3bff, transparent: true, opacity: 0.32, depthWrite: false,
+  });
+  const ring = new THREE.Mesh(ringGeo, ringMat);
+  ring.rotation.set(Math.PI / 2.25, 0, 0.16);
+  ring.position.y = 0.94;
+  scene.add(ring);
+  disposables.push({ geometry: ringGeo, materials: [ringMat] });
+
+  const outerGeo = new THREE.TorusGeometry(1.32, 0.0018, 4, 128);
+  const outerMat = new THREE.MeshBasicMaterial({
+    color: 0x14140f, transparent: true, opacity: 0.18, depthWrite: false,
+  });
+  const outer = new THREE.Mesh(outerGeo, outerMat);
+  outer.rotation.set(Math.PI / 2.6, 0.3, -0.1);
+  outer.position.y = 0.86;
+  scene.add(outer);
+  disposables.push({ geometry: outerGeo, materials: [outerMat] });
+
+  const grid = new THREE.GridHelper(2.8, 14, 0x14140f, 0x14140f);
+  grid.position.y = 0.002;
+  const gridMat = grid.material as THREE.Material;
+  gridMat.transparent = true;
+  gridMat.opacity = 0.085;
+  gridMat.depthWrite = false;
+  scene.add(grid);
+  disposables.push({ geometry: grid.geometry, materials: [gridMat] });
+
+  const dustCount = 54;
+  const dustPos = new Float32Array(dustCount * 3);
+  for (let i = 0; i < dustCount; i++) {
+    const a = (i / dustCount) * Math.PI * 2 * 1.7;
+    const r = 0.85 + ((i * 37) % 11) / 22;
+    dustPos[i * 3] = Math.cos(a) * r;
+    dustPos[i * 3 + 1] = 0.12 + ((i * 23) % 17) / 10;
+    dustPos[i * 3 + 2] = Math.sin(a) * r;
+  }
+  const dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+  const dustMat = new THREE.PointsMaterial({
+    color: 0x14140f, size: 0.014, transparent: true, opacity: 0.42, depthWrite: false,
+  });
+  const dust = new THREE.Points(dustGeo, dustMat);
+  scene.add(dust);
+  disposables.push({ geometry: dustGeo, materials: [dustMat] });
 
   // ---------- 交互状态 ----------
   const state = {
@@ -112,13 +183,15 @@ export function initHeroAvatar(container: HTMLElement): AvatarInstance {
     visible: true,
     modelReady: false,
     loadError: false,
+    cinema: 0,          // 当前镜头进度（阻尼后）
+    cinemaTarget: 0,    // 滚动写入的目标进度
   };
 
   // 模型容器：squash/stretch 以脚底（原点）为枢轴
   const avatar = new THREE.Group();
   scene.add(avatar);
-  const disposables: { geometry?: THREE.BufferGeometry; materials?: THREE.Material[] }[] = [];
-  let pendingPop = false; // 模型未就绪时收到的弹出请求，加载完成后补播
+  // 默认补播一次：3D 已成为首屏主体，模型加载完成时做一次"出场排印"。
+  let pendingPop = true;
 
   // ---------- 指针交互 ----------
   let downX = 0, downY = 0, downT = 0, lastX = 0, lastDX = 0;
@@ -227,8 +300,10 @@ export function initHeroAvatar(container: HTMLElement): AvatarInstance {
       });
 
       state.modelReady = true;
-      // canvas 淡入由 CSS（body.hero-3d-mode）接管，海报层退场同样由模式类控制。
-      // 首次切入时点击早于模型就绪：补播弹出动画
+      // 海报只在模型真正就绪后退场，避免切换瞬间露出空画布。
+      document.body.classList.add('hero-3d-ready');
+      // canvas 淡入由 CSS（body.hero-3d-mode + hero-3d-ready）接管。
+      // 模型加载完成前收到的弹出请求，在这里补播。
       if (pendingPop) {
         pendingPop = false;
         state.popStart = performance.now() / 1000;
@@ -239,7 +314,7 @@ export function initHeroAvatar(container: HTMLElement): AvatarInstance {
     () => {
       // 加载失败：自动切回平面模式（海报永久兜底）
       state.loadError = true;
-      document.body.classList.remove('hero-3d-mode');
+      document.body.classList.remove('hero-3d-mode', 'hero-3d-ready');
       const btn = document.getElementById('hero-mode-toggle');
       if (btn) btn.setAttribute('aria-pressed', 'false');
       try { localStorage.setItem('hero-mode', 'flat'); } catch { /* 忽略 */ }
@@ -258,15 +333,42 @@ export function initHeroAvatar(container: HTMLElement): AvatarInstance {
 
   // 切入 3D 的出场弹出动画时长
   const POP_MS = 700;
+  let frame = 0;
 
   function tick() {
     rafId = requestAnimationFrame(tick);
-    if (!state.visible || !state.modelReady) return;
+    // 镜头阻尼不能随可见性停摆：滚动写入的 progress 需要持续收敛，
+    // 否则滚回来时相机会从旧位置突跳。渲染本身才做可见性门控。
+    if (!state.modelReady) return;
 
     const now = performance.now() / 1000;
     const dt = clamp(now - lastT, 0, 0.05);
     lastT = now;
     const t = now;
+
+    // ---------- 电影感运镜 ----------
+    // 滚动把 progress 写进来；这里再做一层阻尼，让镜头有"重量"。
+    // 广角建立镜头 → 长焦推进 + 轻微侧移 + 主光收强、轮廓光抬起。
+    state.cinema = damp(state.cinema, state.cinemaTarget, 4.5, dt);
+    const cp = state.cinema;
+    camera.position.x = damp(camera.position.x, cp * 0.3, 5, dt);
+    camera.position.y = damp(camera.position.y, 1.42 - cp * 0.19, 5, dt);
+    camera.position.z = damp(camera.position.z, 4.05 - cp * 1.4, 5, dt);
+    const nextFov = 42 - cp * 12;
+    if (Math.abs(camera.fov - nextFov) > 0.01) {
+      camera.fov = nextFov;
+      camera.updateProjectionMatrix();
+    }
+    camera.lookAt(cp * 0.06, 1.0 + cp * 0.1, 0);
+    key.intensity = 26 + cp * 9;
+    rim.intensity = 2.0 + cp * 2.6;
+    ringMat.opacity = 0.32 + cp * 0.2;
+    grid.rotation.y = cp * 0.22;
+    if (!reduceMotion) {
+      ring.rotation.z += dt * 0.07;
+      outer.rotation.z -= dt * 0.045;
+      dust.rotation.y += dt * (0.05 + cp * 0.14);
+    }
 
     // 目标 yaw = 滚动联动 + 拖拽偏移（含惯性衰减）
     if (!state.dragging) {
@@ -338,7 +440,15 @@ export function initHeroAvatar(container: HTMLElement): AvatarInstance {
       avatar.scale.set(1, 1, 1);
     }
 
-    renderer.render(scene, camera);
+    // IntersectionObserver 在 ScrollTrigger 的 pin（fixed + transform）下会误报，
+    // 用视口矩形复核一次；每 6 帧读一次，避免每帧强制布局。
+    if (frame % 6 === 0) {
+      const r = container.getBoundingClientRect();
+      state.visible = r.width > 0 && r.height > 0 &&
+        r.bottom > -40 && r.top < window.innerHeight + 40;
+    }
+    frame++;
+    if (state.visible) renderer.render(scene, camera);
   }
   tick();
 
@@ -354,6 +464,10 @@ export function initHeroAvatar(container: HTMLElement): AvatarInstance {
       } else {
         pendingPop = true;
       }
+    },
+    // 由 cinema.ts 的首屏 pin/scrub 驱动，进度 0..1
+    setCinema(progress: number) {
+      state.cinemaTarget = clamp(progress, 0, 1);
     },
     dispose() {
       cancelAnimationFrame(rafId);
@@ -381,6 +495,7 @@ export function initHeroAvatar(container: HTMLElement): AvatarInstance {
       (shadow.material as THREE.Material).dispose();
       renderer.dispose();
       canvas.remove();
+      document.body.classList.remove('hero-3d-ready');
       delete (container as any).__avatarInstance;
     },
     getState() {
@@ -397,6 +512,10 @@ export function initHeroAvatar(container: HTMLElement): AvatarInstance {
         pointerNX: +state.pointerNX.toFixed(3),
         pointerNY: +state.pointerNY.toFixed(3),
         pointerActive: state.pointerActive,
+        cinema: +state.cinema.toFixed(3),
+        cinemaTarget: +state.cinemaTarget.toFixed(3),
+        cameraZ: +camera.position.z.toFixed(3),
+        fov: +camera.fov.toFixed(2),
         reduceMotion,
         visible: state.visible,
         canvasAttached: !!container.contains(canvas),

@@ -1,0 +1,98 @@
+/* ============================================================
+   V2 TOKENS — 编辑式重构的唯一变量来源
+   ------------------------------------------------------------
+   与旧体系（global.css + neo-*.css）并存，只新增不覆盖：
+   所有变量带 --v2- 前缀，旧变量继续为未迁移区块服务。
+   旧令牌仍由现有子页面使用。
+   ============================================================ */
+
+:root {
+  /* ---------- 中性阶（7 级）----------
+     全部用于层次表达，不承载语义。深色主题只换值，不改名。 */
+  --v2-paper: #F4F0E8;          /* 页面底：暖纸，非纯白 */
+  --v2-paper-2: #EAE5DA;        /* 次级面 */
+  --v2-paper-3: #DDD6C7;        /* 三级面 / hover 底 */
+  --v2-ink: #14140F;            /* 主文字：近黑，非 #000 */
+  --v2-ink-2: #3A3A32;          /* 次文字 */
+  --v2-ink-3: #7A776C;          /* 三级文字 / 标注 */
+  --v2-line: rgba(20, 20, 15, 0.14);
+  --v2-line-strong: rgba(20, 20, 15, 0.42);
+
+  /* ---------- 唯一强调色 ----------
+     全站只此一个彩色。面积控制在 6% 以内（spec §2.2 判据）。 */
+  --v2-accent: #6C3BFF;
+  --v2-accent-ink: #FFFFFF;
+
+  /* ---------- 语义单色（不参与设计，只表达状态）---------- */
+  --v2-ok: #3E7A4E;
+  --v2-warn: #A8642B;
+
+  /* ---------- 字体角色 ---------- */
+  --v2-font-display: 'ZCOOL QingKe HuangYou', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --v2-font-latin: 'Archivo Black', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', sans-serif;
+  --v2-font-body: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --v2-font-data: 'Space Grotesk', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+
+  /* ---------- 字号阶梯 ----------
+     正文区 1.25 比例；display 区跳档，避免中间档位过多。 */
+  --v2-fs-display-xl: clamp(56px, 10.5vw, 156px);
+  --v2-fs-display-l: clamp(40px, 6.4vw, 96px);
+  --v2-fs-display-m: clamp(28px, 3.6vw, 56px);
+  --v2-fs-h3: clamp(20px, 2.2vw, 28px);
+  --v2-fs-lead: clamp(17px, 1.5vw, 21px);
+  --v2-fs-body: 16px;
+  --v2-fs-small: 14px;
+  --v2-fs-meta: 12px;
+
+  /* ---------- 间距尺度（8px 基准）---------- */
+  --v2-sp-1: 4px;   --v2-sp-2: 8px;   --v2-sp-3: 12px;  --v2-sp-4: 16px;
+  --v2-sp-5: 24px;  --v2-sp-6: 32px;  --v2-sp-7: 48px;  --v2-sp-8: 64px;
+  --v2-sp-9: 96px;  --v2-sp-10: 128px; --v2-sp-11: 160px; --v2-sp-12: 200px;
+
+  /* ---------- 栅格 ---------- */
+  --v2-gutter: clamp(16px, 1.6vw, 24px);
+  --v2-margin: clamp(20px, 5vw, 96px);
+  --v2-max-w: 1680px;
+  --v2-measure: 62ch;
+
+  /* ---------- 区块节奏 ---------- */
+  --v2-section-gap: clamp(96px, 12vw, 200px);
+  --v2-section-gap-tight: clamp(64px, 7vw, 112px);
+
+  /* ---------- 动效 ----------
+     Cinematic Restraint：长时长、无过冲。 */
+  --v2-dur-micro: 160ms;
+  --v2-dur-ui: 240ms;
+  --v2-dur-reveal: 720ms;
+  --v2-dur-scene: 1200ms;
+  --v2-dur-cinema: 2000ms;
+
+  --v2-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --v2-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --v2-stagger-line: 90ms;
+  --v2-stagger-item: 120ms;
+
+  /* ---------- 材质 ---------- */
+  --v2-shadow-soft: 0 24px 60px -24px rgba(20, 20, 15, 0.18);
+  --v2-shadow-hard: 3px 3px 0 var(--v2-ink);   /* 仅主 CTA hover 使用，品牌残留 */
+}
+
+/* 深色主题：同名换值。accent 提亮以保证在暗底上仍有 4.5:1 */
+:root[data-theme='dark'] {
+  --v2-paper: #101013;
+  --v2-paper-2: #17171B;
+  --v2-paper-3: #202027;
+  --v2-ink: #F2EEE3;
+  --v2-ink-2: #B8B3A6;
+  --v2-ink-3: #837F74;
+  --v2-line: rgba(242, 238, 227, 0.14);
+  --v2-line-strong: rgba(242, 238, 227, 0.44);
+  --v2-accent: #8B63FF;
+  --v2-ok: #7FB08C;
+  --v2-warn: #C98A52;
+  --v2-shadow-soft: 0 24px 60px -24px rgba(0, 0, 0, 0.6);
+}

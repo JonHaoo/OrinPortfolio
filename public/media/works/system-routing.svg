@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="系统装置图：用户提问经分流判断，确定性内容进入知识库检索，开放问题进入大模型生成，交付后依据使用反馈回流迭代">
+  <defs>
+    <pattern id="dot" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#14140F" opacity="0.18"/>
+    </pattern>
+    <style>
+      .lbl   { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: 0.08em; fill: #14140F; }
+      .kicker{ font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.18em; fill: #7A776C; }
+      .num   { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 12px; fill: #7A776C; }
+      .title { font-family: -apple-system, "PingFang SC", sans-serif; font-size: 26px; font-weight: 700; fill: #14140F; letter-spacing: -0.01em; }
+      .sub   { font-family: -apple-system, "PingFang SC", sans-serif; font-size: 15px; fill: #3A3A32; }
+      .line  { stroke: #14140F; stroke-width: 1; fill: none; opacity: 0.45; }
+      .flow  { stroke: #6C3BFF; stroke-width: 1.5; fill: none; }
+      .dash  { stroke: #14140F; stroke-width: 1.25; fill: none; stroke-dasharray: 6 5; opacity: 0.55; }
+      .box   { fill: #F4F0E8; stroke: #14140F; stroke-width: 1.25; }
+      .boxa  { fill: #6C3BFF; }
+      .node  { fill: #F4F0E8; stroke: #14140F; stroke-width: 1.5; }
+      /* 紫底上的反白文字必须用独立类：presentation attribute 的 fill
+         会被前面 .lbl/.num 的类规则覆盖（类选择器优先级更高），
+         直接写 fill="#fff" 会失效变回深灰 */
+      .on-accent      { fill: #FFFFFF; }
+      .on-accent-soft { fill: #FFFFFF; opacity: 0.72; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="750" fill="#EAE5DA"/>
+  <rect width="1200" height="750" fill="url(#dot)"/>
+
+  <!-- 页眉 -->
+  <text class="kicker" x="64" y="72">SYSTEM DIAGRAM / 01</text>
+  <text class="title"  x="64" y="112">问题分流 · 双通道回答</text>
+  <text class="sub"    x="64" y="142">确定性内容走知识库，开放问题走模型 —— 不是把所有问题都丢给 LLM。</text>
+  <line class="line" x1="64" y1="168" x2="1136" y2="168"/>
+
+  <!-- 01 输入 -->
+  <g>
+    <circle class="node" cx="130" cy="375" r="46"/>
+    <text class="kicker" x="130" y="347" text-anchor="middle">INPUT</text>
+    <text class="lbl" x="130" y="378" text-anchor="middle">提问</text>
+    <text class="num" x="130" y="398" text-anchor="middle">用户</text>
+  </g>
+
+  <!-- 连线：输入 → 判断 -->
+  <path class="flow" d="M176 375 H 300"/>
+  <circle cx="300" cy="375" r="3" fill="#6C3BFF"/>
+
+  <!-- 02 判断（菱形） -->
+  <g>
+    <path class="box" d="M400 375 L470 305 L540 375 L470 445 Z"/>
+    <text class="kicker" x="470" y="368" text-anchor="middle">ROUTE</text>
+    <text class="lbl" x="470" y="390" text-anchor="middle">分流</text>
+  </g>
+
+  <!-- 上支：确定性 → 知识库 -->
+  <path class="flow" d="M540 375 C 590 375, 590 235, 640 235"/>
+  <text class="num" x="556" y="236" text-anchor="end">确定性</text>
+  <text class="num" x="556" y="256" text-anchor="end" opacity="0.66">规则类 · 可核对</text>
+
+  <!-- 下支：开放 → LLM -->
+  <path class="dash" d="M540 375 C 590 375, 590 515, 640 515"/>
+  <text class="num" x="556" y="510" text-anchor="end">开放题</text>
+  <text class="num" x="556" y="530" text-anchor="end" opacity="0.66">需理解上下文</text>
+
+  <!-- 知识库盒 -->
+  <g>
+    <rect class="box" x="640" y="185" width="200" height="100"/>
+    <text class="kicker" x="660" y="213">KB</text>
+    <text class="lbl" x="660" y="240">知识库条目</text>
+    <text class="num" x="660" y="262">岗位 / 流程 / 材料</text>
+    <!-- 内部三条条目线 -->
+    <line class="line" x1="660" y1="272" x2="810" y2="272" opacity="0.25"/>
+  </g>
+
+  <!-- LLM 盒 -->
+  <g>
+    <rect class="box" x="640" y="465" width="200" height="100"/>
+    <text class="kicker" x="660" y="493">LLM</text>
+    <text class="lbl" x="660" y="520">模型生成</text>
+    <text class="num" x="660" y="542">输入 / 边界 / 转人工</text>
+    <line class="line" x1="660" y1="552" x2="810" y2="552" opacity="0.25"/>
+  </g>
+
+  <!-- 汇合到输出 -->
+  <path class="flow" d="M840 235 C 890 235, 890 375, 940 375"/>
+  <path class="dash" d="M840 515 C 890 515, 890 375, 940 375"/>
+
+  <!-- 输出 -->
+  <g>
+    <rect class="boxa" x="930" y="315" width="206" height="120"/>
+    <text class="kicker on-accent-soft" x="952" y="345">OUTPUT</text>
+    <text class="lbl on-accent" x="952" y="374">可核对回答</text>
+    <text class="num on-accent-soft" x="952" y="398">附来源 · 可追溯</text>
+    <text class="num on-accent-soft" x="952" y="416">不自由发挥</text>
+  </g>
+
+  <!-- 回流：交付后迭代 -->
+  <path class="dash" d="M1038 425 V 610 H 470 V 445" opacity="0.4"/>
+  <text class="num" x="700" y="632" text-anchor="middle" opacity="0.75">交付后依据使用反馈回流 · 补知识条目 / 改提示词分支</text>
+  <path d="M470 445 l -5 8 l 10 0 z" fill="#14140F" opacity="0.4"/>
+
+  <!-- 页脚刻度 -->
+  <line class="line" x1="64" y1="690" x2="1136" y2="690" opacity="0.25"/>
+  <text class="kicker" x="64" y="712">KEY DECISION — 按问题性质分流，而非单一模型兜底</text>
+  <text class="num" x="1136" y="712" text-anchor="end">ORIN / 2026</text>
+</svg>

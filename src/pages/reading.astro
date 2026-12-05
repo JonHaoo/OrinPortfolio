@@ -35,7 +35,6 @@ const stages = [
 ---
 
 <Layout
-  fluid
   title="阅读档案 · Orin"
   description={`微信读书八年数据的编辑式阅读档案：${W.totals.hours} 小时、${W.totals.booksRead} 本、${W.totals.notes} 条笔记。年度轨迹、2026 逐日热力图、类型版图、作者偏好，以及数字背后的人。`}
 >
@@ -56,7 +55,11 @@ const stages = [
       <div class="nav-right">
         <ThemeToggle />
 
-        <a class="btn btn-cta vt-cta" href={`${BASE_URL}#contact`}>联系我</a>
+        <a class="btn btn-cta vt-cta btn-home" href={BASE_URL} aria-label="回到首页">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 0 14h-1" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
       </div>
     </header>
 

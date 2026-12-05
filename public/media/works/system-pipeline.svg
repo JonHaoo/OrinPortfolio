@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="系统装置图：三个数据源经解析、清洗、映射汇聚为统一数据结构，输出投放效果与竞品分析两块看板">
+  <defs>
+    <pattern id="dot2" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#14140F" opacity="0.18"/>
+    </pattern>
+    <style>
+      .lbl   { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 13px; letter-spacing: 0.08em; fill: #14140F; }
+      .kicker{ font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.18em; fill: #7A776C; }
+      .num   { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 12px; fill: #7A776C; }
+      .title { font-family: -apple-system, "PingFang SC", sans-serif; font-size: 26px; font-weight: 700; fill: #14140F; letter-spacing: -0.01em; }
+      .sub   { font-family: -apple-system, "PingFang SC", sans-serif; font-size: 15px; fill: #3A3A32; }
+      .line  { stroke: #14140F; stroke-width: 1; fill: none; opacity: 0.45; }
+      .flow  { stroke: #6C3BFF; stroke-width: 1.5; fill: none; }
+      .dash  { stroke: #14140F; stroke-width: 1.25; fill: none; stroke-dasharray: 6 5; opacity: 0.5; }
+      .box   { fill: #F4F0E8; stroke: #14140F; stroke-width: 1.25; }
+      .boxa  { fill: #6C3BFF; }
+      .on-accent      { fill: #FFFFFF; }
+      .on-accent-soft { fill: #FFFFFF; opacity: 0.72; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="750" fill="#EAE5DA"/>
+  <rect width="1200" height="750" fill="url(#dot2)"/>
+
+  <text class="kicker" x="64" y="72">SYSTEM DIAGRAM / 02</text>
+  <text class="title"  x="64" y="112">数据流转 · 从源到视图</text>
+  <text class="sub"    x="64" y="142">先理清数据从哪来到哪去，再看板。顺序反了就是堆图表。</text>
+  <line class="line" x1="64" y1="168" x2="1136" y2="168"/>
+
+  <!-- ============ 第一层：数据源（三个，横排） ============ -->
+  <text class="kicker" x="64" y="204">01 / SOURCES</text>
+
+  <g>
+    <rect class="box" x="64" y="216" width="220" height="72"/>
+    <text class="lbl" x="82" y="246">投放平台</text>
+    <text class="num" x="82" y="268">消耗 · 曝光 · 转化</text>
+  </g>
+  <g>
+    <rect class="box" x="304" y="216" width="220" height="72"/>
+    <text class="lbl" x="322" y="246">竞品数据</text>
+    <text class="num" x="322" y="268">素材 · 出价 · 节奏</text>
+  </g>
+  <g>
+    <rect class="box" x="544" y="216" width="220" height="72"/>
+    <text class="lbl" x="562" y="246">内部报表</text>
+    <text class="num" x="562" y="268">批量导入 · 历史基线</text>
+  </g>
+
+  <!-- 汇聚：三条竖线到主干 -->
+  <path class="flow" d="M174 288 V 322 H 434"/>
+  <path class="flow" d="M414 288 V 322"/>
+  <path class="flow" d="M654 288 V 322 H 434"/>
+  <circle cx="434" cy="322" r="3.5" fill="#6C3BFF"/>
+
+  <!-- ============ 第二层：处理（一条主带，分三段） ============ -->
+  <text class="kicker" x="64" y="360">02 / PIPELINE</text>
+
+  <g>
+    <rect class="box" x="64" y="374" width="740" height="86"/>
+    <line class="line" x1="310" y1="374" x2="310" y2="460" opacity="0.3"/>
+    <line class="line" x1="556" y1="374" x2="556" y2="460" opacity="0.3"/>
+    <text class="lbl"  x="88"  y="408">解析</text>
+    <text class="num"  x="88"  y="432">字段对齐 · 号码解析</text>
+    <text class="lbl"  x="334" y="408">清洗</text>
+    <text class="num"  x="334" y="432">去重 · 补空 · 口径统一</text>
+    <text class="lbl"  x="580" y="408">映射</text>
+    <text class="num"  x="580" y="432">统一维度 · 指标定义</text>
+  </g>
+
+  <path class="flow" d="M434 322 V 374"/>
+
+  <!-- 右侧说明：这一步是最容易被跳过的一步 -->
+  <path class="dash" d="M804 417 H 872"/>
+  <text class="num" x="884" y="413">最容易跳过的一步</text>
+  <text class="num" x="884" y="431" opacity="0.66">口径不统一，看板越漂亮越误导</text>
+
+  <!-- ============ 第三层：看板（两个，下排） ============ -->
+  <!-- 竖线落在各自看板中心（A=229, B=579），横线在 512 处连接两者 -->
+  <path class="flow" d="M434 460 V 512"/>
+  <path class="flow" d="M229 512 H 579"/>
+  <path class="flow" d="M229 512 V 562"/>
+  <path class="flow" d="M579 512 V 562"/>
+  <circle cx="434" cy="512" r="3.5" fill="#6C3BFF"/>
+
+  <text class="kicker" x="64" y="548">03 / VIEWS</text>
+
+  <g>
+    <rect class="boxa" x="64" y="562" width="330" height="104"/>
+    <text class="kicker on-accent-soft" x="86" y="590">DASHBOARD A</text>
+    <text class="lbl on-accent" x="86" y="618">投放效果</text>
+    <text class="num on-accent-soft" x="86" y="642">消耗趋势 · 转化漏斗</text>
+  </g>
+  <g>
+    <rect class="box" x="414" y="562" width="330" height="104"/>
+    <text class="kicker" x="436" y="590">DASHBOARD B</text>
+    <text class="lbl" x="436" y="618">竞品分析</text>
+    <text class="num" x="436" y="642">素材对照 · 出价区间</text>
+  </g>
+
+  <!-- 右侧：批量导入导出回路 -->
+  <path class="dash" d="M744 614 H 820 V 417"/>
+  <text class="num" x="832" y="600">批量导入 / 导出</text>
+  <text class="num" x="832" y="618" opacity="0.66">非实时链路，走异步任务</text>
+
+  <!-- 页脚 -->
+  <line class="line" x1="64" y1="690" x2="1136" y2="690" opacity="0.25"/>
+  <text class="kicker" x="64" y="712">KEY DECISION — 先统一口径，再交付视图</text>
+  <text class="num" x="1136" y="712" text-anchor="end">ORIN / 2026</text>
+</svg>

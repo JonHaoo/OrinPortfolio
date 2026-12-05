@@ -1,6 +1,6 @@
 # OrinPortfolio
 
-个人作品集网站（AI 解决方案工程师 / FDE 方向），新粗野主义（Neubrutalism）风格。
+个人作品集网站（AI 解决方案工程师 / FDE 方向），首页采用编辑式视觉与响应式布局。
 
 ## 技术栈
 
@@ -12,28 +12,29 @@
 
 ## 功能
 
-- 首页：Hero / 作品 / 关于我 / 底气 / 阅读账本 / 方法论 / 页脚
+- 首页：Hero / 关于我 / 作品 / 方法论 / 阅读账本 / 联系方式
 - 独立页面：`/reading/` 阅读档案（编辑式数据叙事：四叙事阶段 / 逐日热力图 / 双口径分类对比 / 交互式图表）、`/workflow/` 研发工作流规范、`/design-sop/` 设计 SOP、`/prompts/` 提示词库（个人常用 Prompt 六类整理，一键复制 + 分类筛选）
 - 阅读数据管线：`src/data/weread.json` 是站点唯一数据源；它由仓库同级的 `weread-data/export_site_data.py` 从微信读书 Agent API 原始快照加工而来（更新数据只需重跑脚本）
 - 明暗主题切换（右上角开关，localStorage 持久化）
 - 访问统计（自有轻量埋点：PV / 停留 / 点击 / 滚动 → EdgeOne 边缘函数 + KV，见 `docs/analytics/`）
-- 1440px 设计稿等比缩放渲染；≤1023px 切流式布局
-- 微交互：按钮按压回弹、卡片悬浮、跑马灯无缝滚动（支持 prefers-reduced-motion）
+- 首页 3D 形象按需加载；阅读档案页使用独立滚动叙事动效
 
 ## 目录结构
 
 ```
-├── public/            # 静态资源（Hero 形象图、3D 模型、favicon）
+├── public/            # 静态资源（作品图、书籍封面、Hero 形象与 3D 模型）
 ├── docs/analytics/    # 访问监控：部署指南 + 本地看板 dashboard.html
-├── docs/design/       # 设计配置 / 动效规范 / 视觉验收基准
 ├── edge-functions/api/ # EdgeOne 边缘函数（collect.js 接收埋点 / stats.js 鉴权查询）
 ├── src/
-│   ├── components/    # 页面区块组件（reading/ 子目录 = 阅读档案页组件）
-│   ├── data/          # 站点数据源（weread.json 唯一数据快照 + reading.ts 视图层 + prompts.ts 提示词库）
-│   ├── layouts/       # 布局（字体加载、主题初始化、缩放脚本、埋点注入）
+│   ├── components/
+│   │   ├── reading/   # 阅读档案页组件
+│   │   └── v2/        # 当前首页区块与全站页眉/页脚
+│   ├── data/          # 站点数据源（weread.json 快照、阅读视图层、提示词与作品数据）
+│   ├── layouts/       # 首页 v2 与子页面布局
 │   ├── pages/         # 页面入口
-│   ├── scripts/       # 浏览器端 TS（3D 形象 / 阅读档案页动效岛 / 提示词库页交互 / 访问埋点）
-│   └── styles/        # 全局样式与主题变量
+│   ├── scripts/       # 浏览器端 TS（3D 形象 / 首页运镜 / 阅读动效 / 埋点）
+│   └── styles/        # 页面样式（v2 首页与现有子页面）
+├── tools/             # 图片资源处理脚本
 └── astro.config.mjs
 ```
 
@@ -55,9 +56,6 @@ npm run preview  # 本地预览构建产物
 ## 文档索引
 
 - `docs/analytics/DEPLOY.md` — 访问监控：EdgeOne 部署 / KV 绑定 / 看板使用
-- `docs/design/DESIGN_CONFIG.md` — 视觉风格、体验模式、动效强度、响应式策略
-- `docs/design/MOTION_GUIDE.md` — 动效规范
-- `docs/design/VISUAL_BENCHMARK.md` — 视觉验收基准
 
 ## 说明
 

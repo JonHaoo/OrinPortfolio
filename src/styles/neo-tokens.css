@@ -1,9 +1,6 @@
 /* ============================================================
    NEO_TOKENS — violet 配色层（用户 2026-11-19 选定「第一套」）
    在 global.css 之后引入：只覆盖颜色/材质令牌，不改布局规则。
-   设计依据：design-lab/docs/design/NEO_BRUTAL_TOKENS.md
-   实现依据：design-lab/neo-brutal.html（已获视觉认可）
-
    映射原则（重要）：
    现有站点的 --yellow/--pink/--blue/--green 都是「浅饱和底 + 深色文字」，
    因此不能直接换成电紫（#6C3BFF 上放黑字不可读）。
@@ -21,11 +18,11 @@
   --card-line: #0A0A0A;
   --shadow-color: #0A0A0A;
 
-  /* 黑底上的文字：原亮黄 → 酸绿 */
+  /* 黑底上的文字：酸绿强调 */
   --on-ink: #D9FF43;
 
   /* --- 四色系统：保持「浅底深字」的可读性，同时把紫引入分类编码 --- */
-  --yellow: #D9FF43;        /* acid — 主强调，替代原亮黄 */
+  --yellow: #D9FF43;        /* 酸绿 — 正文与数据图表强调 */
   --pink:   #FF5C35;        /* 橙红 — 第一套配色的 c3，替代原荧光粉 */
   --blue:   #2BA8FF;
   --green:  #A78BFA;        /* 浅紫 — violet 的浅色调，深字仍可读 */

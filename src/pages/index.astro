@@ -1,26 +1,20 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import SiteRail from '../components/SiteRail.astro';
-import Hero from '../components/Hero.astro';
-import Marquee from '../components/Marquee.astro';
-import Intro from '../components/Intro.astro';
-import Works from '../components/Works.astro';
-import Method from '../components/Method.astro';
-import Reading from '../components/Reading.astro';
-import Footer from '../components/Footer.astro';
+// 首页区块：Hero → 关于 → 过场 → 作品 → 方法。
+import LayoutV2 from '../layouts/LayoutV2.astro';
+import HomeHero from '../components/v2/HomeHero.astro';
+import HomeAbout from '../components/v2/HomeAbout.astro';
+import HomeInterlude from '../components/v2/HomeInterlude.astro';
+import HomeWorks from '../components/v2/HomeWorks.astro';
+import HomeMethod from '../components/v2/HomeMethod.astro';
 ---
 
-<Layout>
-  <SiteRail slot="rail" />
-  <Hero />
-  <Marquee />
-  <Intro />
-  <Works />
-  <Method />
-  <Reading />
-  <Marquee
-    tone="violet"
-    text="PROMPT ENGINEERING ✳ KNOWLEDGE BASE ✳ RAG PIPELINE ✳ LLM EVAL ✳ AI WORKFLOW ✳ DELIVERY ✳ "
-  />
-  <Footer />
-</Layout>
+<LayoutV2>
+  <!-- 发丝网格：纯装饰栏线，压在纸底与内容之间 -->
+  <div class="v2-gridlines" aria-hidden="true"></div>
+
+  <HomeHero />
+  <HomeAbout />
+  <HomeInterlude />
+  <HomeWorks />
+  <HomeMethod />
+</LayoutV2>

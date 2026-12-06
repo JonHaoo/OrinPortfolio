@@ -92,7 +92,7 @@ export async function onRequest({ request, env }) {
     );
 
     // 2. key 形如 events/YYYYMMDD/<13位时间戳>-...，字典序即时间序。
-    const keys = listed.flat().map((b) => b && b.key).filter(Boolean).sort();
+    let keys = listed.flat().map((b) => b && b.key).filter(Boolean).sort();
 
     let truncated = 0;
     if (keys.length > MAX_KEYS) {

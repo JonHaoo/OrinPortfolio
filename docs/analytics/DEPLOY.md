@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 埋点脚本 | `src/scripts/analytics.ts`（经 `Layout.astro` 全站注入） | 采集 PV / 停留时长 / 点击 / 滚动深度，批量上报 |
 | 接收与查询 | `cloud-functions/api/collect.js`、`cloud-functions/api/stats.js` | Makers Cloud Functions；写入/读取 Blob，服务端注入 IP 与归属地 |
-| 监控看板 | `docs/analytics/dashboard.html` | 纯前端单文件，双击即用，看实时数据 |
+| 监控看板 | `public/dashboard.html` | 随站点部署，在线地址 `/dashboard.html`；也可本地打开 |
 
 数据落在腾讯云 EdgeOne Blob（免费 1GB，一事件一文件，key 为 `events/YYYYMMDD/<时间戳>-<序号>-<随机>.json`）。**不依赖任何第三方统计服务**，数据完全在自己账号里。原 KV 方案因存储服务开通一直在审批中，已迁移到无需审批的 Blob。
 
@@ -14,7 +14,7 @@
 
 ## 一、部署到 EdgeOne Makers（免费，国内访问稳定）
 
-站点目前只有 GitHub Pages（大陆访问不稳）。把同一个仓库接入 EdgeOne Makers 后：站点托管、边缘函数、KV 三件事都解决，埋点与站点同源（`/api/collect`），无跨域问题。**GitHub Pages 原样保留**，两条发布渠道互不影响。
+站点目前只有 GitHub Pages（大陆访问不稳）。把同一个仓库接入 EdgeOne Makers 后：站点托管、云函数、Blob 三件事都解决，埋点与站点同源（`/api/collect`），无跨域问题。**GitHub Pages 原样保留**，两条发布渠道互不影响。
 
 ### 1. 创建项目（约 3 分钟）
 
@@ -58,9 +58,10 @@ Blob 由 SDK 首次调用时自动创建命名空间，控制台无需配置：
 3. 验证链路（任选）：
    - 浏览器 DevTools → Network：应看到 `POST /api/collect` 返回 `{"ok":true}`
    - 或访问 `https://xxx.edgeone.app/api/stats?token=<你的token>&days=1`，应返回 JSON 事件列表
-4. 双击打开 `docs/analytics/dashboard.html`：
-   - 首次进入填写 API Base（`https://xxx.edgeone.app`）与 token，保存后即可看到数据
-   - 配置存本机 localStorage，之后打开直连；「导出」按钮可把原始事件备份为 JSON
+4. 打开 `https://xxx.edgeone.app/dashboard.html`（看板已随站点部署；本地开发时为 `http://localhost:4321/dashboard.html`）：
+   - API Base 会自动预填为当前站点域名；**不要填带 `?eo_token=` 的预览链接**，预览参数只用于打开站点首页以保持登录态
+   - 只需填写 `ANALYTICS_TOKEN`，保存后即可看到数据；配置存本机 localStorage
+   - 「导出」按钮可把原始事件备份为 JSON
 
 ## 二、监控口径（看板怎么算的）
 
@@ -69,7 +70,7 @@ Blob 由 SDK 首次调用时自动创建命名空间，控制台无需配置：
 - **会话**：`sid`，30 分钟无事件切新会话（与主流统计工具口径一致）
 - **停留时长**：只累计前台可见时间（切后台暂停）；页面离开/切换前经 `sendBeacon` 上报，极端断网可能丢失最后一次上报
 - **点击**：a/button 等交互元素；元素加 `data-track="名称"` 可自定义显示名（优先级最高）；同页 800ms 节流
-- **IP / 归属地 / 运营商**：由边缘函数从 `request.eo` 注入（EdgeOne 出口信息），浏览器端不采集
+- **IP / 归属地 / 运营商**：由云函数从 `context.clientIp` / `context.geo` 注入（EdgeOne 出口信息），浏览器端不采集
 - **疑似爬虫**：UA 命中常见爬虫特征时在访客列表标记
 - **dnt**：用户开启「禁止跟踪」时不采集
 
@@ -95,7 +96,7 @@ Blob 由 SDK 首次调用时自动创建命名空间，控制台无需配置：
   <script is:inline>window.__ANALYTICS_ENDPOINT__ = 'https://xxx.edgeone.app/api/collect';</script>
   ```
 
-（两个边缘函数均返回 `Access-Control-Allow-Origin: *`，跨域 POST 可直连。）
+（两个云函数均返回 `Access-Control-Allow-Origin: *`，跨域 POST 可直连。）
 
 ### B. 数据管理
 

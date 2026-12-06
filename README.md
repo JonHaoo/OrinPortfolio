@@ -16,15 +16,15 @@
 - 独立页面：`/reading/` 阅读档案（编辑式数据叙事：四叙事阶段 / 逐日热力图 / 双口径分类对比 / 交互式图表）、`/workflow/` 研发工作流规范、`/design-sop/` 设计 SOP、`/drama-sop/` 短剧制作 SOP、`/prompts/` 提示词库（个人常用 Prompt 六类整理，一键复制 + 分类筛选）
 - 阅读数据管线：`src/data/weread.json` 是站点唯一数据源；它由仓库同级的 `weread-data/export_site_data.py` 从微信读书 Agent API 原始快照加工而来（更新数据只需重跑脚本）
 - 明暗主题切换（右上角开关，localStorage 持久化）
-- 访问统计（自有轻量埋点：PV / 停留 / 点击 / 滚动 → EdgeOne 边缘函数 + KV，见 `docs/analytics/`）
+- 访问统计（自有轻量埋点：PV / 停留 / 点击 / 滚动 → EdgeOne Makers 云函数 + Blob，见 `docs/analytics/`）
 - 首页 3D 形象按需加载；阅读档案页使用独立滚动叙事动效
 
 ## 目录结构
 
 ```
-├── public/            # 静态资源（作品图、书籍封面、Hero 形象与 3D 模型）
-├── docs/analytics/    # 访问监控：部署指南 + 本地看板 dashboard.html
-├── edge-functions/api/ # EdgeOne 边缘函数（collect.js 接收埋点 / stats.js 鉴权查询）
+├── public/            # 静态资源（作品图、书籍封面、Hero 形象与 3D 模型）+ 在线看板 dashboard.html
+├── docs/analytics/    # 访问监控部署指南
+├── cloud-functions/api/ # Makers Cloud Functions（collect.js 写入 Blob / stats.js 鉴权查询）
 ├── src/
 │   ├── components/
 │   │   ├── reading/   # 阅读档案页组件
@@ -49,13 +49,13 @@ npm run preview  # 本地预览构建产物
 
 ## 部署
 
-- **EdgeOne Makers（主要渠道，大陆访问稳定）**：同一仓库 Git 导入，构建命令 `npm run build`、输出 `dist`、base 保持 `/`；`edge-functions/` 提供 `/api/collect`、`/api/stats` 两个边缘函数，配套 KV 存储即为访问监控后端。部署步骤见 [docs/analytics/DEPLOY.md](docs/analytics/DEPLOY.md)，监控看板双击打开 `docs/analytics/dashboard.html`。
+- **EdgeOne Makers（主要渠道，大陆访问稳定）**：同一仓库 Git 导入，构建命令 `npm run build`、输出 `dist`、base 保持 `/`；`cloud-functions/` 提供 `/api/collect`、`/api/stats` 两个云函数，配套 Blob 存储即为访问监控后端。部署步骤见 [docs/analytics/DEPLOY.md](docs/analytics/DEPLOY.md)，监控看板在线地址为站点根路径下的 `/dashboard.html`。
 - **GitHub Pages**：push 到 `main` 自动构建发布（`.github/workflows/deploy.yml`），地址 https://jonhaoo.github.io/OrinPortfolio/ 。子路径 base 由工作流注入 `ASTRO_BASE=/OrinPortfolio`。
 - **WorkBuddy 应用托管**：构建 `npm run build` 后发布 `dist/` 目录（默认 base 为根路径 `/`）。
 
 ## 文档索引
 
-- `docs/analytics/DEPLOY.md` — 访问监控：EdgeOne 部署 / KV 绑定 / 看板使用
+- `docs/analytics/DEPLOY.md` — 访问监控：EdgeOne 部署 / Blob 存储 / 看板使用
 
 ## 说明
 

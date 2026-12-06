@@ -259,22 +259,32 @@
   function loadCfg() {
     try { return JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { return null; }
   }
+  // 只保留 origin：预览链接的 ?eo_token=... 不能拼到 API 路径后面
+  function normalizeBase(v) {
+    var s = String(v || '').trim();
+    if (!s) return '';
+    try {
+      var u = new URL(s);
+      return /^https?:$/.test(u.protocol) ? u.origin : '';
+    } catch (e) { return ''; }
+  }
   function saveCfg(base, token) {
     localStorage.setItem(LS_KEY, JSON.stringify({ base: base, token: token }));
   }
   function openCfg(msg) {
     $('veil').classList.remove('hidden');
     var c = loadCfg() || {};
-    $('fBase').value = c.base || '';
+    var defaultBase = /^https?:$/.test(location.protocol) ? location.origin : '';
+    $('fBase').value = normalizeBase(c.base) || defaultBase || '';
     $('fToken').value = c.token || '';
     $('cfgErr').textContent = msg || '';
   }
   $('cfgBtn').onclick = function () { openCfg(''); };
   $('saveBtn').onclick = function () {
-    var base = $('fBase').value.trim().replace(/\/+$/, '');
     var token = $('fToken').value.trim();
+    var base = normalizeBase($('fBase').value);
     var err = '';
-    if (!/^https?:\/\/.+\..+/.test(base)) err = '项目地址需以 https:// 开头';
+    if (!base) err = '项目地址需为完整 http(s) 域名，不要带参数或路径';
     else if (!token) err = 'token 不能为空';
     $('cfgErr').textContent = err;
     if (err) return;
@@ -302,7 +312,15 @@
     fetch(state.base + '/api/stats?token=' + encodeURIComponent(state.token) + '&days=' + state.days, {
       signal: ctl.signal,
     })
-      .then(function (r) { return r.json().then(function (j) { return { code: r.status, j: j }; }); })
+      .then(function (r) {
+        var ct = r.headers.get('content-type') || '';
+        if (ct.indexOf('application/json') < 0) {
+          return r.text().then(function () {
+            throw new Error('接口返回了 HTML。请只填项目域名（不带 ?eo_token），并先在浏览器打开带预览参数的站点链接');
+          });
+        }
+        return r.json().then(function (j) { return { code: r.status, j: j }; });
+      })
       .then(function (res) {
         clearTimeout(timer);
         if (res.code === 401) { openCfg('token 无效，请重新填写'); setStatus('token 无效', 'err'); return; }
@@ -645,10 +663,11 @@
 
   // ---------------- 启动 ----------------
   var cfg = loadCfg();
-  if (cfg && cfg.base && cfg.token) {
-    state.base = cfg.base;
+  var savedBase = cfg && normalizeBase(cfg.base);
+  if (savedBase && cfg.token) {
+    state.base = savedBase;
     state.token = cfg.token;
-    $('hostLabel').textContent = cfg.base.replace(/^https?:\/\//, '');
+    $('hostLabel').textContent = savedBase.replace(/^https?:\/\//, '');
     $('veil').classList.add('hidden'); // 已有配置：直接进入主界面
     $('main').style.display = 'block';
     load();

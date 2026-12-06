@@ -65,13 +65,12 @@ export async function onRequest({ request, clientIp, geo }) {
     return json({ ok: false, error: "no_events" }, 400);
   }
 
-  // EdgeOne 会把真实访客 IP 放在 EO-Client-IP 头里；
-  // context.clientIp 在云函数里可能是边缘节点 IP，不能作为访客 IP 使用。
+  // 只信任 EdgeOne 写入的连接 IP：eo-connecting-ip（与 context.clientIp 一致）。
+  // 不使用 X-Forwarded-For / X-Real-IP —— 客户端可伪造，实测可随意改成任意值。
   const headers = request.headers;
-  const eoIp = clip(headers.get("eo-client-ip"), 64);
-  const xffIp = clip((headers.get("x-forwarded-for") || "").split(",")[0], 64);
-  const ip = eoIp || xffIp || clip(clientIp, 64);
-  const ipSrc = eoIp ? "eo-client-ip" : (xffIp ? "x-forwarded-for" : "context.clientIp");
+  const connectingIp = clip(headers.get("eo-connecting-ip"), 64);
+  const ip = connectingIp || clip(clientIp, 64);
+  const ipSrc = connectingIp ? "eo-connecting-ip" : "context.clientIp";
 
   const eo = request.eo || {};
   const g = (eo.geo && Object.keys(eo.geo).length ? eo.geo : geo) || {};

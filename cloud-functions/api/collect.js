@@ -65,9 +65,19 @@ export async function onRequest({ request, clientIp, geo }) {
     return json({ ok: false, error: "no_events" }, 400);
   }
 
-  const g = geo || {};
+  // EdgeOne 会把真实访客 IP 放在 EO-Client-IP 头里；
+  // context.clientIp 在云函数里可能是边缘节点 IP，不能作为访客 IP 使用。
+  const headers = request.headers;
+  const eoIp = clip(headers.get("eo-client-ip"), 64);
+  const xffIp = clip((headers.get("x-forwarded-for") || "").split(",")[0], 64);
+  const ip = eoIp || xffIp || clip(clientIp, 64);
+  const ipSrc = eoIp ? "eo-client-ip" : (xffIp ? "x-forwarded-for" : "context.clientIp");
+
+  const eo = request.eo || {};
+  const g = (eo.geo && Object.keys(eo.geo).length ? eo.geo : geo) || {};
   const ctxInfo = {
-    ip: clip(clientIp, 64),
+    ip,
+    ipSrc,
     g: {
       cc: clip(g.countryCodeAlpha2, 2),
       co: clip(g.countryName, 32),
@@ -75,7 +85,7 @@ export async function onRequest({ request, clientIp, geo }) {
       city: clip(g.cityName, 32),
       asn: typeof g.asn === "number" ? g.asn : undefined,
     },
-    ua: clip(request.headers.get("user-agent"), 300),
+    ua: clip(headers.get("user-agent"), 300),
   };
 
   const ts = Date.now();

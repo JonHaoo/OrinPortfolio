@@ -1,0 +1,372 @@
+---
+// 20:00 读 —— 阅读是这一天的证据
+// ------------------------------------------------------------
+// 这一章是整站唯一"用数据说话"的地方，但不是为了炫数据：
+// 数字回答的是"好奇心长什么样"——八年、1288 小时、4374 条笔记，
+// 以及 2026 年 365 天里 277 天在读。
+//
+// 视觉上，这一章的粒子是年环：365 个点，半径 = 当天阅读分钟数。
+// 20:00 是他一天里读得最多的钟点（真实数据：133.3 小时），
+// 所以这一章的钟点就是 20:00。
+//
+// 封面用真实读完的书（本地已有 23 张），不虚构书名。
+import { WEREAD as W } from '../../data/reading';
+import { READING } from '../../data/day';
+
+const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : import.meta.env.BASE_URL + '/';
+
+const t = W.totals;
+const y = W.y2026;
+
+// 2026 逐日：一年的形状。53 周 × 7 天，横向铺开
+const days = W.days2026;
+const maxDay = Math.max(...days, 1);
+const weeks: { d: number; v: number; date: string }[][] = [];
+{
+  const start = new Date(`${W.days2026Start}T00:00:00Z`);
+  // 补齐到周日开头，让列对齐星期
+  const pad = start.getUTCDay();
+  const cells: { d: number; v: number; date: string }[] = [];
+  for (let i = 0; i < pad; i++) cells.push({ d: -1, v: 0, date: '' });
+  for (let i = 0; i < days.length; i++) {
+    const dt = new Date(start.getTime() + i * 86400000);
+    cells.push({
+      d: i,
+      v: days[i] ?? 0,
+      date: dt.toISOString().slice(0, 10),
+    });
+  }
+  for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
+}
+
+// 24 小时分布：找出峰值钟点
+const h24 = W.hours24;
+const peakHour = h24.indexOf(Math.max(...h24));
+const peakRange = `${String(peakHour).padStart(2, '0')}:00–${String((peakHour + 1) % 24).padStart(2, '0')}:00`;
+
+// 今年读完的书：有本地封面的
+const finished = W.finished2026.filter((b) => b.cover?.src);
+
+const stats = [
+  { value: t.hours, decimals: 1, unit: '小时', label: '八年累计阅读' },
+  { value: t.booksRead, decimals: 0, unit: '本', label: '读过的书' },
+  { value: t.notes, decimals: 0, unit: '条', label: '划线与笔记' },
+  { value: t.readDays, decimals: 0, unit: '天', label: '有阅读的日子' },
+];
+
+const yStats = [
+  { value: y.hours, decimals: 1, unit: '小时', label: '2026 年至今' },
+  { value: y.booksFinished, decimals: 0, unit: '本', label: '今年读完' },
+  { value: y.dailyAvgMin, decimals: 1, unit: '分钟', label: '日均' },
+];
+---
+
+<section class="rd d-chapter" id="reading" aria-labelledby="rd-title">
+  <div class="d-wrap">
+    <header class="rd__head">
+      <p class="d-stamp">20:00 · 读</p>
+      <p class="d-eyebrow rd__eyebrow">{READING.eyebrow}</p>
+      <h2 class="rd__title d-display" id="rd-title" data-split>{READING.headline}</h2>
+      <p class="rd__lead d-lead" data-rise>{READING.lead}</p>
+    </header>
+
+    <!-- 总账：四个数字就是主体，不加任何解释 -->
+    <dl class="rd__stats" data-rise data-rise-children>
+      {stats.map((s) => (
+        <div class="rd__stat">
+          <dt>{s.label}</dt>
+          <dd>
+            <b data-count={s.value} data-decimals={s.decimals}>{s.value.toFixed(s.decimals)}</b>
+            <i>{s.unit}</i>
+          </dd>
+        </div>
+      ))}
+    </dl>
+
+    <!-- 2026 逐日：一年 365 格，读得多的日子更亮 -->
+    <div class="rd__year" data-rise>
+      <div class="rd__year-head">
+        <h3 class="rd__sub">2026 逐日</h3>
+        <p class="rd__year-meta">
+          {y.readDays} 天有阅读 · 最长一天 {W.peak2026.minutes} 分钟（{W.peak2026.date}）
+        </p>
+      </div>
+
+      <div
+        class="rd__heat"
+        role="img"
+        aria-label={`2026 年逐日阅读热力图：${y.readDays} 天有阅读，最长一天 ${W.peak2026.date} 读了 ${W.peak2026.minutes} 分钟`}
+      >
+        {weeks.map((wk) => (
+          <span class="rd__week">
+            {wk.map((c) => (
+              <i
+                class:list={[
+                  'rd__cell',
+                  c.d < 0 && 'is-empty',
+                  c.v > 0 && 'is-read',
+                ]}
+                style={`--v:${c.d < 0 ? 0 : (c.v / maxDay).toFixed(3)}`}
+                title={c.d < 0 ? undefined : `${c.date} · ${c.v} 分钟`}
+              ></i>
+            ))}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <!-- 24 小时分布：他的一天。20:00 是峰值 -->
+    <div class="rd__hours" data-rise>
+      <div class="rd__year-head">
+        <h3 class="rd__sub">一天里的钟点</h3>
+        <p class="rd__year-meta">读得最多的是 {peakRange}</p>
+      </div>
+      <div
+        class="rd__bars"
+        role="img"
+        aria-label={`24 小时阅读分布：峰值在 ${peakRange}，共 ${h24[peakHour].toFixed(1)} 小时`}
+      >
+        {h24.map((v, h) => (
+          <span class="rd__bar" class:list={[h === peakHour && 'is-peak']}>
+            <i style={`--v:${(v / Math.max(...h24)).toFixed(3)}`}></i>
+            <em>{h % 3 === 0 ? String(h).padStart(2, '0') : ''}</em>
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <!-- 今年读完的书：真实封面 -->
+    {finished.length > 0 && (
+      <div class="rd__shelf" data-rise>
+        <div class="rd__year-head">
+          <h3 class="rd__sub">今年读完的 {finished.length} 本</h3>
+          <p class="rd__year-meta">按读完时间倒序</p>
+        </div>
+        <ul class="rd__books">
+          {finished.map((b) => (
+            <li class="rd__book">
+              <img
+                src={`${BASE_URL}${b.cover.src}`}
+                width={b.cover.w} height={b.cover.h}
+                alt={`${b.title} — ${b.author}`}
+                loading="lazy" decoding="async"
+              />
+              <span class="rd__book-title">{b.title}</span>
+              <span class="rd__book-author">{b.author}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    <p class="rd__more" data-rise>
+      <a class="d-link" href={`${BASE_URL}reading/`}>
+        看完整的阅读档案
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .rd__head {
+    display: grid;
+    gap: clamp(14px, 1.8vw, 22px);
+    margin-bottom: clamp(56px, 8vw, 112px);
+  }
+  .rd__eyebrow { margin-top: clamp(20px, 2.6vw, 34px); }
+  .rd__title {
+    font-size: var(--d-fs-display);
+    max-width: min(100%, 1000px);
+  }
+  .rd__lead { opacity: 0.82; }
+
+  /* ---------- 总账 ---------- */
+  .rd__stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(18px, 2.4vw, 40px);
+    padding-block: clamp(36px, 4.6vw, 60px);
+    border-block: 1px solid currentColor;
+  }
+  .rd__stat dt {
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-micro);
+    letter-spacing: 0.16em;
+    opacity: 0.6;
+  }
+  .rd__stat dd {
+    margin-top: 10px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .rd__stat b {
+    font-family: var(--d-font-serif);
+    font-weight: 400;
+    font-size: clamp(40px, 5.4vw, 84px);
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .rd__stat i {
+    font-style: normal;
+    font-family: var(--d-font-cjk-serif);
+    font-size: var(--d-fs-small);
+    opacity: 0.62;
+  }
+
+  /* ---------- 小节头 ---------- */
+  .rd__year-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-bottom: clamp(18px, 2.2vw, 28px);
+  }
+  .rd__sub {
+    font-family: var(--d-font-cjk-serif);
+    font-weight: 600;
+    font-size: clamp(18px, 1.7vw, 22px);
+  }
+  .rd__year-meta {
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-small);
+    opacity: 0.66;
+  }
+
+  /* ---------- 逐日热力 ---------- */
+  .rd__year { margin-top: clamp(56px, 7vw, 96px); }
+
+  .rd__heat {
+    display: flex;
+    gap: clamp(2px, 0.32vw, 5px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .rd__heat::-webkit-scrollbar { display: none; }
+  .rd__week {
+    display: grid;
+    gap: clamp(2px, 0.32vw, 5px);
+    flex: none;
+  }
+  .rd__cell {
+    width: clamp(9px, 1.05vw, 17px);
+    aspect-ratio: 1;
+    border-radius: 2px;
+    /* 未读的日子：半透明墨色 + 细描边，保证在暮色底上也看得见格子 */
+    background: color-mix(in srgb, currentColor 16%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 8%, transparent);
+  }
+  /* 有阅读的日子：灯色实心，强度随分钟数递增 */
+  .rd__cell.is-read {
+    background: color-mix(
+      in srgb,
+      var(--d-lamp) calc(34% + var(--v) * 66%),
+      color-mix(in srgb, currentColor 30%, transparent)
+    );
+  }
+  .rd__cell.is-empty { visibility: hidden; }
+
+  /* ---------- 24 小时 ---------- */
+  .rd__hours { margin-top: clamp(56px, 7vw, 96px); }
+
+  .rd__bars {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(3px, 0.5vw, 8px);
+    height: clamp(120px, 14vw, 190px);
+    padding-top: 8px;
+  }
+  .rd__bar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+    gap: 6px;
+  }
+  .rd__bar i {
+    display: block;
+    width: 100%;
+    height: calc(max(var(--v), 0.02) * 100%);
+    /* 半透明墨色在暮色底上会消失：改用实色 + 细描边 */
+    background: color-mix(in srgb, currentColor 46%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent);
+    transition: background-color var(--d-dur-micro) var(--d-ease-io);
+  }
+  /* 峰值钟点 = 这一章的钟点，用灯色标出来 */
+  .rd__bar.is-peak i {
+    background: var(--d-lamp);
+    box-shadow: none;
+  }
+  .rd__bar em {
+    font-style: normal;
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-micro);
+    opacity: 0.5;
+    height: 1.2em;
+    text-align: center;
+  }
+
+  /* ---------- 书脊 ---------- */
+  .rd__shelf { margin-top: clamp(56px, 7vw, 96px); }
+
+  .rd__books {
+    display: flex;
+    gap: clamp(12px, 1.4vw, 22px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 8px;
+    scroll-snap-type: x proximity;
+  }
+  .rd__books::-webkit-scrollbar { display: none; }
+  .rd__book {
+    flex: none;
+    width: clamp(104px, 10.5vw, 148px);
+    scroll-snap-align: start;
+    display: grid;
+    gap: 6px;
+  }
+  .rd__book img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 444 / 640;
+    object-fit: cover;
+    box-shadow: 0 10px 28px -14px rgba(0, 0, 0, 0.55);
+    transition: transform var(--d-dur-ui) var(--d-ease-out);
+  }
+  .rd__book:hover img { transform: translateY(-4px); }
+  .rd__book-title {
+    font-size: 12.5px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .rd__book-author {
+    font-family: var(--d-font-data);
+    font-size: 11px;
+    opacity: 0.55;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .rd__more { margin-top: clamp(48px, 6vw, 80px); }
+
+  @media (max-width: 1023px) {
+    .rd__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .rd__stat b { font-size: 44px; }
+  }
+</style>

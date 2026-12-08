@@ -1,0 +1,259 @@
+/* ============================================================
+   CHROME — 固定界面（舞台、时刻尺、导航）
+   ------------------------------------------------------------
+   固定 UI 一律不写颜色：mix-blend-mode: difference + 白色，
+   底色从深夜变到暖纸时它们自动反色。没有任何主题切换逻辑。
+   ============================================================ */
+
+/* ---------- 舞台 ---------- */
+.d-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--d-night);
+}
+#d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 1200ms var(--d-ease-io);
+}
+/* 画布真正出图后才淡入：避免首帧黑闪 */
+html.d-has-stage #d-canvas { opacity: 1; }
+
+/* JS 不可用 / WebGL 不可用时的兜底：按时段给渐变 */
+.d-stage__fallback {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #07080d 0%, #0d1019 100%);
+  transition: opacity 900ms var(--d-ease-io);
+}
+html.d-has-stage .d-stage__fallback { opacity: 0; }
+/* 兜底底色也要跟着新边界走 */
+body[data-phase='day'] .d-stage__fallback {
+  background: linear-gradient(180deg, #c9d3df 0%, #f1ece1 100%);
+}
+body[data-phase='dusk'] .d-stage__fallback {
+  background: linear-gradient(180deg, #3a2520 0%, #6e4630 100%);
+}
+
+/* ---------- 顶栏 ---------- */
+.dc-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+}
+
+/* 顶栏底衬：内容滚到导航下面时会和导航文字叠在一起。
+   遮罩放在 blend 上下文之外，否则会被 mix-blend-mode 一起反色。 */
+.dc-top::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -32px 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 10, 16, 0.52) 0%,
+    rgba(8, 10, 16, 0.3) 55%,
+    rgba(8, 10, 16, 0) 100%
+  );
+}
+
+.dc-top__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  padding: clamp(16px, 2vw, 26px) var(--d-margin);
+  mix-blend-mode: difference;
+  color: #fff;
+  pointer-events: none;
+}
+.dc-top__bar > * { pointer-events: auto; }
+
+.dc-brand {
+  font-family: var(--d-font-serif);
+  font-size: 17px;
+  letter-spacing: 0.16em;
+}
+
+.dc-nav {
+  display: flex;
+  gap: clamp(14px, 2vw, 30px);
+  margin-left: auto;
+  font-family: var(--d-font-cjk-serif);
+  font-size: 14px;
+}
+.dc-nav__link {
+  position: relative;
+  padding-block: 4px;
+  opacity: 0.72;
+  transition: opacity var(--d-dur-micro) var(--d-ease-io);
+}
+.dc-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--d-dur-ui) var(--d-ease-out);
+}
+.dc-nav__link:hover,
+.dc-nav__link:focus-visible { opacity: 1; }
+.dc-nav__link:hover::after { transform: scaleX(1); }
+
+/* 当前时刻：全站唯一用等宽数字的地方，位置固定不抖 */
+.dc-clock {
+  font-family: var(--d-font-data);
+  font-size: var(--d-fs-small);
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  min-width: 5ch;
+  text-align: right;
+}
+
+/* ---------- 右侧时刻尺 ---------- */
+.dc-rail {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: clamp(12px, 2vw, 30px);
+  z-index: 40;
+  width: clamp(34px, 3.6vw, 56px);
+  mix-blend-mode: difference;
+  color: #fff;
+}
+
+/* 刻度区：占据整条高度，24 根刻度按小时均分 */
+.dc-rail__track {
+  position: absolute;
+  top: clamp(74px, 10vh, 112px);
+  bottom: clamp(34px, 5vh, 56px);
+  right: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.dc-rail__tick {
+  display: block;
+  margin-left: auto;
+  height: 1px;
+  /* 长度 = 该小时的真实阅读时长 */
+  width: calc(var(--len) * 100%);
+  background: currentColor;
+  opacity: calc(0.24 + var(--len) * 0.56);
+}
+
+/* 指针：一条横线 + 一个亮点 */
+.dc-rail__hand {
+  position: absolute;
+  top: clamp(74px, 10vh, 112px);
+  bottom: clamp(34px, 5vh, 56px);
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  --p: 0;
+}
+.dc-rail__hand::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  right: 0;
+  top: calc(var(--p) * 100%);
+  height: 1px;
+  background: currentColor;
+  transform: translateY(-0.5px);
+}
+.dc-rail__hand::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: calc(var(--p) * 100%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--d-lamp);
+  mix-blend-mode: normal;
+  transform: translateY(-50%);
+  box-shadow: 0 0 14px 3px color-mix(in srgb, var(--d-lamp) 70%, transparent);
+}
+
+/* 章节标记：贴在刻度尺左侧，按小时定位 */
+.dc-rail__marks {
+  position: absolute;
+  top: clamp(74px, 10vh, 112px);
+  bottom: clamp(34px, 5vh, 56px);
+  left: 0;
+  right: 0;
+}
+.dc-rail__mark {
+  position: absolute;
+  right: 0;
+  /* 刻度区按 24 小时均分，章节落在自己钟点的位置 */
+  top: calc((var(--h) / 24) * 100%);
+  transform: translateY(-50%);
+}
+.dc-rail__mark button {
+  display: block;
+  padding: 6px 4px;
+  opacity: 0.42;
+  transition: opacity var(--d-dur-micro) var(--d-ease-io);
+}
+.dc-rail__mark button:hover,
+.dc-rail__mark[aria-current='true'] button { opacity: 1; }
+.dc-rail__mark-label {
+  font-family: var(--d-font-cjk-serif);
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* ---------- 窄屏：底部横条 ---------- */
+.dc-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  height: 2px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  display: none;
+  pointer-events: none;
+}
+.dc-bar__fill {
+  display: block;
+  height: 100%;
+  background: var(--d-lamp);
+  transform-origin: left;
+  --p: 0;
+  transform: scaleX(var(--p));
+}
+
+@media (max-width: 767px) {
+  .dc-rail { display: none; }
+  .dc-bar { display: block; }
+  .dc-nav { gap: 14px; font-size: 13px; }
+  .dc-brand { font-size: 15px; }
+}
+
+/* 导航在超窄屏收成可横向滑动：不做汉堡菜单，六项都保持可发现 */
+@media (max-width: 420px) {
+  .dc-top__bar { gap: 10px; padding-inline: 16px; }
+  .dc-nav {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-block: 4px;
+  }
+  .dc-nav::-webkit-scrollbar { display: none; }
+  .dc-nav__link { flex: none; }
+  .dc-clock { font-size: 12px; min-width: 4.6ch; }
+}

@@ -1,0 +1,345 @@
+---
+// 03 心智 —— 分类 / 作者 / 出版社 / 读得最多
+// ------------------------------------------------------------
+// 分类用 details 手风琴：展开看双口径数字与 2026 已读书目。
+// 无 JS 时原生可展开，键盘可访问——这是旧页验证过的交互，保留。
+//
+// 口径纪律（一条不改）：
+//   · 微信读书不提供逐年分类数据 → 只做"总体 vs 2026"两个口径对比，不虚构趋势
+//   · 听书专辑单独列出，不混进书籍榜
+import {
+  CATEGORIES, catTone, AUTHORS, PUBLISHERS, LONGEST, LONGEST_AUDIO, BASE_URL,
+} from '../../data/ledger';
+---
+
+<section class="lg-chapter" id="mind" aria-labelledby="lg-mind-title">
+  <div class="lg-wrap">
+    <header class="lg-head">
+      <p class="lg-no"><b>03</b> 心智 · The Mind</p>
+      <h2 class="lg-title" id="lg-mind-title">读的是什么</h2>
+      <p class="lg-kicker">
+        类型、作者、出版社，以及读得最久的那几本。分类按两个口径并列：八年总体与 2026 年——
+        占比的变化比绝对值更能看出兴趣在往哪走。
+      </p>
+    </header>
+
+    <!-- 分类：双口径 + 手风琴 -->
+    <div class="lg-block lg-rise">
+      <h3 class="lg-sub">
+        <span>类型分布</span>
+      </h3>
+
+      <div class="lg-acc lg-cats" role="list">
+        {CATEGORIES.map((c) => (
+          <details class="lg-acc__item lg-cat" role="listitem">
+            <summary class="lg-acc__summary lg-cat__summary">
+              <span class="lg-cat__name">
+                <i style={`background:${catTone(c.name)}`}></i>{c.name}
+              </span>
+              <span class="lg-cat__bars">
+                <span class="lg-cat__track">
+                  <span class="lg-cat__fill" style={`width:${c.w}%`}></span>
+                </span>
+                <span class="lg-cat__track is-26">
+                  <span class="lg-cat__fill is-26" style={`width:${Math.max(c.w26, 1.2)}%`}></span>
+                </span>
+              </span>
+              <span class="lg-cat__val">
+                <b>{c.hours}h</b> · {c.books} 本
+                <i>{c.hours2026 > 0 ? `26年 ${c.hours2026}h` : '26年 —'}</i>
+              </span>
+              <span class="lg-acc__plus" aria-hidden="true"></span>
+            </summary>
+
+            <div class="lg-acc__panel lg-cat__panel">
+              <p class="lg-cat__stats">
+                <span>总体 <b>{c.hours}h</b> · {c.books} 本 · 占 {c.share}%</span>
+                <span>2026 <b>{c.hours2026 > 0 ? `${c.hours2026}h` : '暂无'}</b> · {c.books2026} 本 · 占 {c.share26}%</span>
+              </p>
+              {c.books26.length > 0 ? (
+                <ul class="lg-cat__books">
+                  {c.books26.map((b) => (
+                    <li>
+                      <span class="lg-cat__book-t">{b.title}</span>
+                      <span class="lg-cat__book-m">{b.author} · {b.month} 月</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+
+    <!-- 作者 / 出版社 -->
+    <div class="lg-block lg-rise lg-prefs">
+      <div>
+        <h3 class="lg-sub">
+          <span>作者</span>
+          <span class="lg-sub-note">按阅读时长</span>
+        </h3>
+        <div
+          class="lg-rows"
+          role="img"
+          aria-label={`偏好作者按阅读时长排序：${AUTHORS.map((a) => `${a.name} ${a.hours}（${a.books} 本）`).join('、')}`}
+        >
+          {AUTHORS.map((a) => (
+            <div class="lg-row lg-row--author" data-tip={`<b>${a.name}</b> · ${a.hours} · ${a.books} 本`}>
+              <span class="lg-row__rank">{String(a.rank).padStart(2, '0')}</span>
+              <span class="lg-row__name">{a.name}</span>
+              <span class="lg-row__track"><span class="lg-row__fill" style={`width:${a.w}%`}></span></span>
+              <span class="lg-row__val">{a.hours}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h3 class="lg-sub">
+          <span>出版社</span>
+          <span class="lg-sub-note">按本数</span>
+        </h3>
+        <div
+          class="lg-rows"
+          role="img"
+          aria-label={`偏好出版社：${PUBLISHERS.map((p) => `${p.name} ${p.count} 本`).join('、')}`}
+        >
+          {PUBLISHERS.map((p) => (
+            <div class="lg-row lg-row--pub" data-tip={`<b>${p.name}</b> · ${p.count} 本`}>
+              <span class="lg-row__name">{p.name}</span>
+              <span class="lg-row__track"><span class="lg-row__fill" style={`width:${p.w}%`}></span></span>
+              <span class="lg-row__val">{p.count}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- 读得最多 -->
+    <div class="lg-block lg-rise">
+      <h3 class="lg-sub">
+        <span>读得最多</span>
+      </h3>
+
+      <div
+        class="lg-acc lg-longest"
+        role="img"
+        aria-label={`阅读时长排行：${LONGEST.map((b) => `第 ${b.rank} 名《${b.title}》${b.hours} 小时`).join('；')}${LONGEST_AUDIO ? `；听书《${LONGEST_AUDIO.title}》${LONGEST_AUDIO.hours} 小时` : ''}`}
+      >
+        {LONGEST.map((b) => (
+          <details class="lg-acc__item">
+            <summary class="lg-acc__summary lg-longest__summary" data-tip={`<b>${b.title}</b> · ${b.hours}h · ${b.author}`}>
+              <span class="lg-row__rank">{String(b.rank).padStart(2, '0')}</span>
+              <span class="lg-longest__book">
+                <span class="lg-longest__title">{b.title}</span>
+                <span class="lg-longest__author">{b.author}</span>
+                <span class="lg-longest__bar" style={`--w:${b.w}%`}></span>
+              </span>
+              <span class="lg-row__val">{b.hours}h</span>
+              <span class="lg-acc__plus" aria-hidden="true"></span>
+            </summary>
+
+            <div class="lg-acc__panel lg-longest__panel">
+              {b.cover && (
+                <img
+                  class="lg-longest__cover"
+                  src={`${BASE_URL}${b.cover.src}`}
+                  width={b.cover.w || 444}
+                  height={b.cover.h || 640}
+                  alt={`《${b.title}》封面`}
+                  loading="lazy" decoding="async"
+                />
+              )}
+              <div class="lg-longest__info">
+                <span>{b.finished ? '已读完' : '在架 · 未标记读完'}</span>
+                {b.deepLink && (
+                  <a class="d-link" href={b.deepLink} target="_blank" rel="noopener noreferrer">
+                    在微信读书查看原书
+                    <svg width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor"
+                        stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                )}
+              </div>
+            </div>
+          </details>
+        ))}
+      </div>
+
+      {LONGEST_AUDIO && (
+        <p class="lg-longest__audio" data-tip={`<b>听书《${LONGEST_AUDIO.title}》</b> · ${LONGEST_AUDIO.hours}h · ${LONGEST_AUDIO.author}`}>
+          <span class="lg-row__rank">—</span>
+          <span>听书专辑《{LONGEST_AUDIO.title}》 · {LONGEST_AUDIO.author}</span>
+          <span class="lg-row__val">{LONGEST_AUDIO.hours}h</span>
+        </p>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ---------- 分类 ---------- */
+  .lg-cat__summary {
+    grid-template-columns: 116px minmax(0, 1fr) 176px 12px;
+  }
+  .lg-cat__name {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .lg-cat__name i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex: none;
+  }
+  .lg-cat__bars { display: grid; gap: 4px; }
+  .lg-cat__track {
+    display: block;
+    height: 7px;
+    background: color-mix(in srgb, currentColor 9%, transparent);
+  }
+  /* 2026 那条轨道更矮：两个口径靠粗细区分，不靠颜色抢注意力 */
+  .lg-cat__track.is-26 {
+    height: 4px;
+    align-self: center;
+  }
+  .lg-cat__fill {
+    display: block;
+    height: 100%;
+    background: color-mix(in srgb, currentColor 62%, transparent);
+  }
+  /* 2026 口径：同一个色相但更实 + 更细，靠"粗细"区分两个口径，
+     不用灯色——灯色全页只给"最"，用在这里会让人误读成"更多"。 */
+  .lg-cat__fill.is-26 {
+    background: color-mix(in srgb, currentColor 30%, transparent);
+    height: 4px;
+  }
+
+  .lg-cat__val {
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-small);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+    opacity: 0.86;
+  }
+  .lg-cat__val b { font-weight: 500; }
+  .lg-cat__val i {
+    display: block;
+    font-style: normal;
+    font-size: 11px;
+    opacity: 0.62;
+  }
+
+  .lg-cat__panel { padding-left: 125px; }
+  .lg-cat__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 26px;
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-small);
+  }
+  .lg-cat__stats b { font-weight: 500; }
+  .lg-cat__books {
+    display: grid;
+    gap: 5px;
+    padding-top: 8px;
+    border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  }
+  .lg-cat__books li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    font-size: 13.5px;
+  }
+  .lg-cat__book-m {
+    font-family: var(--d-font-data);
+    font-size: 12px;
+    opacity: 0.62;
+  }
+
+  /* ---------- 作者 / 出版社 ---------- */
+  .lg-prefs {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(28px, 4vw, 64px);
+  }
+  .lg-row--author { grid-template-columns: 30px 116px minmax(0, 1fr) 64px; }
+  .lg-row--pub { grid-template-columns: 168px minmax(0, 1fr) 34px; }
+  .lg-row__rank {
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-micro);
+    opacity: 0.5;
+  }
+
+  /* ---------- 读得最多 ---------- */
+  .lg-longest__summary {
+    grid-template-columns: 30px minmax(0, 1fr) 64px 12px;
+  }
+  .lg-longest__book { display: grid; gap: 4px; min-width: 0; }
+  .lg-longest__title {
+    font-size: 14.5px;
+    line-height: 1.4;
+  }
+  .lg-longest__author {
+    font-family: var(--d-font-data);
+    font-size: 12px;
+    opacity: 0.6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .lg-longest__bar {
+    display: block;
+    height: 3px;
+    width: var(--w);
+    background: color-mix(in srgb, currentColor 46%, transparent);
+  }
+
+  .lg-longest__panel {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+    padding-left: 48px;
+  }
+  .lg-longest__cover {
+    width: 72px;
+    height: auto;
+    aspect-ratio: 444 / 640;
+    object-fit: cover;
+  }
+  .lg-longest__info {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-small);
+  }
+
+  .lg-longest__audio {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) 64px;
+    gap: clamp(10px, 1.4vw, 20px);
+    align-items: center;
+    padding-block: 12px;
+    font-size: 13.5px;
+    opacity: 0.72;
+  }
+
+  @media (max-width: 1023px) {
+    .lg-prefs { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 767px) {
+    .lg-cat__summary { grid-template-columns: 96px minmax(0, 1fr) 12px; }
+    .lg-cat__val { grid-column: 1 / -1; text-align: left; }
+    .lg-cat__panel { padding-left: 0; }
+    .lg-row--author { grid-template-columns: 26px 96px minmax(0, 1fr) 56px; }
+    .lg-row--pub { grid-template-columns: 128px minmax(0, 1fr) 30px; }
+    .lg-longest__panel { padding-left: 0; }
+  }
+</style>

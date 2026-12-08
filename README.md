@@ -1,23 +1,61 @@
 # OrinPortfolio
 
-个人作品集网站（AI 解决方案工程师 / FDE 方向），首页采用编辑式视觉与响应式布局。
+个人作品集网站。首页《一天》：滚动就是时间——从 00:00 走到 23:00，
+一块固定的 WebGL 舞台随时间改变天色与粒子形态。
 
 ## 技术栈
 
 - [Astro](https://astro.build/) — 静态站点框架
-- 原生 CSS（自定义属性实现明暗双主题）+ 原生 TS
-- [three.js](https://threejs.org/) — Hero Q 版 3D 形象（点「3D」按钮才动态加载脚本与模型，默认静态海报；WebGL 不可用时自动回退）
-- [GSAP](https://gsap.com/) + ScrollTrigger、[Lenis](https://lenis.darkroom.engineering/) — `/reading/` 阅读档案页专属（滚动叙事 + 平滑滚动；触摸与 prefers-reduced-motion 走原生路径）
-- 字体：展示字 ZCOOL QingKe HuangYou / Archivo Black 与数据字 Space Grotesk 自托管（@fontsource）；中文正文走系统字体栈（PingFang / 微软雅黑 / Noto CJK），避免自托管中文字体的十几 MB 子集成本
+- 原生 CSS（`--d-` 自定义属性）+ 原生 TS，首页不用任何动画库
+- **原生 WebGL**（无 three.js）— 首页舞台：3200 点粒子在 8 个形态间变形，天空按小时插值
+- 字体：拉丁大标题走系统衬线（Iowan / Palatino / Georgia），中文大标题走宋体，数据字 Space Grotesk 自托管；中文正文走系统字体栈
 
 ## 功能
 
-- 首页：Hero / 关于我 / 作品 / 方法论 / 阅读账本 / 联系方式
-- 独立页面：`/reading/` 阅读档案（编辑式数据叙事：四叙事阶段 / 逐日热力图 / 双口径分类对比 / 交互式图表）、`/workflow/` 研发工作流规范、`/design-sop/` 设计 SOP、`/drama-sop/` 短剧制作 SOP、`/prompts/` 提示词库（个人常用 Prompt 六类整理，一键复制 + 分类筛选）
+### 首页《一天》
+
+滚动位置 = 一天中的时刻。右侧 24 小时刻度尺的刻度长度来自真实阅读时长分布
+（`hours24`），指针随滚动移动，八个章节标记可点击跳转。
+
+| 时刻 | 章节 | 粒子形态 |
+| :--- | :--- | :--- |
+| 00:00 | 序 | 缺一块的球 —— 已知与未知的边界 |
+| 03:00 | 想 | 四条倾角不同的轨道 —— 四个关注方向 |
+| 06:00 | 造 | 三层格点 —— 模型 / 数据 / 工具与流程 |
+| 13:00 | 法 | 环面 —— 迭代闭环 |
+| 17:00 | 暮 | 收拢成一团 |
+| 20:00 | 读 | 年环：365 点，半径 = 当天阅读分钟数 |
+| 22:00 | 问 | 六个星团 —— 六个没有答案的问题 |
+| 23:00 | 联 | 一盏灯 |
+
+天色分三段：夜（< 6:00）、昼（6:00–18:30）、暮（> 18:30）。
+固定 UI 走 `mix-blend-mode: difference`，随底色自动反色；没有明暗主题开关。
+指针是一盏灯：靠近的粒子被照暖并推开。
+
+降级：WebGL 不可用 → CSS 渐变兜底；无 JS → 完整静态排版；
+`prefers-reduced-motion` → 不初始化舞台与动画，内容全部可读。
+
+### 阅读账本 `/reading/`
+
+首页 20:00「读」章节的展开版：首页给四个数字，这里给全部凭证。
+
+| 章 | 内容 |
+| :--- | :--- |
+| 01 总账 | 四个总账读数 + 2026 进行中 |
+| 02 轨迹 | 年度 / 逐月 / 逐日热力图 / 24 小时 |
+| 03 心智 | 分类双口径 / 作者 / 出版社 / 读得最多 |
+| 04 书架 | 三层观察（事实·推断·自述）/ 最近读完 / 读书之最 / 勋章 |
+| 尾声 | 口径说明 + 返回 |
+
+口径纪律（沿用旧页，一条不改）：2026 进行中用斜纹与虚线标出，不可与完整年度比较；
+分类只做「八年总体」与「2026」两个口径对比，不虚构逐年趋势；听书专辑单独列出。
+右侧章节尺指针随滚动移动，可点击跳转；分类与排行用原生 `<details>`，无 JS 也可展开。
+
+### 其它
+
+- 文档页：`/workflow/` 研发工作流规范、`/design-sop/` 设计 SOP、`/drama-sop/` 短剧制作 SOP、`/prompts/` 提示词库（个人常用 Prompt 六类整理，一键复制 + 分类筛选）
 - 阅读数据管线：`src/data/weread.json` 是站点唯一数据源；它由仓库同级的 `weread-data/export_site_data.py` 从微信读书 Agent API 原始快照加工而来（更新数据只需重跑脚本）
-- 明暗主题切换（右上角开关，localStorage 持久化）
 - 访问统计（自有轻量埋点：PV / 停留 / 点击 / 滚动 → EdgeOne Makers 云函数 + Blob，见 `docs/analytics/`）
-- 首页 3D 形象按需加载；阅读档案页使用独立滚动叙事动效
 
 ## 目录结构
 
@@ -27,13 +65,13 @@
 ├── cloud-functions/api/ # Makers Cloud Functions（collect.js 写入 Blob / stats.js 鉴权查询）
 ├── src/
 │   ├── components/
-│   │   ├── reading/   # 阅读档案页组件
-│   │   └── v2/        # 当前首页区块与全站页眉/页脚
-│   ├── data/          # 站点数据源（weread.json 快照、阅读视图层、提示词与作品数据）
-│   ├── layouts/       # 首页 v2 与子页面布局
+│   │   ├── day/       # 首页《一天》八个章节 + 固定界面（时刻尺 / 导航）
+│   │   └── ledger/    # 阅读账本四章 + 尾声 + 固定界面（章节尺 / 导航）
+│   ├── data/          # 站点数据源（day.ts 首页文案、ledger.ts 账本文案与派生、weread.json 快照、提示词与作品数据）
+│   ├── layouts/       # LayoutDay（首页）/ LayoutLedger（账本）/ Layout（文档页）
 │   ├── pages/         # 页面入口
-│   ├── scripts/       # 浏览器端 TS（3D 形象 / 首页运镜 / 阅读动效 / 埋点）
-│   └── styles/        # 页面样式（v2 首页与现有子页面）
+│   ├── scripts/       # 浏览器端 TS（day-stage 舞台 / day-motion / ledger-motion / 埋点）
+│   └── styles/        # day/（首页设计系统）、ledger/（账本）、其余为文档页样式
 ├── tools/             # 图片资源处理脚本
 └── astro.config.mjs
 ```

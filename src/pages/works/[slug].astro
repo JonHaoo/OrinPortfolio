@@ -4,8 +4,9 @@
 // 问题背景 → 关键决策 → 方法细节 → 反思。
 // 内容全部来自 src/data/works.ts（改写自站内既有项目描述），不编造指标/链接/反馈。
 import Layout from '../../layouts/Layout.astro';
-import ThemeToggle from '../../components/ThemeToggle.astro';
+import WorksHeader from '../../components/works/WorksHeader.astro';
 import { workCases } from '../../data/works';
+import { CONTACT } from '../../data/day';
 
 export function getStaticPaths() {
   return workCases.map((c, i) => ({
@@ -25,37 +26,9 @@ const description = item.lead;
 ---
 
 <Layout title={title} description={description}>
-  <header class="site-header doc-header">
-    <a class="logo vt-logo" href={BASE_URL} aria-label="返回作品集首页">
-      <div class="logo-square"><span>O</span></div>
-      <span class="logo-name">ORIN.DEV</span>
-    </a>
-
-    <nav class="site-nav" aria-label="主导航">
-      <a href={`${BASE_URL}#works`}>全部作品</a>
-      <a href={`${BASE_URL}reading/`}>阅读</a>
-      <a href={`${BASE_URL}workflow/`}>研发 SOP</a>
-      <a href={`${BASE_URL}prompts/`}>提示词库</a>
-    </nav>
-
-    <div class="nav-right">
-      <ThemeToggle />
-      <a class="btn btn-cta vt-cta btn-home" href={BASE_URL} aria-label="回到首页">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 0 14h-1" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </a>
-    </div>
-  </header>
+  <WorksHeader current={item.slug} />
 
   <div class="case-wrap">
-    <a class="case-back" href={`${BASE_URL}#works`}>
-      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path d="M17 10H3M3 10L9 4M3 10L9 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-      全部作品
-    </a>
-
     <!-- ===== 案例头 ===== -->
     <div class="case-hero">
       <div class="case-kicker">
@@ -126,8 +99,8 @@ const description = item.lead;
       <p class="case-end-k">END OF CASE</p>
       <p class="case-end-t">想看更细的执行过程，或就类似项目交流，可以直接联系。</p>
       <div class="case-end-links">
-        <a class="case-end-link" href="mailto:670243280@qq.com">670243280@qq.com</a>
-        <a class="case-end-link" href="tel:19092408896">19092408896</a>
+        <a class="case-end-link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        <a class="case-end-link" href={`tel:${CONTACT.phone}`}>{CONTACT.phone}</a>
       </div>
     </section>
   </div>

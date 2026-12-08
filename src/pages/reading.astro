@@ -1,276 +1,44 @@
 ---
-/**
- * /reading/ — 阅读档案 READING ARCHIVE（编辑式数据叙事页）
- * 四个叙事阶段：01 THE NUMBERS 总账 → 02 THE JOURNEY 轨迹 → 03 THE MIND 心智 → 04 THE PERSON 人。
- * 数据：src/data/weread.json（微信读书 Agent API 真实快照，统计截至见数据文件）。
- * 动效与交互：src/scripts/reading-motion.ts（Lenis + GSAP ScrollTrigger，渐进增强）。
- */
-import Layout from '../layouts/Layout.astro';
-import ThemeToggle from '../components/ThemeToggle.astro';
-import { WEREAD as W } from '../data/reading';
-import Masthead from '../components/reading/Masthead.astro';
-import StageHead from '../components/reading/StageHead.astro';
-import YearBars from '../components/reading/YearBars.astro';
-import MonthStrip from '../components/reading/MonthStrip.astro';
-import DayHeatmap from '../components/reading/DayHeatmap.astro';
-import HourProfile from '../components/reading/HourProfile.astro';
-import CategoryBars from '../components/reading/CategoryBars.astro';
-import AuthorBars from '../components/reading/AuthorBars.astro';
-import PublisherBars from '../components/reading/PublisherBars.astro';
-import RankList from '../components/reading/RankList.astro';
-import SpineShelf from '../components/reading/SpineShelf.astro';
-import BestsGrid from '../components/reading/BestsGrid.astro';
-import MedalShelf from '../components/reading/MedalShelf.astro';
-import Observations from '../components/reading/Observations.astro';
-
-const BASE_URL = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + '/';
-
-const stages = [
-  { id: 's01', n: '01', label: '总账' },
-  { id: 's02', n: '02', label: '轨迹' },
-  { id: 's03', n: '03', label: '心智' },
-  { id: 's04', n: '04', label: '人' },
-  { id: 'colophon', n: '∎', label: '尾声' },
-];
+// ============================================================
+// /reading/ — 《阅读账本》
+// ------------------------------------------------------------
+// 首页《一天》20:00「读」章节的展开：那里给四个数字，这里给全部凭证。
+//
+// 四章 + 尾声：
+//   01 总账  四个总账读数 + 2026 进行中
+//   02 轨迹  年度 / 逐月 / 逐日 / 24 小时
+//   03 心智  分类双口径 / 作者 / 出版社 / 读得最多
+//   04 书架  三层观察 / 最近读完 / 读书之最 / 勋章
+//   尾声     口径说明 + 返回
+//
+// 数据：src/data/weread.json 唯一数据源，全部派生在 src/data/ledger.ts。
+// 动效：src/scripts/ledger-motion.ts（无 GSAP / Lenis，账本要跟手）。
+// ============================================================
+import LayoutLedger from '../layouts/LayoutLedger.astro';
+import ChapterLedger from '../components/ledger/ChapterLedger.astro';
+import ChapterTrajectory from '../components/ledger/ChapterTrajectory.astro';
+import ChapterMind from '../components/ledger/ChapterMind.astro';
+import ChapterShelf from '../components/ledger/ChapterShelf.astro';
+import Colophon from '../components/ledger/Colophon.astro';
+import { LEDGER_HEAD, TOTALS, AS_OF } from '../data/ledger';
 ---
 
-<Layout
-  title="阅读档案 · Orin"
-  description={`微信读书八年数据的编辑式阅读档案：${W.totals.hours} 小时、${W.totals.booksRead} 本、${W.totals.notes} 条笔记。年度轨迹、2026 逐日热力图、类型版图、作者偏好，以及数字背后的人。`}
+<LayoutLedger
+  title="阅读账本 · Orin"
+  description={`八年阅读账本：${TOTALS[0].value} 小时、${TOTALS[1].value} 本、${TOTALS[2].value} 条笔记。年度轨迹、2026 逐日热力图、类型版图、作者偏好，以及数字背后的人。数据截至 ${AS_OF}。`}
 >
-  <div class="rdx-root" data-reading-page>
-    <header class="site-header doc-header">
-      <a class="logo vt-logo" href={BASE_URL} aria-label="返回作品集首页">
-        <div class="logo-square"><span>O</span></div>
-        <span class="logo-name">ORIN.DEV</span>
-      </a>
+  <ChapterLedger />
+  <ChapterTrajectory />
+  <ChapterMind />
+  <ChapterShelf />
+  <Colophon />
 
-      <nav class="site-nav" aria-label="主导航">
-        <a href={`${BASE_URL}reading/`} class="active">阅读</a>
-        <a href={`${BASE_URL}workflow/`}>研发 SOP</a>
-        <a href={`${BASE_URL}design-sop/`}>设计 SOP</a>
-        <a href={`${BASE_URL}drama-sop/`}>短剧 SOP</a>
-        <a href={`${BASE_URL}prompts/`}>提示词库</a>
-      </nav>
-
-      <div class="nav-right">
-        <ThemeToggle />
-
-        <a class="btn btn-cta vt-cta btn-home" href={BASE_URL} aria-label="回到首页">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 0 14h-1" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
-      </div>
-    </header>
-
-    <!-- 章节子导航：进度条 + 四阶段锚点（本页主导航不吸附，让位于它） -->
-    <nav class="rdx-subnav" aria-label="档案章节导航">
-      <div class="rdx-subnav-inner">
-        <div class="rdx-chips">
-          {stages.map((s) => (
-            <a class="rdx-chip" href={`#${s.id}`} data-spy={s.id}>
-              <span class="n">{s.n}</span>{s.label}
-            </a>
-          ))}
-        </div>
-        <span class="rdx-snap">SNAPSHOT <b>{W.asOf}</b></span>
-      </div>
-      <div class="rdx-progress" id="rdx-progress" aria-hidden="true"></div>
-    </nav>
-
-    <main class="rdx-page">
-      <div class="rdx-wrap">
-        <!-- ===== 01 THE NUMBERS ===== -->
-        <section id="s01" data-stage="01">
-          <Masthead />
-        </section>
-
-        <!-- ===== 02 THE JOURNEY ===== -->
-        <section id="s02" data-stage="02" class="rdx-stage">
-          <StageHead
-            index="02"
-            latin="THE JOURNEY"
-            title="阅读轨迹"
-          />
-
-          <div class="rdx-block">
-            <h3 class="blk-title">年度节奏<span class="blk-lat">YEAR BY YEAR</span></h3>
-            <YearBars />
-          </div>
-
-          <div class="rdx-block">
-            <h3 class="blk-title">2026 · 逐月<span class="blk-lat">MONTHLY</span></h3>
-            <MonthStrip />
-          </div>
-
-          <div class="rdx-block">
-            <h3 class="blk-title">逐日热力图<span class="blk-lat">DAILY GRID</span></h3>
-            <DayHeatmap />
-          </div>
-
-          <div class="rdx-block">
-            <h3 class="blk-title">一天中的阅读<span class="blk-lat">24-HOUR PROFILE</span></h3>
-            <HourProfile />
-          </div>
-        </section>
-
-        <!-- ===== 03 THE MIND ===== -->
-        <section id="s03" data-stage="03" class="rdx-stage">
-          <StageHead
-            index="03"
-            latin="THE MIND"
-            title="阅读的心智版图"
-          />
-
-          <div class="rdx-block">
-            <h3 class="blk-title">类型分布 · 总体 vs 2026<span class="blk-lat">CATEGORIES</span></h3>
-            <CategoryBars />
-          </div>
-
-          <div class="rdx-prefs">
-            <div class="rdx-block blk-authors">
-              <h3 class="blk-title">作者偏好<span class="blk-lat">AUTHORS</span></h3>
-              <AuthorBars />
-            </div>
-            <div class="rdx-block blk-pubs">
-              <h3 class="blk-title">出版社偏好<span class="blk-lat">PUBLISHERS</span></h3>
-              <PublisherBars />
-            </div>
-          </div>
-
-          <div class="rdx-block">
-            <h3 class="blk-title">读得最多<span class="blk-lat">LONGEST READS</span></h3>
-            <RankList />
-          </div>
-        </section>
-
-        <!-- ===== 04 THE PERSON ===== -->
-        <section id="s04" data-stage="04" class="rdx-stage">
-          <StageHead
-            index="04"
-            latin="THE PERSON"
-            title="数字背后的人"
-          />
-
-          <div class="rdx-block">
-            <Observations />
-          </div>
-
-          <div class="rdx-block">
-            <h3 class="blk-title">最近读完<span class="blk-lat">RECENTLY FINISHED</span></h3>
-            <SpineShelf />
-          </div>
-
-          <div class="rdx-block">
-            <h3 class="blk-title">读书之最<span class="blk-lat">THE BESTS</span></h3>
-            <BestsGrid />
-          </div>
-
-          <div class="rdx-block">
-            <h3 class="blk-title">勋章墙<span class="blk-lat">MEDALS</span></h3>
-            <MedalShelf />
-          </div>
-        </section>
-
-        <!-- ===== COLOPHON 尾声：只留返回入口 ===== -->
-        <section id="colophon" data-stage="colophon" class="rdx-colophon">
-          <div class="cl-actions">
-            <a class="btn doc-back-btn" href={BASE_URL}>
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M17 10H3M3 10L9 4M3 10L9 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              返回作品集
-            </a>
-          </div>
-        </section>
-      </div>
-    </main>
-
-    <div class="rdx-tip" id="rdx-tip" role="status" aria-hidden="true"></div>
-
-    <button class="rdx-totop" id="rdx-totop" type="button" aria-label="回到档案顶部">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path d="M10 16V4M4 10L10 4L16 10" stroke="#141414" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </button>
-  </div>
-</Layout>
-
-<script>
-  import '../scripts/reading-motion';
-</script>
-
-<style>
-  /* 本页主导航改为常规滚动，把吸附位让给章节子导航 */
-  .rdx-root :global(.site-header.doc-header) { position: static; }
-
-  .rdx-wrap {
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 0 clamp(20px, 4vw, 48px) 140px;
-  }
-
-  .rdx-stage { margin-top: clamp(96px, 12vw, 150px); }
-
-  .rdx-block { margin-top: 46px; }
-
-  .rdx-block:first-of-type { margin-top: 0; }
-
-  .blk-title {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    margin-bottom: 20px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--ink);
-    font-size: 20px;
-    font-weight: 900;
-    color: var(--ink);
-    transition: color var(--dur-base) var(--ease-slide);
-  }
-
-  .blk-lat {
-    font-family: var(--font-data);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    color: var(--muted);
-    transition: color var(--dur-base) var(--ease-slide);
-  }
-
-
-  /* 作者 / 出版社：不对称双栏 */
-  .rdx-prefs {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 56px;
-  }
-
-  /* ===== COLOPHON ===== */
-  .rdx-colophon {
-    margin-top: clamp(96px, 12vw, 150px);
-    padding-top: 36px;
-    border-top: 3px solid var(--ink);
-  }
-
-
-
-
-
-
-
-
-  .cl-actions {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 18px;
-    margin-top: 34px;
-  }
-
-
-  @media (max-width: 1023px) {
-    .rdx-prefs { grid-template-columns: 1fr; gap: 40px; }
-  }
-</style>
+  <!-- tooltip 与回到顶部：JS 接管，HTML 里先放好容器 -->
+  <div class="lg-tip" id="lg-tip" role="status" aria-hidden="true"></div>
+  <button class="lg-totop" id="lg-totop" type="button" aria-label="回到账本顶部">
+    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M10 16V4M4 10L10 4L16 10" stroke="currentColor"
+        stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+</LayoutLedger>

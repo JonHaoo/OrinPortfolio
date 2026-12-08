@@ -1,0 +1,118 @@
+---
+// 13:00 法 —— 从问题到能用的东西
+// ------------------------------------------------------------
+// 旧站把六步做成一张表格。这一版把它读成一条工序带：
+// 六步不是清单，是一个闭环——最后一步回到第一步。
+// 每一步只留两样东西：它做什么、交付什么。
+// 人机分工写在开头，因为它决定了这六步的走法。
+import { METHOD } from '../../data/day';
+---
+
+<section class="md d-chapter" id="method" aria-labelledby="md-title">
+  <div class="d-wrap">
+    <header class="md__head">
+      <p class="d-stamp">13:00 · 法</p>
+      <p class="d-eyebrow md__eyebrow">{METHOD.eyebrow}</p>
+      <h2 class="md__title d-display" id="md-title" data-split>{METHOD.headline}</h2>
+      <p class="md__lead d-lead" data-rise>{METHOD.lead}</p>
+    </header>
+
+    <ol class="md__steps">
+      {METHOD.steps.map((s) => (
+        <li class="md__step" data-rise>
+          <span class="md__no">{s.no}</span>
+          <h3 class="md__stage">{s.stage}</h3>
+          <p class="md__action">{s.action}</p>
+          <span class="md__deliverable">{s.deliverable}</span>
+        </li>
+      ))}
+    </ol>
+
+    <p class="md__closing d-quote" data-rise>{METHOD.closing}</p>
+  </div>
+</section>
+
+<style>
+  .md__head {
+    display: grid;
+    gap: clamp(14px, 1.8vw, 22px);
+    margin-bottom: clamp(56px, 8vw, 112px);
+  }
+  .md__eyebrow { margin-top: clamp(20px, 2.6vw, 34px); }
+
+  .md__title {
+    font-size: var(--d-fs-display);
+    max-width: min(100%, 1000px);
+  }
+  .md__lead {
+    max-width: 52ch;
+    opacity: 0.86;
+  }
+
+  /* 六步：一行六列。编号压在顶线上，交付物贴在底部 —— 一条工序带 */
+  .md__steps {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(14px, 1.6vw, 26px);
+  }
+  .md__step {
+    display: flex;
+    flex-direction: column;
+    padding-top: 16px;
+    border-top: 1px solid currentColor;
+    min-height: clamp(200px, 22vw, 280px);
+  }
+
+  .md__no {
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-micro);
+    letter-spacing: 0.16em;
+    color: var(--d-lamp-deep);
+  }
+  body[data-phase='night'] .md__no,
+  body[data-phase='dusk'] .md__no { color: var(--d-lamp); }
+
+  .md__stage {
+    margin-top: 12px;
+    font-family: var(--d-font-serif);
+    font-weight: 400;
+    font-size: clamp(19px, 1.9vw, 26px);
+    letter-spacing: -0.015em;
+    line-height: 1.14;
+  }
+
+  .md__action {
+    margin-top: 12px;
+    font-size: 13.5px;
+    line-height: 1.76;
+    opacity: 0.8;
+  }
+
+  /* 交付物贴在底部：大写等宽，因为它是一份文件的名称 */
+  .md__deliverable {
+    margin-top: auto;
+    padding-top: 16px;
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-micro);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.58;
+  }
+
+  .md__closing {
+    margin-top: clamp(56px, 8vw, 104px);
+    max-width: min(100%, 760px);
+    opacity: 0.9;
+  }
+
+  @media (max-width: 1180px) {
+    .md__steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: var(--d-sp-7);
+    }
+    .md__step { min-height: 0; }
+  }
+  @media (max-width: 640px) {
+    .md__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

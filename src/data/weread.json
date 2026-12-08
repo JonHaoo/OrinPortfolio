@@ -1,14 +1,14 @@
 {
-  "asOf": "2026-11-13",
+  "asOf": "2026-12-06",
   "registered": "2019-01-07",
   "totals": {
-    "hours": 1266.0,
-    "booksRead": 573,
-    "booksFinished": 121,
-    "notes": 4370,
-    "readDays": 1491,
-    "shelfItems": 1053,
-    "authors": 277,
+    "hours": 1288.5,
+    "booksRead": 589,
+    "booksFinished": 126,
+    "notes": 4374,
+    "readDays": 1513,
+    "shelfItems": 1068,
+    "authors": 288,
     "finishedRatePct": 21
   },
   "years": [
@@ -42,7 +42,7 @@
     },
     {
       "year": 2026,
-      "hours": 195.4,
+      "hours": 217.8,
       "ongoing": true
     }
   ],
@@ -89,11 +89,11 @@
     },
     {
       "m": 11,
-      "hours": 15.9
+      "hours": 34.2
     },
     {
       "m": 12,
-      "hours": 0.0
+      "hours": 4.1
     }
   ],
   "days2026Start": "2026-01-01",
@@ -415,29 +415,29 @@
     72,
     48,
     35,
+    32,
+    32,
+    20,
+    103,
+    105,
+    101,
+    15,
+    23,
+    187,
+    135,
+    34,
+    33,
+    127,
+    10,
+    17,
+    24,
+    101,
+    104,
+    36,
+    62,
     0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
+    27,
+    16,
     0,
     0,
     0,
@@ -469,45 +469,45 @@
     "minutes": 247
   },
   "hours24": [
-    0.8,
-    12.7,
-    83.7,
-    121.8,
-    32.9,
-    28.3,
-    53.0,
-    60.3,
-    40.7,
-    43.8,
-    40.8,
-    54.5,
-    86.0,
-    98.1,
-    131.5,
-    99.8,
-    86.2,
-    90.9,
-    62.5,
-    27.4,
+    62.6,
+    27.9,
     8.3,
     3.4,
     2.5,
-    1.1
+    1.1,
+    0.8,
+    13.0,
+    88.3,
+    126.1,
+    33.2,
+    28.4,
+    53.1,
+    61.8,
+    41.0,
+    44.3,
+    40.8,
+    54.5,
+    87.9,
+    100.6,
+    133.3,
+    100.3,
+    88.8,
+    91.5
   ],
   "cats": [
     {
       "name": "个人成长",
-      "hours": 332.6,
-      "books": 146,
-      "hours2026": 50.7,
-      "books2026": 62
+      "hours": 344.1,
+      "books": 150,
+      "hours2026": 62.2,
+      "books2026": 66
     },
     {
       "name": "心理",
-      "hours": 253.5,
-      "books": 80,
-      "hours2026": 33.8,
-      "books2026": 31
+      "hours": 255.6,
+      "books": 83,
+      "hours2026": 35.9,
+      "books2026": 34
     },
     {
       "name": "经济理财",
@@ -518,10 +518,10 @@
     },
     {
       "name": "文学",
-      "hours": 123.1,
-      "books": 91,
-      "hours2026": 17.6,
-      "books2026": 22
+      "hours": 124.5,
+      "books": 94,
+      "hours2026": 18.9,
+      "books2026": 25
     },
     {
       "name": "社会文化",
@@ -546,16 +546,23 @@
     },
     {
       "name": "计算机",
-      "hours": 38.0,
-      "books": 34,
-      "hours2026": 22.2,
-      "books2026": 24
+      "hours": 38.3,
+      "books": 35,
+      "hours2026": 22.5,
+      "books2026": 25
+    },
+    {
+      "name": "科学技术",
+      "hours": 0.0,
+      "books": 0,
+      "hours2026": 7.3,
+      "books2026": 8
     }
   ],
   "longest": [
     {
-      "title": null,
-      "author": null,
+      "title": "百年孤独",
+      "author": "王明军",
       "hours": 25.8,
       "audio": true,
       "deepLink": "",
@@ -584,7 +591,7 @@
       "finished": true,
       "cover": {
         "src": "covers/3300032913.jpg",
-        "w": 448,
+        "w": 444,
         "h": 640
       }
     },
@@ -649,7 +656,7 @@
       "finished": true,
       "cover": {
         "src": "covers/3300081157.jpg",
-        "w": 500,
+        "w": 444,
         "h": 640
       }
     },
@@ -708,8 +715,8 @@
       }
     },
     {
-      "title": null,
-      "author": null,
+      "title": "局外人",
+      "author": "译文有声",
       "hours": 6.9,
       "audio": true,
       "deepLink": "",
@@ -723,11 +730,15 @@
       "audio": false,
       "deepLink": "https://weread.qq.com/book-detail?type=1&v=af832000813ab7b4cg01059b",
       "finished": true,
-      "cover": ""
+      "cover": {
+        "src": "covers/3300053240.jpg",
+        "w": 444,
+        "h": 640
+      }
     },
     {
-      "title": null,
-      "author": null,
+      "title": "因为独特",
+      "author": "中信出版君",
       "hours": 6.3,
       "audio": true,
       "deepLink": "",
@@ -735,8 +746,8 @@
       "cover": ""
     },
     {
-      "title": null,
-      "author": null,
+      "title": "不能承受的生命之轻",
+      "author": "王明军",
       "hours": 6.2,
       "audio": true,
       "deepLink": "",
@@ -757,6 +768,19 @@
       }
     },
     {
+      "title": "如何成为不完美主义者",
+      "author": "斯蒂芬·盖斯",
+      "hours": 5.6,
+      "audio": false,
+      "deepLink": "https://weread.qq.com/book-detail?type=1&v=be732b507248f2b8be78bb7",
+      "finished": true,
+      "cover": {
+        "src": "covers/38335160.jpg",
+        "w": 444,
+        "h": 640
+      }
+    },
+    {
       "title": "社会性动物（第12版）",
       "author": "艾略特·阿伦森 乔舒亚·阿伦森",
       "hours": 5.6,
@@ -770,33 +794,20 @@
       }
     },
     {
-      "title": null,
-      "author": null,
+      "title": "Token经济",
+      "author": "中信出版君",
       "hours": 5.5,
       "audio": true,
       "deepLink": "",
       "finished": false,
       "cover": ""
-    },
-    {
-      "title": "目光（2026全新增订版）",
-      "author": "陶勇 李润",
-      "hours": 5.4,
-      "audio": false,
-      "deepLink": "https://weread.qq.com/book-detail?type=1&v=5b132f007210d6245b173e2",
-      "finished": true,
-      "cover": {
-        "src": "covers/34657828.jpg",
-        "w": 439,
-        "h": 640
-      }
     }
   ],
   "authors": [
     {
-      "name": "尤瓦尔·赫拉利",
-      "books": 3,
-      "minutes": 1844
+      "name": "樊中恺",
+      "books": 6,
+      "minutes": 172
     },
     {
       "name": "梁永安",
@@ -809,11 +820,6 @@
       "minutes": 1294
     },
     {
-      "name": "周岭",
-      "books": 2,
-      "minutes": 1095
-    },
-    {
       "name": "史铁生",
       "books": 4,
       "minutes": 875
@@ -824,14 +830,19 @@
       "minutes": 577
     },
     {
+      "name": "魏思理",
+      "books": 4,
+      "minutes": 130
+    },
+    {
+      "name": "尤瓦尔·赫拉利",
+      "books": 3,
+      "minutes": 1844
+    },
+    {
       "name": "冯唐",
       "books": 3,
       "minutes": 536
-    },
-    {
-      "name": "樊中恺",
-      "books": 6,
-      "minutes": 172
     },
     {
       "name": "列夫·托尔斯泰",
@@ -839,15 +850,15 @@
       "minutes": 145
     },
     {
-      "name": "魏思理",
-      "books": 4,
-      "minutes": 130
+      "name": "周岭",
+      "books": 2,
+      "minutes": 1095
     }
   ],
   "publishers": [
     {
       "name": "中信出版集团",
-      "count": 36
+      "count": 37
     },
     {
       "name": "机械工业出版社",
@@ -874,19 +885,74 @@
       "count": 7
     },
     {
+      "name": "中国青年出版社",
+      "count": 6
+    },
+    {
       "name": "中国财政经济出版社",
       "count": 6
     },
     {
       "name": "四川人民出版社",
       "count": 6
-    },
-    {
-      "name": "中国青年出版社",
-      "count": 5
     }
   ],
   "finished2026": [
+    {
+      "title": "如何成为不完美主义者",
+      "author": "斯蒂芬·盖斯",
+      "category": "个人成长-人生哲学",
+      "month": 12,
+      "cover": {
+        "src": "covers/38335160.jpg",
+        "w": 444,
+        "h": 640
+      }
+    },
+    {
+      "title": "全神贯注的方法",
+      "author": "[美]托马斯 M.斯特纳",
+      "category": "个人成长-认知思维",
+      "month": 11,
+      "cover": {
+        "src": "covers/926292.jpg",
+        "w": 444,
+        "h": 640
+      }
+    },
+    {
+      "title": "「我再也没有想做的事了」：年轻人如何找回内驱力？（轻心理）",
+      "author": "简单心理",
+      "category": "心理-积极心理学",
+      "month": 11,
+      "cover": {
+        "src": "covers/3300221360.jpg",
+        "w": 444,
+        "h": 640
+      }
+    },
+    {
+      "title": "以日为鉴：衰退时代生存指南（微信读书特别版）",
+      "author": "分析师Boden",
+      "category": "经济理财-财经",
+      "month": 11,
+      "cover": {
+        "src": "covers/3300159706.jpg",
+        "w": 444,
+        "h": 640
+      }
+    },
+    {
+      "title": "目光（2026全新增订版）",
+      "author": "陶勇 李润",
+      "category": "文学-散文杂著",
+      "month": 11,
+      "cover": {
+        "src": "covers/34657828.jpg",
+        "w": 444,
+        "h": 640
+      }
+    },
     {
       "title": "自控力",
       "author": "凯利·麦格尼格尔",
@@ -899,30 +965,19 @@
       }
     },
     {
-      "title": "目光（2026全新增订版）",
-      "author": "陶勇 李润",
-      "category": "文学-散文杂著",
-      "month": 11,
-      "cover": {
-        "src": "covers/34657828.jpg",
-        "w": 439,
-        "h": 640
-      }
-    },
-    {
       "title": "负熵生存：无序世界里的个人秩序",
       "author": "李洁",
       "category": "个人成长-人生哲学",
       "month": 10,
       "cover": {
         "src": "covers/3300213474.jpg",
-        "w": 480,
+        "w": 444,
         "h": 640
       }
     },
     {
       "title": "纳瓦尔宝典",
-      "author": "埃里克·乔根森",
+      "author": "[美]埃里克·乔根森",
       "category": "经济理财-理财",
       "month": 10,
       "cover": {
@@ -943,35 +998,13 @@
       }
     },
     {
-      "title": "象与骑象人（全新升级版）",
-      "author": "乔纳森·海特",
-      "category": "心理-心理学研究",
-      "month": 8,
-      "cover": {
-        "src": "covers/3300081157.jpg",
-        "w": 500,
-        "h": 640
-      }
-    },
-    {
-      "title": "Hermes Agent橙皮书",
-      "author": "花叔",
-      "category": "计算机-人工智能",
-      "month": 8,
-      "cover": {
-        "src": "covers/3300212883.jpg",
-        "w": 477,
-        "h": 640
-      }
-    },
-    {
       "title": "半小时讲透《枪炮、细菌与钢铁》",
       "author": "俞穆",
       "category": "社会文化-社科",
       "month": 8,
       "cover": {
         "src": "covers/3300189589.jpg",
-        "w": 480,
+        "w": 444,
         "h": 640
       }
     },
@@ -982,6 +1015,17 @@
       "month": 8,
       "cover": {
         "src": "covers/3300222399.jpg",
+        "w": 444,
+        "h": 640
+      }
+    },
+    {
+      "title": "象与骑象人（全新升级版）",
+      "author": "乔纳森·海特",
+      "category": "心理-心理学研究",
+      "month": 8,
+      "cover": {
+        "src": "covers/3300081157.jpg",
         "w": 444,
         "h": 640
       }
@@ -998,12 +1042,34 @@
       }
     },
     {
+      "title": "Hermes Agent橙皮书",
+      "author": "花叔",
+      "category": "计算机-人工智能",
+      "month": 8,
+      "cover": {
+        "src": "covers/3300212883.jpg",
+        "w": 444,
+        "h": 640
+      }
+    },
+    {
       "title": "AI未来已来：CEO、组织、个人的时代红利（微信读书特别版）",
       "author": "李开复",
       "category": "计算机-人工智能",
       "month": 7,
       "cover": {
         "src": "covers/3300218477.jpg",
+        "w": 444,
+        "h": 640
+      }
+    },
+    {
+      "title": "不要挑战人性",
+      "author": "潘楷文",
+      "category": "心理-认知与行为",
+      "month": 7,
+      "cover": {
+        "src": "covers/3300018022.jpg",
         "w": 444,
         "h": 640
       }
@@ -1020,34 +1086,12 @@
       }
     },
     {
-      "title": "不要挑战人性",
-      "author": "潘楷文",
-      "category": "心理-认知与行为",
-      "month": 7,
-      "cover": {
-        "src": "covers/3300018022.jpg",
-        "w": 448,
-        "h": 640
-      }
-    },
-    {
       "title": "遇事不决，中国年轻人决定问问84岁的麦克法兰（轻纪实）",
       "author": "《人物》杂志 王青",
       "category": "文学-纪实文学",
       "month": 7,
       "cover": {
         "src": "covers/3300216298.jpg",
-        "w": 444,
-        "h": 640
-      }
-    },
-    {
-      "title": "半小时讲透Harness工程（轻科技）",
-      "author": "魏思理",
-      "category": "计算机-人工智能",
-      "month": 6,
-      "cover": {
-        "src": "covers/3300211819.jpg",
         "w": 444,
         "h": 640
       }
@@ -1064,13 +1108,24 @@
       }
     },
     {
+      "title": "半小时讲透Harness工程（轻科技）",
+      "author": "魏思理",
+      "category": "计算机-人工智能",
+      "month": 6,
+      "cover": {
+        "src": "covers/3300211819.jpg",
+        "w": 444,
+        "h": 640
+      }
+    },
+    {
       "title": "被讨厌的勇气：“自我启发之父”阿德勒的哲学课",
-      "author": "岸见一郎 古贺史健",
+      "author": "[日]岸见一郎 [日]古贺史健",
       "category": "心理-积极心理学",
       "month": 6,
       "cover": {
         "src": "covers/25615385.jpg",
-        "w": 480,
+        "w": 444,
         "h": 640
       }
     },
@@ -1092,7 +1147,7 @@
       "month": 5,
       "cover": {
         "src": "covers/3300177660.jpg",
-        "w": 442,
+        "w": 444,
         "h": 640
       }
     }
@@ -1261,8 +1316,8 @@
     },
     {
       "label": "近期偏爱",
-      "title": "自控力",
-      "author": "凯利·麦格尼格尔"
+      "title": "如何成为不完美主义者",
+      "author": "斯蒂芬·盖斯"
     },
     {
       "label": "常读常新",
@@ -1290,9 +1345,9 @@
       "author": "传智播客高教产品研发部"
     },
     {
-      "label": "最爱心理",
-      "title": "用第一性原理读懂日常：50个生活问题的重新拆解",
-      "author": "品成心理"
+      "label": "最爱个人成长",
+      "title": "如何成为不完美主义者",
+      "author": "斯蒂芬·盖斯"
     },
     {
       "label": "最爱分享",
@@ -1318,7 +1373,7 @@
   "medals": [
     {
       "name": "21天阅读挑战",
-      "count": 21,
+      "count": 22,
       "levels": []
     },
     {
@@ -1414,13 +1469,13 @@
     }
   ],
   "y2026": {
-    "booksRead": 180,
-    "booksFinished": 30,
-    "readDays": 250,
-    "notes": 412,
-    "hours": 195.4,
-    "dailyAvgMin": 37,
-    "yoyDailyPct": -25.3,
+    "booksRead": 197,
+    "booksFinished": 35,
+    "readDays": 272,
+    "notes": 416,
+    "hours": 217.8,
+    "dailyAvgMin": 38.4,
+    "yoyDailyPct": -22.4,
     "listenHours": 280.8
   }
 }

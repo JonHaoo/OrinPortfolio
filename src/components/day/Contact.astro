@@ -1,0 +1,218 @@
+---
+// 23:00 联 —— 尾声
+// ------------------------------------------------------------
+// 旧站把 About 和 Contact 拆成两块：左边自我介绍，右边联系方式。
+// 这一版合成一个收尾：一天走到 23:00，粒子收成一盏灯。
+// 顺序是：我是谁 → 我信什么 → 怎么找到我。
+// 邮箱做成全页最大的一个可点击的东西——它是这一天的终点。
+import { CONTACT, CODA, NAV } from '../../data/day';
+
+const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : import.meta.env.BASE_URL + '/';
+---
+
+<section class="ct d-chapter" id="contact" aria-labelledby="ct-title">
+  <div class="d-wrap">
+    <header class="ct__head">
+      <p class="d-stamp">23:00 · 联</p>
+      <p class="d-eyebrow ct__eyebrow">{CONTACT.eyebrow}</p>
+      <h2 class="ct__title d-display" id="ct-title" data-split>{CONTACT.headline}</h2>
+    </header>
+
+    <div class="ct__body">
+      <div class="ct__bio" data-rise>
+        <p>{CONTACT.bio}</p>
+        <ul class="ct__motto">
+          {CONTACT.motto.map((m) => <li>{m}</li>)}
+        </ul>
+      </div>
+
+      <blockquote class="ct__belief" data-rise>
+        <p class="d-quote">{CONTACT.belief}</p>
+        <p class="ct__belief-zh">{CONTACT.beliefZh}</p>
+      </blockquote>
+    </div>
+
+    <!-- 终点：邮箱 -->
+    <div class="ct__reach">
+      <h3 class="ct__reach-head d-display" data-split>{CONTACT.ctaHeadline}</h3>
+      <p class="ct__reach-lead" data-rise>{CONTACT.ctaLead}</p>
+
+      <a class="ct__mail" href={`mailto:${CONTACT.email}`} data-rise>
+        <span>{CONTACT.email}</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+
+      <ul class="ct__links" data-rise>
+        <li>
+          <a class="d-link" href={CONTACT.github} target="_blank" rel="noopener">
+            GitHub
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </li>
+        <li><span class="ct__plain">{CONTACT.location}</span></li>
+      </ul>
+    </div>
+
+    <footer class="ct__foot">
+      <p class="ct__tagline d-quote" data-rise>{CODA.tagline}</p>
+      <nav class="ct__nav" aria-label="页脚导航">
+        {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
+        <a href={`${BASE_URL}reading/`}>阅读档案</a>
+        <a href={`${BASE_URL}workflow/`}>研发 SOP</a>
+        <a href={`${BASE_URL}design-sop/`}>设计 SOP</a>
+        <a href={`${BASE_URL}drama-sop/`}>短剧 SOP</a>
+        <a href={`${BASE_URL}prompts/`}>提示词库</a>
+      </nav>
+      <p class="ct__copy">© {new Date().getFullYear()} Orin · {CODA.copyright}</p>
+    </footer>
+  </div>
+</section>
+
+<style>
+  .ct__head {
+    display: grid;
+    gap: clamp(14px, 1.8vw, 22px);
+    margin-bottom: clamp(56px, 8vw, 112px);
+  }
+  .ct__eyebrow { margin-top: clamp(20px, 2.6vw, 34px); }
+  .ct__title {
+    font-size: var(--d-fs-display);
+    max-width: min(100%, 980px);
+  }
+
+  .ct__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 88px);
+    padding-block: clamp(36px, 4.6vw, 60px);
+    border-top: 1px solid currentColor;
+  }
+
+  .ct__bio p {
+    max-width: 50ch;
+    font-size: 16px;
+    line-height: 1.86;
+    opacity: 0.88;
+  }
+  .ct__motto {
+    margin-top: clamp(22px, 2.8vw, 34px);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 26px;
+    font-family: var(--d-font-serif);
+    font-style: italic;
+    font-size: clamp(17px, 1.6vw, 21px);
+  }
+
+  .ct__belief {
+    margin: 0;
+    display: grid;
+    gap: 16px;
+    align-content: start;
+  }
+  .ct__belief .d-quote {
+    font-size: clamp(20px, 2vw, 28px);
+  }
+  .ct__belief-zh {
+    font-family: var(--d-font-cjk-serif);
+    font-size: 14.5px;
+    line-height: 1.78;
+    opacity: 0.72;
+    max-width: 38ch;
+  }
+
+  /* ---------- 终点 ---------- */
+  .ct__reach {
+    margin-top: clamp(72px, 10vw, 136px);
+    display: grid;
+    gap: clamp(18px, 2.2vw, 28px);
+  }
+  .ct__reach-head {
+    font-size: clamp(34px, 5.6vw, 92px);
+    max-width: min(100%, 980px);
+  }
+  .ct__reach-lead {
+    max-width: 44ch;
+    font-size: var(--d-fs-lead);
+    line-height: 1.74;
+    opacity: 0.84;
+  }
+
+  /* 邮箱：全页最大的可点击物。灯色下划线从左长出来 */
+  .ct__mail {
+    display: inline-flex;
+    align-items: baseline;
+    gap: clamp(10px, 1.4vw, 18px);
+    width: fit-content;
+    max-width: 100%;
+    margin-top: clamp(8px, 1.4vw, 18px);
+    padding-bottom: 6px;
+    font-family: var(--d-font-serif);
+    font-size: clamp(24px, 4.4vw, 68px);
+    letter-spacing: -0.022em;
+    line-height: 1.06;
+    border-bottom: 1px solid var(--d-lamp);
+    transition: color var(--d-dur-ui) var(--d-ease-io);
+    overflow-wrap: anywhere;
+  }
+  .ct__mail:hover { color: var(--d-lamp); }
+  .ct__mail svg {
+    flex: none;
+    align-self: center;
+    transition: transform var(--d-dur-micro) var(--d-ease-out);
+  }
+  .ct__mail:hover svg { transform: translate(3px, -3px); }
+
+  .ct__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 28px;
+    margin-top: 6px;
+  }
+  .ct__plain {
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-small);
+    opacity: 0.6;
+  }
+
+  /* ---------- 页脚 ---------- */
+  .ct__foot {
+    margin-top: clamp(88px, 12vw, 168px);
+    padding-top: clamp(28px, 3.6vw, 44px);
+    border-top: 1px solid currentColor;
+    display: grid;
+    gap: clamp(20px, 2.6vw, 32px);
+  }
+  .ct__tagline {
+    font-size: clamp(18px, 1.9vw, 26px);
+    max-width: min(100%, 820px);
+  }
+  .ct__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    font-size: var(--d-fs-small);
+    opacity: 0.72;
+  }
+  .ct__nav a { transition: opacity var(--d-dur-micro) var(--d-ease-io); }
+  .ct__nav a:hover { opacity: 1; }
+  .ct__copy {
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-micro);
+    letter-spacing: 0.06em;
+    opacity: 0.5;
+  }
+
+  @media (max-width: 900px) {
+    .ct__body { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,71 @@
+---
+// ============================================================
+// 固定界面：时刻尺 + 导航
+// ------------------------------------------------------------
+// 时刻尺是这一版的核心装置：它把"滚动 = 时间"变成可见的东西。
+//   · 24 根刻度，长度 = 该小时的真实阅读时长（微信读书快照）
+//     —— 20:00 那根最长，因为那确实是他读得最多的钟点
+//   · 指针随滚动移动，旁边是当前时刻
+//   · 八个章节标记可点击跳转
+//
+// 固定 UI 不设颜色：全部走 mix-blend-mode: difference，
+// 底色从深夜变成暖纸时，它们自动反色，不需要任何主题切换逻辑。
+// ============================================================
+import { BEATS, NAV } from '../../data/day';
+
+interface Props {
+  chapters: { id: string; hour: number; label: string }[];
+  hours24: number[];
+}
+
+const { chapters, hours24 } = Astro.props;
+const max = Math.max(...hours24, 1);
+const ticks = hours24.map((v, h) => ({
+  h,
+  v,
+  /** 0.16 是刻度下限：没读书的钟点也要看得见 */
+  len: 0.16 + (v / max) * 0.84,
+}));
+---
+
+<!-- 顶部：品牌 + 导航 -->
+<header class="dc-top">
+  <div class="dc-top__bar">
+    <a class="dc-brand" href="#prologue" aria-label="回到开头">ORIN</a>
+    <nav class="dc-nav" aria-label="主导航">
+      {NAV.map((n) => (
+        <a class="dc-nav__link" href={n.href}>{n.label}</a>
+      ))}
+    </nav>
+    <span class="dc-clock" data-clock aria-label="当前时刻">00:00</span>
+  </div>
+</header>
+
+<!-- 右侧：24 小时刻度尺 -->
+<div class="dc-rail" data-rail>
+  <span class="dc-rail__track" aria-hidden="true">
+    {ticks.map((t) => (
+      <i class="dc-rail__tick" style={`--len:${t.len.toFixed(3)};--h:${t.h}`}></i>
+    ))}
+  </span>
+  <span class="dc-rail__hand" data-rail-hand aria-hidden="true"></span>
+
+  <ol class="dc-rail__marks">
+    {chapters.map((c) => (
+      <li
+        class="dc-rail__mark"
+        data-rail-mark={c.id}
+        style={`--h:${c.hour}`}
+      >
+        <button type="button" aria-label={`跳到 ${c.label}（${String(c.hour).padStart(2, '0')}:00）`}>
+          <span class="dc-rail__mark-label">{c.label}</span>
+        </button>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<!-- 窄屏：底部横条时刻条 -->
+<div class="dc-bar" aria-hidden="true">
+  <span class="dc-bar__fill" data-rail-hand></span>
+</div>

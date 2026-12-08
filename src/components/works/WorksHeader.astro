@@ -1,0 +1,155 @@
+---
+// ============================================================
+// 案例详情页顶栏 —— /works/[slug]/
+// ------------------------------------------------------------
+// 旧导航的问题：
+//   1. 「全部作品」指向 #works —— 首页重构后这个锚点已不存在，点了只会停在首页顶部
+//   2. 「阅读 / 研发 SOP / 提示词库」在案例页里没有相关性，是从文档页抄来的
+//   3. 案例之间无法横向跳转，只能回首页再点进来
+//
+// 现在的做法：三个案例互跳 + 当前页高亮。
+// 理由：案例页的使用场景是「逐个看完做对比」，同层互跳比跳回首页更顺。
+// 视觉沿用首页与账本的 --d- 设计系统。
+// ============================================================
+import { workCases } from '../../data/works';
+
+interface Props {
+  /** 当前案例的 slug，用于高亮 */
+  current: string;
+}
+
+const { current } = Astro.props;
+const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : import.meta.env.BASE_URL + '/';
+---
+
+<header class="wh">
+  <a class="wh__brand" href={BASE_URL} aria-label="回到首页">ORIN</a>
+
+  <nav class="wh__nav" aria-label="案例导航">
+    {workCases.map((c) => {
+      const isCurrent = c.slug === current;
+      return (
+        <a
+          class="wh__link"
+          href={`${BASE_URL}works/${c.slug}/`}
+          aria-current={isCurrent ? 'page' : undefined}
+        >
+          <span class="wh__no">{c.num}</span>
+          <span class="wh__name">{c.title}{c.titleAccent}</span>
+        </a>
+      );
+    })}
+  </nav>
+
+  <a class="wh__back" href={`${BASE_URL}#making`}>
+    <span>全部作品</span>
+    <svg width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor"
+        stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </a>
+</header>
+
+<style>
+  .wh {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2.4vw, 36px);
+    padding: clamp(14px, 1.8vw, 22px) clamp(20px, 4vw, 48px);
+    /* 案例页正文仍是旧配色体系（--bg / --ink），
+       顶栏直接跟随它，不引入 --d- 的纸色，避免两套底色打架 */
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(12px) saturate(1.05);
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+    color: var(--ink);
+    transition: background-color var(--dur-base) var(--ease-slide),
+                color var(--dur-base) var(--ease-slide);
+  }
+
+  .wh__brand {
+    font-family: var(--font-latin);
+    font-size: 17px;
+    letter-spacing: 0.16em;
+    flex: none;
+  }
+
+  /* 三个案例：编号 + 名称，当前页高亮 */
+  .wh__nav {
+    display: flex;
+    gap: clamp(12px, 1.8vw, 28px);
+    margin-left: auto;
+    min-width: 0;
+  }
+  .wh__link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 7px;
+    position: relative;
+    padding-block: 4px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    white-space: nowrap;
+    opacity: 0.6;
+    transition: opacity var(--dur-fast) var(--ease-slide);
+  }
+  .wh__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-base) var(--ease-pop);
+  }
+  .wh__link:hover,
+  .wh__link[aria-current='page'] { opacity: 1; }
+  .wh__link:hover::after,
+  .wh__link[aria-current='page']::after { transform: scaleX(1); }
+
+  .wh__no {
+    font-family: var(--font-data);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    opacity: 0.7;
+  }
+  /* 当前案例的编号用灯色：全页唯一的强调色只给"当前" */
+  .wh__link[aria-current='page'] .wh__no {
+    color: var(--orange);
+    opacity: 1;
+  }
+
+  .wh__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex: none;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--orange);
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    transition: color var(--dur-fast) var(--ease-slide);
+  }
+  .wh__back:hover { color: var(--orange); }
+  .wh__back svg { transition: transform var(--dur-fast) var(--ease-pop); }
+  .wh__back:hover svg { transform: translate(2px, -2px); }
+
+  /* 窄屏：案例名收成编号，避免三项挤成两行 */
+  @media (max-width: 900px) {
+    .wh__name { display: none; }
+    .wh__link { font-size: 15px; }
+    .wh__no { font-size: 13px; opacity: 1; }
+  }
+  @media (max-width: 520px) {
+    .wh { gap: 10px; padding-inline: 16px; }
+    .wh__brand { font-size: 15px; }
+    .wh__back span { display: none; }
+  }
+</style>

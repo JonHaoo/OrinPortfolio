@@ -1,0 +1,227 @@
+---
+// 06:00 造 —— 三个案例
+// ------------------------------------------------------------
+// 旧站把三个案例做成纵向条目：编号、标题、导语、标签、装置图。
+// 这一版保留同样的真实内容与详情页链接，但换一种读法：
+//   · 每个案例先给一句话的问题（它到底在解决什么），
+//     再给"关键决策"——这是案例里最有信息量的部分，也是旧站埋在详情页里的东西。
+//   · 装置图不再是配图，而是"证据"：它跟在决策后面出现。
+//   · 不写"负责某某模块"这类简历句。
+import { workCases } from '../../data/works';
+import { MAKING } from '../../data/day';
+
+const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : import.meta.env.BASE_URL + '/';
+
+const diagram: Record<string, string> = {
+  'ai-dialogue-assistant': 'system-routing.svg',
+  'ads-data-dashboard': 'system-pipeline.svg',
+  'short-drama-license-platform': 'system-architecture.svg',
+};
+
+// 每个案例的"关键决策"：从详情页 DECISIONS 段提出来，放到首页
+const decisions: Record<string, string[]> = {
+  'ai-dialogue-assistant': [
+    '确定性内容交给知识库，开放对话接入 LLM——按问题性质分流，而不是把所有问题都交给模型。',
+    '按招聘流程拆成岗位解析、候选人问答、面试题生成三类场景，而不是做一个覆盖一切的万能助手。',
+  ],
+  'ads-data-dashboard': [
+    '先梳理数据源与流转路径，再做展示层——口径没定清楚之前，图表只会放大分歧。',
+    '按投放效果与竞品分析拆成两个视角，而不是把所有指标堆在一张看板。',
+  ],
+  'short-drama-license-platform': [
+    '先做技术预研与选型，再定权限模型——框架选择会影响权限与路由的组织方式，顺序不能反。',
+    '用公共组件与开发规范约束一致性，而不是靠代码评审逐处纠正。',
+  ],
+};
+---
+
+<section class="mk d-chapter" id="making" aria-labelledby="mk-title">
+  <div class="d-wrap">
+    <header class="mk__head">
+      <p class="d-stamp">06:00 · 造</p>
+      <p class="d-eyebrow mk__eyebrow">{MAKING.eyebrow}</p>
+      <h2 class="mk__title d-display" id="mk-title">
+        <span class="mk__line" data-split>{MAKING.headline[0]}</span>
+        <span class="mk__line mk__line--2" data-split>{MAKING.headline[1]}</span>
+      </h2>
+      <p class="mk__lead d-lead" data-rise>{MAKING.lead}</p>
+    </header>
+
+    <ol class="mk__list">
+      {workCases.map((w) => (
+        <li class="mk__item">
+          <div class="mk__info" data-rise>
+            <p class="mk__meta">
+              <span class="mk__num">{w.num}</span>
+              <span class="mk__type">{w.type}</span>
+            </p>
+
+            <h3 class="mk__name">
+              <a href={`${BASE_URL}works/${w.slug}/`}>
+                {w.title}<span class="mk__accent">{w.titleAccent}</span>
+              </a>
+            </h3>
+
+            <p class="mk__lead-item">{w.lead}</p>
+
+            <div class="mk__decisions">
+              <span class="mk__decisions-label">关键决策</span>
+              <ul>
+                {(decisions[w.slug] ?? []).map((d) => <li>{d}</li>)}
+              </ul>
+            </div>
+
+            <ul class="mk__tags">
+              {w.chips.map((c) => <li>{c}</li>)}
+            </ul>
+
+            <a class="d-link mk__more" href={`${BASE_URL}works/${w.slug}/`}>
+              读完整过程
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor"
+                  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+
+          <figure class="mk__figure" data-rise>
+            <a href={`${BASE_URL}works/${w.slug}/`} tabindex="-1" aria-hidden="true" aria-label={`${w.title}${w.titleAccent} 的系统结构图`}>
+              <img
+                src={`${BASE_URL}media/works/${diagram[w.slug] ?? 'system-routing.svg'}`}
+                width="1200" height="750"
+                alt={`${w.title}${w.titleAccent} 的系统结构图`}
+                loading="lazy" decoding="async"
+              />
+            </a>
+          </figure>
+        </li>
+      ))}
+    </ol>
+
+    <p class="mk__closing d-quote" data-rise>{MAKING.closing}</p>
+  </div>
+</section>
+
+<style>
+  .mk__head {
+    display: grid;
+    gap: clamp(14px, 1.8vw, 22px);
+    margin-bottom: clamp(64px, 9vw, 128px);
+  }
+  .mk__eyebrow { margin-top: clamp(20px, 2.6vw, 34px); }
+
+  .mk__title {
+    font-size: var(--d-fs-display);
+    max-width: min(100%, 1060px);
+  }
+  .mk__line { display: block; }
+  .mk__line--2 {
+    font-style: italic;
+    opacity: 0.82;
+  }
+  .mk__lead { opacity: 0.82; }
+
+  .mk__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(28px, 4.4vw, 72px);
+    align-items: start;
+    padding-block: clamp(44px, 6.4vw, 88px);
+    border-top: 1px solid currentColor;
+  }
+  .mk__item:last-child { border-bottom: 1px solid currentColor; }
+
+  /* 偶数项左右互换，形成错落 */
+  .mk__item:nth-child(even) .mk__info { order: 2; }
+  .mk__item:nth-child(even) .mk__figure { order: 1; }
+
+  .mk__meta {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-micro);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .mk__num { color: var(--d-lamp-deep); }
+  body[data-phase='night'] .mk__num,
+  body[data-phase='dusk'] .mk__num { color: var(--d-lamp); }
+  .mk__type { opacity: 0.6; }
+
+  .mk__name {
+    margin-top: 14px;
+    font-family: var(--d-font-cjk-serif);
+    font-weight: 600;
+    font-size: clamp(26px, 3vw, 44px);
+    line-height: 1.16;
+    letter-spacing: -0.014em;
+  }
+  .mk__name a { transition: opacity var(--d-dur-micro) var(--d-ease-io); }
+  .mk__name a:hover { opacity: 0.72; }
+  .mk__accent {
+    font-weight: 400;
+    opacity: 0.62;
+  }
+
+  .mk__lead-item {
+    margin-top: 16px;
+    max-width: 44ch;
+    font-size: 15.5px;
+    line-height: 1.82;
+    opacity: 0.88;
+  }
+
+  /* 关键决策：这是案例里最有信息量的部分，用左边线把它拎出来 */
+  .mk__decisions {
+    margin-top: 22px;
+    padding-left: clamp(14px, 1.6vw, 20px);
+    border-left: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  }
+  .mk__decisions-label {
+    display: block;
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-micro);
+    letter-spacing: 0.18em;
+    opacity: 0.55;
+    margin-bottom: 8px;
+  }
+  .mk__decisions ul { display: grid; gap: 8px; }
+  .mk__decisions li {
+    max-width: 46ch;
+    font-size: 14px;
+    line-height: 1.76;
+    opacity: 0.78;
+  }
+
+  .mk__tags { margin-top: 20px; }
+
+  .mk__more { margin-top: 22px; }
+
+  .mk__figure {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    background: color-mix(in srgb, #f1ece1 92%, transparent);
+  }
+  .mk__figure img {
+    width: 100%;
+    height: auto;
+    transition: transform var(--d-dur-slow) var(--d-ease-out);
+  }
+  .mk__figure:hover img { transform: scale(1.02); }
+
+  .mk__closing {
+    margin-top: clamp(56px, 8vw, 112px);
+    max-width: min(100%, 760px);
+    opacity: 0.9;
+  }
+
+  @media (max-width: 1023px) {
+    .mk__item { grid-template-columns: 1fr; }
+    .mk__item:nth-child(even) .mk__info,
+    .mk__item:nth-child(even) .mk__figure { order: initial; }
+  }
+</style>

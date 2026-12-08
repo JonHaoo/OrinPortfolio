@@ -1,20 +1,25 @@
 ---
-// 首页区块：Hero → 关于 → 过场 → 作品 → 方法。
-import LayoutV2 from '../layouts/LayoutV2.astro';
-import HomeHero from '../components/v2/HomeHero.astro';
-import HomeAbout from '../components/v2/HomeAbout.astro';
-import HomeInterlude from '../components/v2/HomeInterlude.astro';
-import HomeWorks from '../components/v2/HomeWorks.astro';
-import HomeMethod from '../components/v2/HomeMethod.astro';
+// 《一天》首页 —— 滚动就是时间
+// 00:00 序 → 03:00 想 → 06:00 造 → 13:00 法 → 17:00 暮 → 20:00 读 → 22:00 问 → 23:00 联
+// 舞台（WebGL）与时刻尺在 LayoutDay 里，全站固定不动。
+import LayoutDay from '../layouts/LayoutDay.astro';
+import Prologue from '../components/day/Prologue.astro';
+import Thinking from '../components/day/Thinking.astro';
+import Making from '../components/day/Making.astro';
+import Method from '../components/day/Method.astro';
+import Dusk from '../components/day/Dusk.astro';
+import Reading from '../components/day/Reading.astro';
+import Questions from '../components/day/Questions.astro';
+import Contact from '../components/day/Contact.astro';
 ---
 
-<LayoutV2>
-  <!-- 发丝网格：纯装饰栏线，压在纸底与内容之间 -->
-  <div class="v2-gridlines" aria-hidden="true"></div>
-
-  <HomeHero />
-  <HomeAbout />
-  <HomeInterlude />
-  <HomeWorks />
-  <HomeMethod />
-</LayoutV2>
+<LayoutDay>
+  <Prologue />
+  <Thinking />
+  <Making />
+  <Method />
+  <Dusk />
+  <Reading />
+  <Questions />
+  <Contact />
+</LayoutDay>

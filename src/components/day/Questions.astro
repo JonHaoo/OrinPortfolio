@@ -1,0 +1,170 @@
+---
+// 22:00 问 —— 没有答案的问题
+// ------------------------------------------------------------
+// 旧站把实验和笔记分成两节，各一个小标题。
+// 这一版合成一章：实验是"正在验证的问题"，笔记是"正在想的问题"，
+// 本质是同一件事——还没定论的东西。
+//
+// 视觉上粒子在这一章散成六个星团（六个实验），周围是没有归属的点。
+// 排版上，六个实验只给编号 + 标题 + 一句话，不给"进度"——
+// 因为它们确实还没有进度。
+import { QUESTIONS } from '../../data/day';
+---
+
+<section class="qs d-chapter" id="questions" aria-labelledby="qs-title">
+  <div class="d-wrap">
+    <header class="qs__head">
+      <p class="d-stamp">22:00 · 问</p>
+      <p class="d-eyebrow qs__eyebrow">{QUESTIONS.eyebrow}</p>
+      <h2 class="qs__title d-display" id="qs-title" data-split>{QUESTIONS.headline}</h2>
+      <p class="qs__lead d-lead" data-rise>{QUESTIONS.lead}</p>
+    </header>
+
+    <!-- 六个实验：两列，编号压在左边 -->
+    <ol class="qs__list">
+      {QUESTIONS.experiments.map((e) => (
+        <li class="qs__item" data-rise>
+          <span class="qs__no">{e.no}</span>
+          <div class="qs__main">
+            <h3 class="qs__name">{e.title}</h3>
+            <p class="qs__body">{e.body}</p>
+            <span class="qs__tag">{e.tag}</span>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <!-- 正在想的：四个问题，本身就是标题 -->
+    <div class="qs__notes">
+      <h3 class="qs__notes-head" data-rise>{QUESTIONS.notesLabel}</h3>
+      <ol class="qs__note-list">
+        {QUESTIONS.notes.map((n) => (
+          <li class="qs__note" data-rise>
+            <span class="qs__note-tag">{n.tag}</span>
+            <p class="qs__note-q">{n.q}</p>
+            <p class="qs__note-body">{n.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <p class="qs__closing d-quote" data-rise>{QUESTIONS.closing}</p>
+  </div>
+</section>
+
+<style>
+  .qs__head {
+    display: grid;
+    gap: clamp(14px, 1.8vw, 22px);
+    margin-bottom: clamp(56px, 8vw, 112px);
+  }
+  .qs__eyebrow { margin-top: clamp(20px, 2.6vw, 34px); }
+  .qs__title {
+    font-size: var(--d-fs-display);
+    max-width: min(100%, 1040px);
+  }
+  .qs__lead { opacity: 0.82; }
+
+  /* ---------- 六个实验 ---------- */
+  .qs__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(32px, 5vw, 88px);
+  }
+  .qs__item {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 16px;
+    padding-block: clamp(26px, 3.4vw, 42px);
+    border-top: 1px solid currentColor;
+    align-items: start;
+  }
+
+  .qs__no {
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-micro);
+    letter-spacing: 0.16em;
+    opacity: 0.5;
+    padding-top: 6px;
+  }
+
+  .qs__name {
+    font-family: var(--d-font-serif);
+    font-weight: 400;
+    font-size: clamp(20px, 2vw, 27px);
+    letter-spacing: -0.018em;
+    line-height: 1.16;
+  }
+  .qs__body {
+    margin-top: 10px;
+    max-width: 44ch;
+    font-size: 14.5px;
+    line-height: 1.78;
+    opacity: 0.82;
+  }
+  .qs__tag {
+    display: block;
+    margin-top: 12px;
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-micro);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+
+  /* ---------- 正在想的 ---------- */
+  .qs__notes {
+    margin-top: clamp(72px, 10vw, 136px);
+    padding-top: clamp(36px, 4.6vw, 60px);
+    border-top: 1px solid currentColor;
+  }
+  .qs__notes-head {
+    font-family: var(--d-font-serif);
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(22px, 2.4vw, 34px);
+    letter-spacing: -0.015em;
+    margin-bottom: clamp(28px, 3.6vw, 46px);
+  }
+
+  .qs__note-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 60px) clamp(32px, 5vw, 88px);
+  }
+  .qs__note-tag {
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-micro);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+  /* 问题本身用衬线放大：它是内容，不是标签 */
+  .qs__note-q {
+    margin-top: 10px;
+    font-family: var(--d-font-cjk-serif);
+    font-weight: 600;
+    font-size: clamp(18px, 1.8vw, 24px);
+    line-height: 1.44;
+    letter-spacing: -0.008em;
+    max-width: min(100%, 640px);
+  }
+  .qs__note-body {
+    margin-top: 10px;
+    max-width: 40ch;
+    font-size: 14px;
+    line-height: 1.76;
+    opacity: 0.74;
+  }
+
+  .qs__closing {
+    margin-top: clamp(64px, 9vw, 120px);
+    max-width: min(100%, 760px);
+    opacity: 0.9;
+  }
+
+  @media (max-width: 900px) {
+    .qs__list,
+    .qs__note-list { grid-template-columns: 1fr; }
+  }
+</style>

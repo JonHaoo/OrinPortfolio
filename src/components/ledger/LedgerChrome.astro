@@ -1,0 +1,54 @@
+---
+// ============================================================
+// 账本固定界面：顶栏 + 章节尺
+// ------------------------------------------------------------
+// 顶栏与首页《一天》同一套语言（品牌、六项导航、时刻位），
+// 只是"时刻"在这里换成"快照日期"——这一页只有一个时间点。
+//
+// 章节尺是右侧的一条竖尺：四章 + 尾声，指针随滚动移动，可点击跳转。
+// 它和首页的 24 小时刻度尺是同一个装置，只是刻度从"小时"换成"章节"。
+// ============================================================
+import { LEDGER_CHAPTERS, LEDGER_NAV } from '../../data/ledger';
+
+const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : import.meta.env.BASE_URL + '/';
+---
+
+<header class="lc-top">
+  <a class="lc-brand" href={BASE_URL} aria-label="回到首页">ORIN</a>
+
+  <nav class="lc-nav" aria-label="主导航">
+    {LEDGER_NAV.map((n) => (
+      <a class="lc-nav__link" href={n.href} aria-current={n.current ? 'page' : undefined}>
+        {n.label}
+      </a>
+    ))}
+  </nav>
+</header>
+
+<!-- 右侧章节尺 -->
+<nav class="lc-rail" aria-label="账本章节">
+  <span class="lc-rail__track" aria-hidden="true">
+    {LEDGER_CHAPTERS.map((c, i) => (
+      <i style={`--i:${i}`}></i>
+    ))}
+  </span>
+  <span class="lc-rail__hand" data-ledger-hand aria-hidden="true"></span>
+
+  <ol class="lc-rail__marks">
+    {LEDGER_CHAPTERS.map((c, i) => (
+      <li class="lc-rail__mark" style={`--i:${i}`} data-ledger-mark={c.id}>
+        <button type="button" aria-label={`跳到 ${c.zh}`}>
+          <span class="lc-rail__no">{c.no}</span>
+          <span class="lc-rail__zh">{c.zh}</span>
+        </button>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<!-- 窄屏：底部进度条 -->
+<div class="lc-bar" aria-hidden="true">
+  <span data-ledger-hand></span>
+</div>

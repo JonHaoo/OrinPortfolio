@@ -1,0 +1,116 @@
+---
+// ============================================================
+// 《一天》首页底座
+// ------------------------------------------------------------
+// 与 v2 底座的差异（都是刻意的）：
+//   · 不用 ClientRouter：首页是独立的沉浸式作品，滚动位置就是"时间"，
+//     软导航会把这个前提打乱。子页面仍用旧 Layout。
+//   · 不用明暗主题：时段由滚动位置决定，这是概念本身。
+//   · 不用 Lenis / pin：滚轮保持原生手感，"时间"才跟手。
+//   · 舞台是一块固定 WebGL 画布，内容滚动时它不动，只随时间变形。
+// ============================================================
+import '@fontsource/space-grotesk/400.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
+import '../styles/day/tokens.css';
+import '../styles/day/base.css';
+import '../styles/day/chrome.css';
+import DayChrome from '../components/day/DayChrome.astro';
+import { BEATS } from '../data/day';
+import { WEREAD } from '../data/reading';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Orin — Curious about the world. Still figuring things out.',
+  description = '一个保持好奇、独立思考、热爱探索、乐于实践的人。这里放的不是结论，是过程的存档：正在读的书、正在拆的问题、正在做的东西。',
+} = Astro.props;
+
+const chapters = BEATS.map((b) => ({ id: b.id, hour: b.hour }));
+// 舞台与时刻尺用到的真实数据
+const days = WEREAD.days2026;
+const hours24 = WEREAD.hours24;
+
+const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : import.meta.env.BASE_URL + '/';
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href={`${BASE_URL}favicon.svg`} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0a0c12" />
+    <title>{title}</title>
+
+    <!-- 运动初始态必须在解析期挂上，否则会"先看见再藏起来"。
+         reduced-motion 时不挂，页面保持完整静态排版。 -->
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('d-motion');
+      }
+    </script>
+  </head>
+
+  <body data-phase="night">
+    <a class="d-skip" href="#main">跳到主内容</a>
+
+    <!-- 舞台：固定的 WebGL 画布。JS 不可用时它是纯色底，页面依然可读。 -->
+    <div class="d-stage" aria-hidden="true">
+      <canvas id="d-canvas"></canvas>
+      <div class="d-stage__fallback"></div>
+    </div>
+
+    <DayChrome chapters={BEATS} hours24={hours24} />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <script define:vars={{ chapters, days, hours24 }}>
+      // 数据从服务端注入：舞台与时刻尺都基于真实阅读数据
+      window.__DAY__ = { chapters, days, hours24 };
+    </script>
+
+    <script>
+      import { initStage } from '../scripts/day-stage';
+      import { initMotion, destroyMotion } from '../scripts/day-motion';
+      import '../scripts/analytics';
+
+      const data = (window as unknown as {
+        __DAY__: { chapters: { id: string; hour: number }[]; days: number[]; hours24: number[] };
+      }).__DAY__;
+
+      const boot = () => {
+        const canvas = document.getElementById('d-canvas') as HTMLCanvasElement | null;
+        if (!canvas || !data) return;
+
+        const stage = initStage({
+          canvas,
+          chapters: data.chapters,
+          days: data.days,
+          hours24: data.hours24,
+        });
+        if (stage) {
+          (window as unknown as { __DAY_STAGE__?: unknown }).__DAY_STAGE__ = stage;
+          document.documentElement.classList.add('d-has-stage');
+        }
+
+        initMotion(data.chapters);
+      };
+
+      // 字体与图片就绪后再测一次章节位置
+      if (document.readyState === 'complete') boot();
+      else window.addEventListener('load', boot, { once: true });
+
+      // 埋点脚本自己会监听 page-load；首页没有软导航，直接跑一次即可
+      window.addEventListener('pagehide', destroyMotion);
+    </script>
+  </body>
+</html>

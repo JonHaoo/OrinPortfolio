@@ -1,0 +1,69 @@
+---
+// 00:00 序 —— 首屏
+// ------------------------------------------------------------
+// 与旧版首屏的根本差异：
+//   · 没有 CTA 按钮、没有"看三个案例"、没有技能标签。
+//     首屏只做一件事：把主题说出来。
+//   · 标题是全站最大的一处排版，两行，第二行是"还没搞清楚"。
+//     这句话是整站的主题，也是首屏唯一的动作。
+//   · 下方一行小字交代这里放的是什么，然后就是滚动。
+import { PROLOGUE } from '../../data/day';
+---
+
+<section class="pg" id="prologue" aria-labelledby="pg-title">
+  <div class="d-wrap pg__inner">
+    <p class="pg__stamp d-stamp">00:00 · 序</p>
+
+    <h1 class="pg__title d-display" id="pg-title">
+      <span class="pg__line" data-split="hero">{PROLOGUE.headline[0]}</span>
+      <span class="pg__line pg__line--2" data-split="hero">{PROLOGUE.headline[1]}</span>
+    </h1>
+
+    <p class="pg__lead">{PROLOGUE.lead}</p>
+  </div>
+</section>
+
+<style>
+  .pg {
+    position: relative;
+    z-index: 1;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    padding-block: clamp(120px, 16vh, 190px) clamp(48px, 8vh, 96px);
+  }
+
+  .pg__inner {
+    display: grid;
+    gap: clamp(22px, 3vw, 40px);
+  }
+
+  .pg__title {
+    font-size: var(--d-fs-colossal);
+    /* 拉丁衬线在大字号上要收紧，否则字距散开 */
+    letter-spacing: -0.036em;
+    line-height: 0.94;
+    max-width: min(100%, 1180px);
+  }
+  .pg__line {
+    display: block;
+  }
+  /* 第二行是"还没搞清楚"：斜体 + 略淡，让它在视觉上退半步 */
+  .pg__line--2 {
+    font-style: italic;
+    opacity: 0.82;
+  }
+
+  .pg__lead {
+    font-size: var(--d-fs-lead);
+    line-height: 1.78;
+    max-width: 40ch;
+    opacity: 0.86;
+  }
+
+  @media (max-width: 767px) {
+    .pg { padding-block: 108px 56px; }
+    .pg__title { letter-spacing: -0.03em; }
+    .pg__lead { font-size: 16px; }
+  }
+</style>

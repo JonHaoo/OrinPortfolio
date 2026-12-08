@@ -1,0 +1,168 @@
+---
+// 01 总账 —— 数字墙 + 2026 进行中
+// ------------------------------------------------------------
+// 旧页这一章有跑马灯、巨型标题、荧光黄块、硬阴影。
+// 这一版只留数字：四个总账读数 + 一行 2026 进行中。
+// 理由：账本的第一页应该让人一眼看到"八年一共多少"，其余都是后话。
+import { LEDGER_HEAD, TOTALS, IN_PROGRESS, AS_OF, DAYS_WHOLE } from '../../data/ledger';
+---
+
+<section class="lg-chapter" id="ledger" aria-labelledby="lg-ledger-title">
+  <div class="lg-wrap">
+    <header class="lg-head">
+      <p class="lg-no"><b>01</b> 总账 · The Ledger</p>
+      <h1 class="lg-title lg-ledger-title" id="lg-ledger-title">{LEDGER_HEAD.title}</h1>
+      <p class="lg-kicker">{LEDGER_HEAD.lead}</p>
+    </header>
+
+    <!-- 四个总账读数：数字就是主体 -->
+    <dl class="lg-totals lg-rise">
+      {TOTALS.map((s) => (
+        <div class="lg-total">
+          <dt class="lg-label">{s.label}</dt>
+          <dd>
+            <span class="lg-num lg-total__num">
+              <b data-count={s.value} data-decimals={s.decimals}>{s.value.toFixed(s.decimals)}</b>
+              <i class="lg-unit">{s.unit}</i>
+            </span>
+            <span class="lg-total__note">{s.note}</span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+
+    <!-- 2026 进行中：口径必须写清楚，否则会被当成完整年度 -->
+    <div class="lg-progress lg-rise">
+      <div class="lg-progress__head">
+        <h2 class="lg-progress__title">
+          {IN_PROGRESS.title}
+          <span class="lg-progress__scope">{IN_PROGRESS.scope}</span>
+        </h2>
+        <span class="lg-progress__tag">{IN_PROGRESS.tag} · 截至 {AS_OF}</span>
+      </div>
+
+      <dl class="lg-progress__grid">
+        {IN_PROGRESS.stats.map((s) => (
+          <div>
+            <dt class="lg-label">{s.label}</dt>
+            <dd class="lg-num lg-progress__num">
+              <b data-count={s.value} data-decimals={s.decimals}>{s.value.toFixed(s.decimals)}</b>
+              <i class="lg-unit">{s.unit}</i>
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <p class="lg-progress__foot">
+        {IN_PROGRESS.foot.map((f) => (
+          <span>
+            {f.label} <b class:list={[f.down && 'is-down']}>{f.value}</b>
+          </span>
+        ))}
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* 首章标题更大：它是整页的封面 */
+  .lg-ledger-title {
+    font-size: clamp(40px, 6.4vw, 104px);
+    letter-spacing: -0.022em;
+    line-height: 1.02;
+  }
+
+  /* ---------- 总账四读数 ---------- */
+  .lg-totals {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(20px, 2.6vw, 44px);
+    padding-block: clamp(32px, 4vw, 52px);
+    border-block: 1px solid currentColor;
+  }
+  .lg-total dt { margin-bottom: 12px; }
+  .lg-total dd { display: grid; gap: 10px; }
+  .lg-total__num {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: clamp(38px, 5vw, 78px);
+    /* 数字可以收缩，单位不行 */
+    flex-wrap: nowrap;
+  }
+  .lg-total__note {
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 0.66;
+  }
+
+  /* ---------- 2026 进行中 ---------- */
+  .lg-progress { margin-top: clamp(48px, 6vw, 84px); }
+
+  .lg-progress__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid currentColor;
+  }
+  .lg-progress__title {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    font-family: var(--d-font-serif);
+    font-weight: 400;
+    font-size: clamp(26px, 3vw, 44px);
+    letter-spacing: -0.02em;
+  }
+  .lg-progress__scope {
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-small);
+    letter-spacing: 0.06em;
+    opacity: 0.6;
+  }
+  .lg-progress__tag {
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-micro);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--d-lamp-deep);
+  }
+
+  .lg-progress__grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(14px, 1.8vw, 28px);
+    padding-block: clamp(24px, 3vw, 40px);
+    border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  }
+  .lg-progress__grid dt { margin-bottom: 8px; }
+  .lg-progress__num {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: clamp(24px, 2.6vw, 40px);
+  }
+
+  .lg-progress__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    padding-top: 14px;
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-small);
+    opacity: 0.78;
+  }
+  .lg-progress__foot b { font-weight: 500; }
+  .lg-progress__foot .is-down { color: var(--d-lamp-deep); }
+
+  @media (max-width: 1023px) {
+    .lg-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lg-progress__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .lg-progress__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

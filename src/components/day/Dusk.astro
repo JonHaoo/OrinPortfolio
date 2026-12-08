@@ -1,0 +1,59 @@
+---
+// 17:00 暮 —— 一天的转折
+// ------------------------------------------------------------
+// 旧站的插曲是"技术与业务之间"加两条巨字轨道，是一句自我总结。
+// 这一版的暮色只放一句话：那个 pull quote。
+// 理由：整页从 00:00 走到 17:00，读了一堆"我在做什么"，
+// 这里该停一下，说一句"我为什么这么做"。天空在这一章从昼转暮。
+// 粒子在这一章收拢成一团——所有东西在一天结束时回到同一个地方。
+import { DUSK } from '../../data/day';
+---
+
+<section class="dk d-chapter" id="dusk" aria-labelledby="dk-quote">
+  <div class="d-wrap dk__inner">
+    <p class="d-stamp">17:00 · 暮</p>
+
+    <blockquote class="dk__quote" id="dk-quote">
+      <p class="d-quote dk__en" data-split>{DUSK.quote}</p>
+      <p class="dk__zh" data-rise>{DUSK.zh}</p>
+    </blockquote>
+  </div>
+</section>
+
+<style>
+  .dk {
+    min-height: 92svh;
+    display: flex;
+    align-items: center;
+  }
+  .dk__inner {
+    display: grid;
+    gap: clamp(28px, 4vw, 56px);
+  }
+
+  .dk__quote {
+    margin: 0;
+    display: grid;
+    gap: clamp(18px, 2.4vw, 30px);
+    /* 引文排成 3–4 行。用 px 而不是 em/ch：
+       逐词拆分后每个词是 inline-block，ch 会按最长词算，宽度被严重低估。 */
+    max-width: min(100%, 1080px);
+  }
+  .dk__en {
+    font-size: clamp(30px, 5.2vw, 84px);
+    line-height: 1.08;
+    letter-spacing: -0.028em;
+  }
+  .dk__zh {
+    font-family: var(--d-font-cjk-serif);
+    font-size: clamp(15px, 1.4vw, 19px);
+    letter-spacing: 0.04em;
+    opacity: 0.72;
+    max-width: 40ch;
+  }
+
+  @media (max-width: 767px) {
+    .dk { min-height: 78svh; }
+    .dk__en { letter-spacing: -0.022em; }
+  }
+</style>

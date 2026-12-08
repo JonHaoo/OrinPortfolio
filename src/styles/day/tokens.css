@@ -1,0 +1,88 @@
+/* ============================================================
+   《一天》设计系统 — 唯一变量来源
+   ------------------------------------------------------------
+   与 v2 体系彻底分家：新前缀 --d-，不复用任何 --v2- 变量。
+   页面只有三个"时间段"，颜色不按明暗主题分，按一天里的时刻分：
+
+     夜 NIGHT   00:00 – 05:59   近黑深蓝，字是暖白
+     昼 DAY     06:00 – 16:59   暖纸，字是墨黑
+     暮 DUSK    17:00 – 23:59   暖琥珀褐，字是奶白
+
+   没有明暗切换开关：时间由滚动位置决定，这是这个网站的概念本身。
+   唯一强调色是"灯"——一盏琥珀色的灯，只给当前时刻、只给可交互的东西。
+   ============================================================ */
+
+:root {
+  /* ---------- 三段时间的底色 ---------- */
+  --d-night: #0a0c12;
+  --d-night-2: #121620;
+  --d-day: #f1ece1;
+  --d-day-2: #e6dfd0;
+  --d-dusk: #2a1c14;
+  --d-dusk-2: #3a2519;
+
+  /* ---------- 墨色（字） ---------- */
+  --d-ink-on-night: #ece7da;
+  --d-ink-on-day: #15140f;
+  --d-ink-on-dusk: #f4e6d2;
+
+  /* ---------- 灯：唯一强调色 ---------- */
+  --d-lamp: #ff9a3c;
+  --d-lamp-soft: #ffc98a;
+  --d-lamp-deep: #d9701a;
+
+  /* ---------- 字体角色 ----------
+     拉丁大字走衬线：这不是"技术作品集"，是一本关于一个人的册子。
+     中文大字走宋体：与拉丁衬线同族，避免黑体把气质拉回企业模板。
+     数据与标注走 Space Grotesk（自托管）。 */
+  --d-font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua',
+    'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', Georgia, serif;
+  --d-font-cjk-serif: 'Songti SC', 'STSong', 'Noto Serif CJK SC',
+    'Source Han Serif SC', 'SimSun', serif;
+  --d-font-body: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --d-font-data: 'Space Grotesk', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+
+  /* ---------- 字号 ---------- */
+  /* 首屏标题：两行拉丁衬线，必须整句留在首屏内，
+     所以上限压到 128px（1440 视口下约 8.9vw） */
+  --d-fs-colossal: clamp(40px, 8.4vw, 128px);
+  --d-fs-display: clamp(38px, 6.6vw, 112px);
+  --d-fs-title: clamp(26px, 3.3vw, 52px);
+  --d-fs-lead: clamp(17px, 1.5vw, 22px);
+  --d-fs-body: 16px;
+  --d-fs-small: 14px;
+  --d-fs-meta: 12px;
+  --d-fs-micro: 10.5px;
+
+  /* ---------- 间距 ---------- */
+  --d-sp-1: 4px;   --d-sp-2: 8px;   --d-sp-3: 12px;  --d-sp-4: 16px;
+  --d-sp-5: 24px;  --d-sp-6: 32px;  --d-sp-7: 48px;  --d-sp-8: 64px;
+  --d-sp-9: 96px;  --d-sp-10: 128px; --d-sp-11: 168px; --d-sp-12: 216px;
+
+  /* ---------- 版心 ---------- */
+  --d-margin: clamp(20px, 5.2vw, 104px);
+  --d-max-w: 1720px;
+  --d-gutter: clamp(16px, 1.6vw, 26px);
+
+  /* ---------- 节奏 ----------
+     每一章至少一屏：时间必须真的"过去"才能翻到下一章。
+     顶边距额外让出固定导航的高度，锚点跳转后标题才不会被导航压住。 */
+  --d-chapter: clamp(120px, 16vw, 240px);
+  --d-nav-h: clamp(64px, 7vw, 92px);
+
+  /* ---------- 动效 ---------- */
+  --d-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --d-ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --d-dur-micro: 180ms;
+  --d-dur-ui: 300ms;
+  --d-dur-slow: 900ms;
+
+  /* ---------- 右侧时刻尺占位：正文让出这条边 ---------- */
+  --d-rail-w: clamp(0px, 4.2vw, 76px);
+}
+
+/* 时刻尺在窄屏改为底部横条，正文不需要让边 */
+@media (max-width: 767px) {
+  :root { --d-rail-w: 0px; }
+}

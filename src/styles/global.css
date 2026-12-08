@@ -451,119 +451,6 @@ a { color: inherit; text-decoration: none; }
   flex-shrink: 0;
 }
 
-.hero-image-card {
-  position: absolute;
-  top: 30px;
-  left: 20px;
-  width: 440px;
-  height: 500px;
-  background: #FFFFFF;
-  border: 4px solid #141414;
-  box-shadow: 10px 10px 0 0 var(--shadow-color);
-  overflow: hidden;
-  transform: rotate(2deg);
-  transition: box-shadow var(--dur-base) var(--ease-pop), transform var(--dur-base) var(--ease-pop);
-}
-
-.hero-image-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Hero 3D 形象：模式分层
-   · 平面模式（默认）：贴纸相框卡 + 海报图；canvas 隐藏
-   · 3D 模式（body.hero-3d-mode）：相框整体退场（透明+降层级），
-     canvas 直接铺在 hero 黄底上（无框、无卡、人物阴影直接落地） */
-.hero-avatar-poster {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* 3D 画布：平面模式下隐藏；3D 模式铺满 hero-right */
-.hero-avatar-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity var(--dur-base) ease, visibility 0s linear var(--dur-base);
-  touch-action: pan-y; /* 移动端纵向滚动穿透，横向拖拽留给 3D 旋转 */
-}
-
-body.hero-3d-mode .hero-avatar-canvas {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transition: opacity var(--dur-base) ease;
-}
-
-/* 3D 模式：相框卡与海报退场（保留占位避免布局跳动） */
-body.hero-3d-mode .hero-image-card {
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
-  overflow: visible;
-}
-
-body.hero-3d-mode .hero-image-card img.hero-avatar-poster,
-body.hero-3d-mode .hero-image-card::after {
-  opacity: 0;
-}
-
-body.hero-3d-mode .hero-image-card .hero-avatar-poster {
-  opacity: 0;
-  transition: opacity var(--dur-base) ease;
-}
-
-/* 模式切换按钮：贴纸风小圆钮（含 3D 字标），3D 模式下高亮 */
-.hero-mode-toggle {
-  position: absolute;
-  top: 12px;
-  left: -52px;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 5px 10px;
-  background: #ffffff;
-  border: 2px solid #141414;
-  box-shadow: 3px 3px 0 0 var(--shadow-color);
-  color: #141414;
-  font-family: var(--font-latin);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform var(--dur-fast) var(--ease-pop), box-shadow var(--dur-fast) var(--ease-pop),
-    background-color var(--dur-fast) ease;
-}
-
-.hero-mode-toggle:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 0 var(--shadow-color);
-}
-
-.hero-mode-toggle:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 0 var(--shadow-color);
-}
-
-.hero-mode-toggle:focus-visible {
-  outline: 3px solid #141414;
-  outline-offset: 2px;
-}
-
-/* 3D 激活态：黑底强调色文字 */
-body.hero-3d-mode .hero-mode-toggle {
-  background: #141414;
-  color: var(--yellow);
-}
-
-.hero-image-card:hover { box-shadow: 14px 14px 0 0 var(--shadow-color); transform: rotate(2deg) translate(-3px, -3px); }
-
 .hero-status-badge {
   position: absolute;
   top: 4px;
@@ -601,7 +488,6 @@ body.hero-3d-mode .hero-mode-toggle {
   .hero-badge,
   .hero-sub,
   .hero-cta-row,
-  .hero-image-card,
   .hero-status-badge,
   .hero-sparkle {
     opacity: 0;
@@ -616,11 +502,6 @@ body.hero-3d-mode .hero-mode-toggle {
   /* ④ 副文案与 CTA 行：依次抬升淡入 */
   .hero-sub { animation-delay: 160ms; }
   .hero-cta-row { animation-delay: 220ms; }
-
-  /* ⑤ 插画卡：拍上去（旋转归位 + 阴影生长用 scale 表达） */
-  .hero-image-card {
-    animation: hero-stamp-card 360ms var(--ease-pop) 240ms both;
-  }
 
   /* ⑥ 圆徽章：最后弹入落定（scale 过冲 1.1） */
   .hero-status-badge {
@@ -649,12 +530,6 @@ body.hero-3d-mode .hero-mode-toggle {
     to   { opacity: 1; transform: scale(1); }
   }
 
-  /* 插画卡：旋转归位拍上去（hover 的 rotate(2deg) 是常态，动画从 0 度到常态） */
-  @keyframes hero-stamp-card {
-    from { opacity: 0; transform: rotate(0deg) scale(0.96); }
-    70%  { opacity: 1; }
-    to   { opacity: 1; transform: rotate(2deg) scale(1); }
-  }
 }
 
 /* 入场动画结束后 hover 可用性：animation both 会冻结终态 transform，
@@ -672,13 +547,6 @@ body.hero-3d-mode .hero-mode-toggle {
     opacity: 1;
     box-shadow: 9px 9px 0 0 var(--shadow-color);
     transform: translate(-2px, -2px);
-  }
-
-  .hero-image-card:hover {
-    animation: none;
-    opacity: 1;
-    box-shadow: 14px 14px 0 0 var(--shadow-color);
-    transform: rotate(2deg) translate(-3px, -3px);
   }
 
   .hero-status-badge:hover {
@@ -910,7 +778,7 @@ body.hero-3d-mode .hero-mode-toggle {
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
   .btn, .btn-primary, .btn-secondary, .btn-cta,
-  .theme-toggle .knob, .hero-image-card, .hero-status-badge, .hero-badge, .hero-title-marker,
+  .theme-toggle .knob, .hero-status-badge, .hero-badge, .hero-title-marker,
   .doc-section, .doc-pre, .doc-back-btn,
   .site-nav a, .site-nav a::after,
   .footer-col a, .footer-mail-btn { transition: none; }
@@ -1585,10 +1453,28 @@ body.hero-3d-mode .hero-mode-toggle {
   }
   .site-nav a { padding: 10px 2px; font-size: 15px; }
   .site-nav a::after { bottom: 4px; height: 5px; }
-  /* 文档子页导航：5 个长标签两行左对齐排布，比两端拉开更整 */
+  /* 文档子页导航：保持单行横向滑动，避免窄屏把菜单拆成多行 */
   .doc-header .site-nav {
     justify-content: flex-start;
-    gap: 12px 28px;
+    flex-wrap: nowrap;
+    gap: clamp(10px, 3vw, 14px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-padding-inline: 8px;
+    scroll-snap-type: x proximity;
+  }
+  .doc-header .site-nav::-webkit-scrollbar { display: none; }
+  .doc-header .site-nav a {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+    padding-block: 10px;
+    scroll-snap-align: start;
   }
   .nav-right { margin-left: auto; }
   .btn-cta { display: none; }
@@ -1611,45 +1497,6 @@ body.hero-3d-mode .hero-mode-toggle {
     height: auto;
     flex-shrink: 1;
     margin: 0 auto;
-  }
-  /* 移动端：海报图回到普通流撑开相框，避免卡片塌陷把照片裁成一条线 */
-  .hero-image-card {
-    position: relative;
-    top: auto;
-    left: auto;
-    width: 100%;
-    height: auto;
-  }
-  .hero-image-card img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 440 / 500;
-  }
-  .hero-avatar-poster {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    height: auto;
-  }
-  /* 平面模式画布不占位；3D 模式相框退场、画布显示并撑高 hero-right */
-  .hero-avatar-canvas {
-    display: none;
-  }
-  body.hero-3d-mode .hero-image-card {
-    display: none;
-  }
-  body.hero-3d-mode .hero-avatar-canvas {
-    display: block;
-    position: relative;
-    inset: auto;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 440 / 500;
-  }
-  /* 移动端：切换按钮跟随卡片左上角 */
-  .hero-mode-toggle {
-    top: -12px;
-    left: -8px;
   }
   .hero-status-badge {
     top: -18px;
@@ -1810,168 +1657,6 @@ body.hero-3d-mode .hero-mode-toggle {
   .rd-bar-val { font-size: 12px; }
   /* 超窄屏导航 4–6 项：降档 + 不折行，避免「返回作品集」被拆成两行 */
   .site-nav a { font-size: 12px; white-space: nowrap; padding-left: 0; padding-right: 0; }
+  .doc-header .site-nav { gap: 8px; }
+  .doc-header .site-nav a { font-size: 12px; }
 }
-
-
-/* ---------- READING ARCHIVE 页面框架（编辑式数据叙事页，/reading/ 专用） ----------
-   布局原则（READING_DESIGN §6）：开放版式 + 黑色结构线 + 大留白，
-   拒绝全站统一卡片模板；硬阴影块只给焦点模块（2026 快照、焦点面板、勋章墙）。
-   动效初始态一律由 JS（reading-motion.ts）设置，CSS 不预隐藏——
-   无 JS / prefers-reduced-motion / SEO 爬虫看到的是完整内容。 */
-.rdx-page {
-  min-height: 100vh;
-  background: var(--bg);
-  transition: background-color var(--dur-base) var(--ease-slide);
-}
-
-/* 章节子导航：粘在主导航下方，滚动进度条 + 四阶段锚点 */
-.rdx-subnav {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: var(--bg);
-  border-bottom: 2px solid var(--ink);
-  transition: background-color var(--dur-base) var(--ease-slide);
-}
-
-.rdx-subnav-inner {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 10px clamp(20px, 4vw, 48px);
-  display: flex;
-  align-items: center;
-  gap: 20px;
-}
-
-.rdx-progress {
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  height: 2px;
-  width: 100%;
-  background: var(--orange);
-  transform: scaleX(0);
-  transform-origin: left;
-  will-change: transform;
-}
-
-.rdx-chips {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-.rdx-chips::-webkit-scrollbar { display: none; }
-
-.rdx-chip {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 6px 12px;
-  border: 2px solid var(--rd-line-strong);
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink);
-  white-space: nowrap;
-  text-decoration: none;
-  transition: background-color var(--dur-fast) var(--ease-slide),
-              color var(--dur-fast) var(--ease-slide),
-              border-color var(--dur-fast) var(--ease-slide);
-}
-
-.rdx-chip .n {
-  font-family: var(--font-data);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--muted);
-  transition: color var(--dur-fast) var(--ease-slide);
-}
-
-.rdx-chip:hover { border-color: var(--ink); }
-
-.rdx-chip.is-active {
-  background: var(--pink);
-  border-color: var(--ink);
-  color: #141414;
-}
-
-.rdx-chip.is-active .n { color: #141414; }
-
-.rdx-snap {
-  margin-left: auto;
-  flex-shrink: 0;
-  font-family: var(--font-data);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--muted);
-  white-space: nowrap;
-  transition: color var(--dur-base) var(--ease-slide);
-}
-
-.rdx-snap b { color: var(--ink); font-weight: 700; }
-
-/* 悬浮 tooltip：由 JS 移动定位（全局类——动态创建的元素不进 scoped 体系） */
-.rdx-tip {
-  position: fixed;
-  z-index: 90;
-  max-width: 280px;
-  padding: 8px 12px;
-  background: var(--ink);
-  color: var(--on-ink);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.5;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity var(--dur-fast) var(--ease-slide);
-}
-
-.rdx-tip.is-on { opacity: 1; }
-
-.rdx-tip b { font-family: var(--font-data); font-weight: 700; }
-
-/* 回到顶部 */
-.rdx-totop {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 60;
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  background: var(--yellow);
-  border: 3px solid var(--ink);
-  box-shadow: var(--shadow-sm);
-  cursor: pointer;
-  opacity: 0;
-  transform: translateY(8px);
-  pointer-events: none;
-  transition: opacity var(--dur-base) var(--ease-slide),
-              transform var(--dur-base) var(--ease-slide),
-              box-shadow var(--dur-fast) var(--ease-slide);
-}
-
-.rdx-totop.is-on { opacity: 1; transform: translateY(0); pointer-events: auto; }
-
-.rdx-totop:hover { box-shadow: var(--shadow-md); transform: translate(-2px, -2px); }
-
-.rdx-totop:active { box-shadow: var(--shadow-sm); transform: translate(1px, 1px); }
-
-@media (max-width: 1023px) {
-  .rdx-subnav-inner { padding: 8px 16px; gap: 12px; }
-  .rdx-chip { padding: 5px 10px; font-size: 12px; }
-  .rdx-snap { display: none; }
-  .rdx-totop { right: 14px; bottom: 14px; width: 44px; height: 44px; }
-}
-
-/* ---------- Lenis 平滑滚动（阅读档案页运行时注入 html.lenis） ---------- */
-html.lenis,
-html.lenis body { height: auto; }
-
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-
-.lenis.lenis-stopped { overflow: hidden; }

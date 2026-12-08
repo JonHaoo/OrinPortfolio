@@ -258,6 +258,11 @@ function onScroll(): void {
 
 window.addEventListener('scroll', onScroll, { passive: true });
 
+/** 当前页面路径：去掉查询串与 hash，只留 pathname（埋点按路径聚合） */
+function pagePath(): string {
+  return location.pathname || '/';
+}
+
 // ---------------- 页面生命周期入口（首载与软导航均触发） ----------------
 
 function onPageLoad(): void {

@@ -1,0 +1,289 @@
+---
+// 02 轨迹 —— 年度 / 逐月 / 逐日 / 24 小时
+// ------------------------------------------------------------
+// 四张图回答同一个问题：这些时间是怎么分布的。
+//   年度  八年的总量，2026 进行中不参与"峰值"判定
+//   逐月  2026 的十二个月，未到来的月份只有一根发丝线
+//   逐日  365 格，强度分五级，快照日之后是"尚未到来"
+//   钟点  一天里的分布，峰值用灯色
+// 全部真实数据；口径写在每张图旁边。
+import {
+  YEARS, MONTHS, DAYS, DAYS_MAX, FIRST_WEEKDAY, AS_OF_INDEX, PEAK_DAY_INDEX, PEAK_DAY,
+  BEST_STREAK, ACTIVE_RATE, dayLevel, fmtMinutes, HOURS, PEAK_HOUR, SECOND_HOUR, hourRange,
+  AS_OF, AS_OF_MONTH, PEAK_YEAR,
+} from '../../data/ledger';
+
+const fmtH = (v: number) => (v >= 100 ? v.toFixed(0) : v > 0 ? v.toFixed(1) : '0');
+
+// 月份标签：每月第一天所在的周列
+const STEP = 17;
+const monthMarks: { m: number; left: number }[] = [];
+for (let m = 1; m <= 12; m++) {
+  const first = new Date(2026, m - 1, 1);
+  const doy = Math.round((first.getTime() - new Date(2026, 0, 1).getTime()) / 86400000);
+  monthMarks.push({ m, left: Math.floor((FIRST_WEEKDAY + doy) / 7) * STEP });
+}
+const peakLeft = Math.floor((FIRST_WEEKDAY + PEAK_DAY_INDEX) / 7) * STEP + 7;
+
+const legend = [
+  { c: 'l0', t: '无' },
+  { c: 'l1', t: '<15' },
+  { c: 'l2', t: '15–29' },
+  { c: 'l3', t: '30–59' },
+  { c: 'l4', t: '≥60 分' },
+];
+---
+
+<section class="lg-chapter" id="trajectory" aria-labelledby="lg-traj-title">
+  <div class="lg-wrap">
+    <header class="lg-head">
+      <p class="lg-no"><b>02</b> 轨迹 · The Trajectory</p>
+      <h2 class="lg-title" id="lg-traj-title">时间是怎么分布的</h2>
+      <p class="lg-kicker">
+        从八年到一天。四张图是同一笔账的四种切法：哪一年最多、哪个月最密、哪一天最久、一天里的哪个钟点。
+      </p>
+    </header>
+
+    <!-- 年度 -->
+    <div class="lg-block lg-rise">
+      <h3 class="lg-sub">
+        <span>年度节奏</span>
+        <span class="lg-sub-note">
+          峰值 {PEAK_YEAR.year} 年 {PEAK_YEAR.hours}h · 2026 进行中，不可与完整年度直接比较
+        </span>
+      </h3>
+      <div
+        class="lg-bars lg-bars--year"
+        role="img"
+        aria-label={`年度阅读时长：${YEARS.map((c) => `${c.year} 年 ${c.hours} 小时${c.ongoing ? `（截至 ${AS_OF_MONTH} 月）` : ''}`).join('、')}`}
+      >
+        {YEARS.map((c) => (
+          <span
+            class:list={['lg-bar', c.isPeak && 'is-peak', c.ongoing && 'is-ongoing', c.isFlat && 'is-zero']}
+            data-tip={`<b>${c.year}</b> · ${c.hours}h${c.ongoing ? `（1–${AS_OF_MONTH} 月，截至 ${AS_OF}）` : c.delta ? ` · 较上年 ${c.delta}` : ''}`}
+          >
+            <span class="lg-bar__val">{c.hours > 0 ? `${fmtH(c.hours)}h` : '0'}</span>
+            <span class="lg-bar__fill" style={`--v:${c.v.toFixed(3)}`}></span>
+            <span class="lg-bar__lab">{c.year}</span>
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <!-- 逐月 -->
+    <div class="lg-block lg-rise">
+      <h3 class="lg-sub">
+        <span>2026 · 逐月</span>
+      </h3>
+      <div
+        class="lg-bars lg-bars--month"
+        role="img"
+        aria-label={`2026 年逐月阅读时长：${MONTHS.map((m) => (m.future ? `${m.m} 月尚未到来` : `${m.m} 月 ${m.hours} 小时`)).join('、')}；数据截至 ${AS_OF}`}
+      >
+        {MONTHS.map((m) => (
+          <span
+            class:list={['lg-bar', m.hot && 'is-peak', m.future && 'is-future']}
+            data-tip={m.future ? `<b>${m.m} 月</b> · 尚未到来` : `<b>${m.m} 月</b> · ${m.hours}h`}
+          >
+            <span class="lg-bar__val">{m.future ? '—' : fmtH(m.hours)}</span>
+            <span class="lg-bar__fill" style={`--v:${m.v.toFixed(3)}`}></span>
+            <span class="lg-bar__lab">{m.m}</span>
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <!-- 逐日 -->
+    <div class="lg-block lg-rise">
+      <h3 class="lg-sub">
+        <span>2026 · 逐日</span>
+        <span class="lg-sub-note">
+          {Math.round(AS_OF_INDEX + 1)} 天已过去 · 最长连续 {BEST_STREAK} 天
+        </span>
+      </h3>
+
+      <div class="lg-heat">
+        <div class="lg-heat__scroll">
+          <div class="lg-heat__body">
+            <div class="lg-heat__months" aria-hidden="true">
+              {monthMarks.map((mk) => <span style={`left:${mk.left}px`}>{mk.m}月</span>)}
+              <span class="lg-heat__peak" style={`left:${peakLeft}px`}>
+                ↑ {PEAK_DAY.month}–{PEAK_DAY.date} 峰值 {fmtMinutes(PEAK_DAY.minutes)}
+              </span>
+            </div>
+            <div class="lg-heat__area">
+              <div class="lg-heat__weekdays" aria-hidden="true">
+                <span>一</span><span></span><span>三</span><span></span><span>五</span><span></span><span>日</span>
+              </div>
+              <div
+                class="lg-heat__grid"
+                role="img"
+                aria-label={`2026 年逐日阅读热力图：截至 ${AS_OF_MONTH} 月共 ${Math.round(AS_OF_INDEX + 1)} 天，其中 ${ACTIVE_RATE}% 有阅读；最活跃的是 ${PEAK_DAY.month} 月 ${PEAK_DAY.date} 日（${fmtMinutes(PEAK_DAY.minutes)}）；年内最长连续阅读 ${BEST_STREAK} 天`}
+              >
+                {Array.from({ length: FIRST_WEEKDAY }).map(() => <i class="lg-cell is-ph" aria-hidden="true"></i>)}
+                {DAYS.map((minute, i) => {
+                  const date = new Date(2026, 0, 1 + i);
+                  return (
+                    <i
+                      class:list={[
+                        'lg-cell',
+                        `l${dayLevel(minute)}`,
+                        i > AS_OF_INDEX && 'is-future',
+                        i === PEAK_DAY_INDEX && 'is-peak',
+                      ]}
+                      data-tip={`<b>${date.getMonth() + 1} 月 ${date.getDate()} 日</b> · ${i > AS_OF_INDEX ? '尚未到来' : fmtMinutes(minute)}`}
+                    ></i>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg-heat__foot">
+          <div class="lg-heat__legend" aria-hidden="true">
+            {legend.map((l) => (
+              <span><i class={`lg-cell ${l.c}`}></i>{l.t}</span>
+            ))}
+          </div>
+          <p class="lg-heat__stats">
+            <span>活跃率 <b>{ACTIVE_RATE}%</b></span>
+            <span>最长连续 <b>{BEST_STREAK}</b> 天</span>
+            <span>单日峰值 <b>{fmtMinutes(PEAK_DAY.minutes)}</b></span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 24 小时 -->
+    <div class="lg-block lg-rise">
+      <h3 class="lg-sub">
+        <span>一天里的钟点</span>
+        <span class="lg-sub-note">
+          峰值 {hourRange(PEAK_HOUR)} · 次峰 {hourRange(SECOND_HOUR)}
+        </span>
+      </h3>
+      <div
+        class="lg-bars lg-bars--hour"
+        role="img"
+        aria-label={`24 小时阅读分布：最高峰为 ${hourRange(PEAK_HOUR)} ${HOURS[PEAK_HOUR].v.toFixed(1)} 小时，次高峰为 ${hourRange(SECOND_HOUR)} ${HOURS[SECOND_HOUR].v.toFixed(1)} 小时`}
+      >
+        {HOURS.map((b) => (
+          <span
+            class:list={['lg-bar', b.isPeak && 'is-peak', b.isZero && 'is-zero']}
+            data-tip={`<b>${hourRange(b.h)}</b> · ${b.v >= 10 ? b.v.toFixed(0) : b.v.toFixed(1)}h`}
+          >
+            <span class="lg-bar__val">{b.isPeak || b.isSecond ? (b.v >= 10 ? b.v.toFixed(0) : b.v.toFixed(1)) : ''}</span>
+            <span class="lg-bar__fill" style={`--v:${b.ratio.toFixed(3)}`}></span>
+            <span class="lg-bar__lab">{b.h % 3 === 0 ? String(b.h).padStart(2, '0') : ''}</span>
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* 三种柱图高度不同：年度最高，钟点最矮 */
+  .lg-bars--year { height: clamp(200px, 24vw, 300px); }
+  .lg-bars--month { height: clamp(120px, 14vw, 180px); }
+  .lg-bars--hour { height: clamp(150px, 17vw, 220px); }
+
+  /* 进行中的年度：柱体加斜纹，视觉上提示"未完成" */
+  .lg-bar.is-ongoing .lg-bar__fill {
+    background: repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, currentColor 42%, transparent) 0 3px,
+      color-mix(in srgb, currentColor 16%, transparent) 3px 6px
+    );
+  }
+  .lg-bar.is-ongoing .lg-bar__val { opacity: 1; }
+
+  /* ---------- 热力图 ---------- */
+  .lg-heat__scroll {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-bottom: 6px;
+  }
+  .lg-heat__body { width: max-content; }
+
+  .lg-heat__months {
+    position: relative;
+    height: 22px;
+    margin-left: 26px;
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-micro);
+    opacity: 0.6;
+  }
+  .lg-heat__months span { position: absolute; top: 0; white-space: nowrap; }
+  .lg-heat__peak {
+    color: var(--d-lamp-deep);
+    opacity: 1;
+  }
+
+  .lg-heat__area { display: flex; gap: 8px; }
+  .lg-heat__weekdays {
+    display: grid;
+    grid-template-rows: repeat(7, 14px);
+    gap: 3px;
+    font-family: var(--d-font-data);
+    font-size: 10px;
+    line-height: 14px;
+    opacity: 0.5;
+  }
+  .lg-heat__grid {
+    display: grid;
+    grid-template-rows: repeat(7, 14px);
+    grid-auto-flow: column;
+    grid-auto-columns: 14px;
+    gap: 3px;
+  }
+
+  .lg-cell {
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    /* 未读：几乎看不见，但格子还在 */
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+  .lg-cell.is-ph { visibility: hidden; }
+  /* 五级强度：越读得多越实 */
+  .lg-cell.l1 { background: color-mix(in srgb, var(--d-lamp) 26%, transparent); }
+  .lg-cell.l2 { background: color-mix(in srgb, var(--d-lamp) 48%, transparent); }
+  .lg-cell.l3 { background: color-mix(in srgb, var(--d-lamp) 72%, transparent); }
+  .lg-cell.l4 { background: var(--d-lamp); }
+  /* 尚未到来：只有描边 */
+  .lg-cell.is-future {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent);
+  }
+  .lg-cell.is-peak { outline: 1px solid var(--d-lamp-deep); outline-offset: 1px; }
+
+  .lg-heat__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+    margin-top: 14px;
+  }
+  .lg-heat__legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-micro);
+    opacity: 0.72;
+  }
+  .lg-heat__legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .lg-heat__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-small);
+    opacity: 0.8;
+  }
+  .lg-heat__stats b { font-weight: 500; }
+</style>

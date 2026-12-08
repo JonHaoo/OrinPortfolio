@@ -1,0 +1,200 @@
+/* ============================================================
+   LEDGER CHROME — 顶栏 + 章节尺
+   ------------------------------------------------------------
+   与首页同一套语言，但不用 mix-blend-mode：
+   账本只有一种纸色，反色没有意义。
+   ============================================================ */
+
+.lc-top {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  padding: clamp(14px, 1.8vw, 22px) var(--d-margin);
+  background: color-mix(in srgb, var(--d-day) 90%, transparent);
+  backdrop-filter: blur(12px) saturate(1.05);
+  border-bottom: 1px solid color-mix(in srgb, var(--d-ink-on-day) 18%, transparent);
+}
+
+.lc-brand {
+  font-family: var(--d-font-serif);
+  font-size: 17px;
+  letter-spacing: 0.16em;
+}
+
+.lc-nav {
+  display: flex;
+  gap: clamp(12px, 1.8vw, 26px);
+  margin-left: auto;
+  font-family: var(--d-font-cjk-serif);
+  font-size: 14px;
+}
+.lc-nav__link {
+  position: relative;
+  padding-block: 4px;
+  opacity: 0.66;
+  transition: opacity var(--d-dur-micro) var(--d-ease-io);
+}
+.lc-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--d-dur-ui) var(--d-ease-out);
+}
+.lc-nav__link:hover,
+.lc-nav__link[aria-current='page'] { opacity: 1; }
+.lc-nav__link:hover::after,
+.lc-nav__link[aria-current='page']::after { transform: scaleX(1); }
+
+/* 快照日期：这一页唯一的时间点，写在导航里而不是藏在页脚 */
+/* ---------- 右侧章节尺 ---------- */
+.lc-rail {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: clamp(12px, 2vw, 30px);
+  z-index: 50;
+  width: clamp(34px, 3.6vw, 56px);
+}
+
+.lc-rail__track {
+  position: absolute;
+  top: clamp(88px, 12vh, 124px);
+  bottom: clamp(40px, 6vh, 64px);
+  right: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.lc-rail__track i {
+  display: block;
+  margin-left: auto;
+  width: 42%;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.34;
+}
+
+.lc-rail__hand {
+  position: absolute;
+  top: clamp(88px, 12vh, 124px);
+  bottom: clamp(40px, 6vh, 64px);
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  --p: 0;
+}
+.lc-rail__hand::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  right: 0;
+  top: calc(var(--p) * 100%);
+  height: 1px;
+  background: currentColor;
+  transform: translateY(-0.5px);
+}
+.lc-rail__hand::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: calc(var(--p) * 100%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--d-lamp);
+  transform: translateY(-50%);
+  box-shadow: 0 0 14px 3px color-mix(in srgb, var(--d-lamp) 70%, transparent);
+}
+
+.lc-rail__marks {
+  position: absolute;
+  top: clamp(88px, 12vh, 124px);
+  bottom: clamp(40px, 6vh, 64px);
+  left: 0;
+  right: 0;
+}
+.lc-rail__mark {
+  position: absolute;
+  right: 0;
+  /* 5 个章节均分整条尺 */
+  top: calc((var(--i) / 4) * 100%);
+  transform: translateY(-50%);
+}
+.lc-rail__mark button {
+  display: grid;
+  gap: 2px;
+  justify-items: end;
+  padding: 6px 4px;
+  opacity: 0.4;
+  transition: opacity var(--d-dur-micro) var(--d-ease-io);
+}
+.lc-rail__mark button:hover,
+.lc-rail__mark[aria-current='true'] button { opacity: 1; }
+.lc-rail__no {
+  font-family: var(--d-font-data);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+.lc-rail__zh {
+  font-family: var(--d-font-cjk-serif);
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ---------- 窄屏：底部进度条 ---------- */
+.lc-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  height: 2px;
+  background: color-mix(in srgb, var(--d-ink-on-day) 14%, transparent);
+  display: none;
+  pointer-events: none;
+}
+.lc-bar span {
+  display: block;
+  height: 100%;
+  background: var(--d-lamp);
+  transform-origin: left;
+  --p: 0;
+  transform: scaleX(var(--p));
+}
+
+/* 章节尺在窄屏隐藏，正文不需要让边 */
+@media (max-width: 1023px) {
+  .lc-rail { display: none; }
+}
+@media (max-width: 767px) {
+  .lc-bar { display: block; }
+  .lc-nav { gap: 12px; font-size: 13px; }
+  .lc-brand { font-size: 15px; }
+}
+@media (max-width: 520px) {
+  .lc-top { gap: 10px; padding-inline: 16px; }
+  .lc-nav {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-block: 4px;
+  }
+  .lc-nav::-webkit-scrollbar { display: none; }
+  .lc-nav__link { flex: none; }
+}
+
+/* 桌面端正文让出章节尺的宽度 */
+@media (min-width: 1024px) {
+  .lg-wrap { padding-right: calc(var(--d-margin) + clamp(34px, 3.6vw, 56px) + 18px); }
+}

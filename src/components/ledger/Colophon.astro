@@ -1,0 +1,35 @@
+---
+// 尾声 —— 只留返回入口
+// ------------------------------------------------------------
+// 原本这里有一整节「这份账本的口径」（数据来源 / 统计截至 / 分类口径 / 如何更新），
+// 全是解释性小字：数据从哪来是维护者的事，不是访客的事。已删除。
+import { COLOPHON, BASE_URL } from '../../data/ledger';
+---
+
+<section class="lg-chapter lg-colophon" id="colophon">
+  <div class="lg-wrap">
+    <a class="lg-colophon__back" href={BASE_URL}>
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M17 10H3M3 10L9 4M3 10L9 16" stroke="currentColor"
+          stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      {COLOPHON.back}
+    </a>
+  </div>
+</section>
+
+<style>
+  .lg-colophon__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--d-lamp);
+    font-size: var(--d-fs-small);
+    letter-spacing: 0.06em;
+    transition: color var(--d-dur-micro) var(--d-ease-io);
+  }
+  .lg-colophon__back:hover { color: var(--d-lamp-deep); }
+  .lg-colophon__back svg { transition: transform var(--d-dur-micro) var(--d-ease-out); }
+  .lg-colophon__back:hover svg { transform: translateX(-3px); }
+</style>

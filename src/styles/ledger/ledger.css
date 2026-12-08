@@ -1,0 +1,314 @@
+/* ============================================================
+   LEDGER — 《阅读账本》样式
+   ------------------------------------------------------------
+   沿用首页 --d- tokens，但把"时间"换成"账目"：
+   首页是流动的天色，这一页是静止的纸。
+
+   三条纪律：
+   1. 数字是主体。所有装饰都退到让位给读数。
+   2. 口径必须写在数字旁边——"截至 2026-12-06"这类信息不能藏。
+   3. 不用阴影、不用荧光块。层次靠发丝线、字重、字距。
+   ============================================================ */
+
+.lg-body {
+  background: var(--d-day);
+  color: var(--d-ink-on-day);
+  /* 账本是纸：极轻的颗粒，避免大面积纯色显得"数码" */
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(21, 20, 15, 0.035) 1px,
+    transparent 0
+  );
+  background-size: 4px 4px;
+}
+
+/* ---------- 版心 ---------- */
+.lg-wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: var(--d-margin);
+}
+
+/* ---------- 章节 ---------- */
+.lg-chapter {
+  padding-block: clamp(72px, 9vw, 132px);
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+}
+.lg-chapter:first-child { border-top: 0; }
+
+.lg-head {
+  display: grid;
+  gap: clamp(12px, 1.4vw, 18px);
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+
+/* 章节编号：账本的"科目" */
+.lg-no {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--d-font-data);
+  font-size: var(--d-fs-micro);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.62;
+}
+.lg-no b {
+  font-weight: 500;
+  color: var(--d-lamp-deep);
+  opacity: 1;
+}
+
+.lg-title {
+  font-family: var(--d-font-cjk-serif);
+  font-weight: 600;
+  font-size: clamp(30px, 4.2vw, 64px);
+  line-height: 1.1;
+  letter-spacing: -0.016em;
+  text-wrap: balance;
+}
+
+.lg-kicker {
+  max-width: 46ch;
+  font-size: var(--d-fs-lead);
+  line-height: 1.72;
+  opacity: 0.82;
+}
+
+/* ---------- 区块 ---------- */
+.lg-block { margin-top: clamp(48px, 6vw, 84px); }
+.lg-block:first-of-type { margin-top: 0; }
+
+.lg-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+  padding-bottom: 12px;
+  margin-bottom: clamp(18px, 2.2vw, 28px);
+  border-bottom: 1px solid currentColor;
+  font-family: var(--d-font-cjk-serif);
+  font-weight: 600;
+  font-size: clamp(17px, 1.6vw, 21px);
+}
+.lg-sub-note {
+  font-family: var(--d-font-data);
+  font-weight: 400;
+  font-size: var(--d-fs-small);
+  opacity: 0.66;
+}
+
+/* ---------- 读数 ---------- */
+.lg-num {
+  font-family: var(--d-font-serif);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 0.94;
+}
+.lg-unit {
+  font-family: var(--d-font-cjk-serif);
+  font-size: var(--d-fs-small);
+  letter-spacing: 0;
+  opacity: 0.62;
+  /* 单位不能被数字挤成竖排：单位是"小时"两个字，不是一个字 */
+  white-space: nowrap;
+  flex: none;
+}
+.lg-label {
+  font-family: var(--d-font-data);
+  font-size: var(--d-fs-micro);
+  letter-spacing: 0.16em;
+  opacity: 0.6;
+}
+
+/* ---------- 图表通用：柱 ---------- */
+.lg-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(3px, 0.6vw, 10px);
+  padding-top: 26px;
+  border-bottom: 1px solid currentColor;
+}
+.lg-bar {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+}
+.lg-bar__val {
+  font-family: var(--d-font-data);
+  font-size: var(--d-fs-micro);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.66;
+  white-space: nowrap;
+}
+.lg-bar__fill {
+  width: 100%;
+  background: color-mix(in srgb, currentColor 42%, transparent);
+  transition: background-color var(--d-dur-micro) var(--d-ease-io);
+}
+.lg-bar__lab {
+  font-family: var(--d-font-data);
+  font-size: var(--d-fs-micro);
+  opacity: 0.5;
+  height: 1.3em;
+}
+/* 峰值 = 灯色。全页只有"最"用灯色。 */
+.lg-bar.is-peak .lg-bar__fill { background: var(--d-lamp); }
+.lg-bar.is-peak .lg-bar__val { opacity: 1; }
+/* 尚未到来：只有一根发丝线 */
+.lg-bar.is-future .lg-bar__fill {
+  height: 1px !important;
+  background: color-mix(in srgb, currentColor 30%, transparent);
+}
+.lg-bar.is-future .lg-bar__val { opacity: 0.3; }
+/* 零值 */
+.lg-bar.is-zero .lg-bar__fill {
+  height: 1px !important;
+  background: color-mix(in srgb, currentColor 24%, transparent);
+}
+
+/* 柱高由内联 --v（0–1）驱动 */
+.lg-bar__fill { height: calc(max(var(--v, 0), 0.012) * 100%); }
+
+/* ---------- 图表通用：横条 ---------- */
+.lg-rows {
+  border-top: 1px solid currentColor;
+}
+.lg-row {
+  display: grid;
+  gap: clamp(10px, 1.4vw, 20px);
+  align-items: center;
+  padding-block: clamp(9px, 1vw, 13px);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+.lg-row__name {
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lg-row__track {
+  height: 9px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+.lg-row__fill {
+  display: block;
+  height: 100%;
+  background: color-mix(in srgb, currentColor 62%, transparent);
+}
+.lg-row__val {
+  font-family: var(--d-font-data);
+  font-size: var(--d-fs-small);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ---------- 手风琴（details）----------
+   原生可用：无 JS 也能展开，键盘可访问。 */
+.lg-acc {
+  border-top: 1px solid currentColor;
+}
+.lg-acc__item {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+.lg-acc__summary {
+  display: grid;
+  gap: clamp(10px, 1.4vw, 20px);
+  align-items: center;
+  padding-block: clamp(11px, 1.2vw, 15px);
+  cursor: pointer;
+  list-style: none;
+  transition: opacity var(--d-dur-micro) var(--d-ease-io);
+}
+.lg-acc__summary::-webkit-details-marker { display: none; }
+.lg-acc__summary:hover { opacity: 0.72; }
+.lg-acc__plus {
+  width: 11px;
+  height: 11px;
+  position: relative;
+  justify-self: end;
+  opacity: 0.6;
+}
+.lg-acc__plus::before,
+.lg-acc__plus::after {
+  content: '';
+  position: absolute;
+  background: currentColor;
+}
+.lg-acc__plus::before { left: 0; right: 0; top: 5px; height: 1px; }
+.lg-acc__plus::after {
+  top: 0; bottom: 0; left: 5px; width: 1px;
+  transition: transform var(--d-dur-ui) var(--d-ease-out);
+}
+.lg-acc__item[open] .lg-acc__plus::after { transform: scaleY(0); }
+.lg-acc__panel {
+  padding: 4px 0 clamp(16px, 1.8vw, 22px);
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.76;
+  opacity: 0.86;
+}
+
+/* ---------- Tooltip ---------- */
+.lg-tip {
+  position: fixed;
+  z-index: 200;
+  left: 0;
+  top: 0;
+  max-width: 280px;
+  padding: 8px 11px;
+  background: var(--d-ink-on-day);
+  color: var(--d-day);
+  font-family: var(--d-font-data);
+  font-size: 12.5px;
+  line-height: 1.5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms var(--d-ease-io);
+}
+.lg-tip.is-on { opacity: 1; }
+.lg-tip b { font-weight: 700; }
+
+/* ---------- 回到顶部 ---------- */
+.lg-totop {
+  position: fixed;
+  right: clamp(16px, 2.4vw, 32px);
+  bottom: clamp(16px, 2.4vw, 32px);
+  z-index: 90;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--d-day) 88%, transparent);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity var(--d-dur-ui) var(--d-ease-io),
+              transform var(--d-dur-ui) var(--d-ease-out);
+}
+.lg-totop.is-on { opacity: 1; pointer-events: auto; transform: none; }
+.lg-totop:hover { background: var(--d-ink-on-day); color: var(--d-day); }
+
+/* ---------- 滚动揭示 ---------- */
+html.d-motion .lg-rise {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  will-change: transform, opacity;
+}
+
+@media (max-width: 767px) {
+  .lg-chapter { padding-block: 64px; }
+}

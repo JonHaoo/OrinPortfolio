@@ -119,9 +119,9 @@ const decisions: Record<string, string[]> = {
   .mk__line { display: block; }
   .mk__line--2 {
     font-style: italic;
-    opacity: 0.82;
+    color: color-mix(in srgb, currentColor 88%, transparent);
   }
-  .mk__lead { opacity: 0.82; }
+  .mk__lead { color: color-mix(in srgb, currentColor 88%, transparent); }
 
   .mk__item {
     display: grid;
@@ -149,7 +149,7 @@ const decisions: Record<string, string[]> = {
   .mk__num { color: var(--d-lamp-deep); }
   body[data-phase='night'] .mk__num,
   body[data-phase='dusk'] .mk__num { color: var(--d-lamp); }
-  .mk__type { opacity: 0.6; }
+  .mk__type { color: color-mix(in srgb, currentColor 78%, transparent); }
 
   .mk__name {
     margin-top: 14px;
@@ -163,7 +163,7 @@ const decisions: Record<string, string[]> = {
   .mk__name a:hover { opacity: 0.72; }
   .mk__accent {
     font-weight: 400;
-    opacity: 0.62;
+    color: color-mix(in srgb, currentColor 78%, transparent);
   }
 
   .mk__lead-item {
@@ -171,7 +171,7 @@ const decisions: Record<string, string[]> = {
     max-width: 44ch;
     font-size: 15.5px;
     line-height: 1.82;
-    opacity: 0.88;
+    color: color-mix(in srgb, currentColor 90%, transparent);
   }
 
   /* 关键决策：这是案例里最有信息量的部分，用左边线把它拎出来 */
@@ -185,7 +185,7 @@ const decisions: Record<string, string[]> = {
     font-family: var(--d-font-data);
     font-size: var(--d-fs-micro);
     letter-spacing: 0.18em;
-    opacity: 0.55;
+    color: color-mix(in srgb, currentColor 74%, transparent);
     margin-bottom: 8px;
   }
   .mk__decisions ul { display: grid; gap: 8px; }
@@ -193,7 +193,7 @@ const decisions: Record<string, string[]> = {
     max-width: 46ch;
     font-size: 14px;
     line-height: 1.76;
-    opacity: 0.78;
+    color: color-mix(in srgb, currentColor 84%, transparent);
   }
 
   .mk__tags { margin-top: 20px; }
@@ -216,7 +216,7 @@ const decisions: Record<string, string[]> = {
   .mk__closing {
     margin-top: clamp(56px, 8vw, 112px);
     max-width: min(100%, 760px);
-    opacity: 0.9;
+    color: color-mix(in srgb, currentColor 92%, transparent);
   }
 
   @media (max-width: 1023px) {

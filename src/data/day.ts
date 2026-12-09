@@ -8,6 +8,7 @@
 //   · 姓名与联系方式沿用站内既有真实信息
 // 页面按"一天 24 小时"推进：每个 beat 有自己的钟点。
 // ============================================================
+import { WEREAD } from './reading';
 
 /** 一天的八个节拍。hour 同时驱动天空、时刻尺与粒子形态。 */
 export interface Beat {
@@ -34,7 +35,7 @@ export const BEATS: Beat[] = [
 export const PROLOGUE = {
   headline: ['Curious about the world.', 'Still figuring things out.'],
   lead:
-    '我不知道的事情比知道的多。所以这里放的不是结论，是过程的存档：正在读的书、正在拆的问题、正在做的东西，还有那些试过之后被证伪的想法。',
+    '当 AI 可以回答几乎所有问题，执行就不再稀缺；定义问题、划定边界、判断什么值得做才是。而这里记录的，是一个人怎么在技术变化里持续找到位置。',
 };
 
 // ---------- 03:00 想 ----------
@@ -274,4 +275,50 @@ export const NAV = [
   { label: '读', href: '#reading' },
   { label: '问', href: '#questions' },
   { label: '联', href: '#contact' },
+];
+
+/**
+ * 沉淀下来的文档。
+ * 旧版它们和章节锚点混在页脚同一行 14px 文字里，几乎看不见。
+ * 这里给每个文档一句说明——入口要让人知道点进去是什么，才值得被点。
+ */
+export interface DocLink {
+  no: string;
+  label: string;
+  href: string;
+  desc: string;
+}
+
+export const DOCS: DocLink[] = [
+  {
+    no: '01',
+    label: '阅读账本',
+    href: 'reading/',
+    // 数字从数据源读，不手写：数据更新后这句自动同步
+    desc: `八年、${WEREAD.totals.hours} 小时、${WEREAD.totals.notes} 条笔记的完整凭证`,
+  },
+  {
+    no: '02',
+    label: '研发 SOP',
+    href: 'workflow/',
+    desc: '把「AI 写代码」变成一条可验证的研发流程',
+  },
+  {
+    no: '03',
+    label: '设计 SOP',
+    href: 'design-sop/',
+    desc: '视觉、体验、动效三维独立决策，每个结论都要有证据',
+  },
+  {
+    no: '04',
+    label: '短剧 SOP',
+    href: 'drama-sop/',
+    desc: 'AI 短剧与漫剧的执行级工序、门槛与清单',
+  },
+  {
+    no: '05',
+    label: '提示词库',
+    href: 'prompts/',
+    desc: '日常高频复用的 Prompt，按六类整理，一键复制',
+  },
 ];

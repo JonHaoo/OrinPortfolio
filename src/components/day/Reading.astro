@@ -184,7 +184,8 @@ const yStats = [
     font-size: var(--d-fs-display);
     max-width: min(100%, 1000px);
   }
-  .rd__lead { opacity: 0.82; }
+  /* 不用 opacity：它会让文字透出背景，在深色时段被染灰 */
+  .rd__lead { color: color-mix(in srgb, currentColor 88%, transparent); }
 
   /* ---------- 总账 ---------- */
   .rd__stats {
@@ -198,7 +199,7 @@ const yStats = [
     font-family: var(--d-font-data);
     font-size: var(--d-fs-micro);
     letter-spacing: 0.16em;
-    opacity: 0.6;
+    color: color-mix(in srgb, currentColor 76%, transparent);
   }
   .rd__stat dd {
     margin-top: 10px;
@@ -218,7 +219,7 @@ const yStats = [
     font-style: normal;
     font-family: var(--d-font-cjk-serif);
     font-size: var(--d-fs-small);
-    opacity: 0.62;
+    color: color-mix(in srgb, currentColor 78%, transparent);
   }
 
   /* ---------- 小节头 ---------- */
@@ -238,7 +239,7 @@ const yStats = [
   .rd__year-meta {
     font-family: var(--d-font-data);
     font-size: var(--d-fs-small);
-    opacity: 0.66;
+    color: color-mix(in srgb, currentColor 80%, transparent);
   }
 
   /* ---------- 逐日热力 ---------- */
@@ -311,7 +312,7 @@ const yStats = [
     font-style: normal;
     font-family: var(--d-font-data);
     font-size: var(--d-fs-micro);
-    opacity: 0.5;
+    color: color-mix(in srgb, currentColor 82%, transparent);
     height: 1.2em;
     text-align: center;
   }
@@ -355,7 +356,8 @@ const yStats = [
   .rd__book-author {
     font-family: var(--d-font-data);
     font-size: 11px;
-    opacity: 0.55;
+    /* 11px 是全页最小字号，dusk 段底色深：给到 86% 才够 4.5:1 */
+    color: color-mix(in srgb, currentColor 86%, transparent);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

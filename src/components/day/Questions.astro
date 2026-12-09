@@ -63,7 +63,7 @@ import { QUESTIONS } from '../../data/day';
     font-size: var(--d-fs-display);
     max-width: min(100%, 1040px);
   }
-  .qs__lead { opacity: 0.82; }
+  .qs__lead { color: color-mix(in srgb, currentColor 88%, transparent); }
 
   /* ---------- 六个实验 ---------- */
   .qs__list {
@@ -84,7 +84,7 @@ import { QUESTIONS } from '../../data/day';
     font-family: var(--d-font-data);
     font-size: var(--d-fs-micro);
     letter-spacing: 0.16em;
-    opacity: 0.5;
+    color: color-mix(in srgb, currentColor 72%, transparent);
     padding-top: 6px;
   }
 
@@ -100,7 +100,7 @@ import { QUESTIONS } from '../../data/day';
     max-width: 44ch;
     font-size: 14.5px;
     line-height: 1.78;
-    opacity: 0.82;
+    color: color-mix(in srgb, currentColor 88%, transparent);
   }
   .qs__tag {
     display: block;
@@ -109,7 +109,7 @@ import { QUESTIONS } from '../../data/day';
     font-size: var(--d-fs-micro);
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    opacity: 0.5;
+    color: color-mix(in srgb, currentColor 72%, transparent);
   }
 
   /* ---------- 正在想的 ---------- */
@@ -137,7 +137,7 @@ import { QUESTIONS } from '../../data/day';
     font-size: var(--d-fs-micro);
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    opacity: 0.55;
+    color: color-mix(in srgb, currentColor 74%, transparent);
   }
   /* 问题本身用衬线放大：它是内容，不是标签 */
   .qs__note-q {
@@ -154,13 +154,13 @@ import { QUESTIONS } from '../../data/day';
     max-width: 40ch;
     font-size: 14px;
     line-height: 1.76;
-    opacity: 0.74;
+    color: color-mix(in srgb, currentColor 84%, transparent);
   }
 
   .qs__closing {
     margin-top: clamp(64px, 9vw, 120px);
     max-width: min(100%, 760px);
-    opacity: 0.9;
+    color: color-mix(in srgb, currentColor 92%, transparent);
   }
 
   @media (max-width: 900px) {

@@ -51,14 +51,14 @@ import { PROLOGUE } from '../../data/day';
   /* 第二行是"还没搞清楚"：斜体 + 略淡，让它在视觉上退半步 */
   .pg__line--2 {
     font-style: italic;
-    opacity: 0.82;
+    color: color-mix(in srgb, currentColor 88%, transparent);
   }
 
   .pg__lead {
     font-size: var(--d-fs-lead);
     line-height: 1.78;
     max-width: 40ch;
-    opacity: 0.86;
+    color: color-mix(in srgb, currentColor 90%, transparent);
   }
 
   @media (max-width: 767px) {

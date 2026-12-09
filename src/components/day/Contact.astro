@@ -5,7 +5,7 @@
 // 这一版合成一个收尾：一天走到 23:00，粒子收成一盏灯。
 // 顺序是：我是谁 → 我信什么 → 怎么找到我。
 // 邮箱做成全页最大的一个可点击的东西——它是这一天的终点。
-import { CONTACT, CODA, NAV } from '../../data/day';
+import { CONTACT, CODA, NAV, DOCS } from '../../data/day';
 
 const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
@@ -61,17 +61,41 @@ const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
       </ul>
     </div>
 
+    <!-- 沉淀下来的文档：独立成区，每个入口带一句说明。
+         旧版它们和章节锚点混在同一行小字里，几乎没人看得见。 -->
+    <section class="ct__docs" aria-labelledby="ct-docs-title">
+      <header class="ct__docs-head" data-rise>
+        <h3 class="ct__docs-title" id="ct-docs-title">沉淀下来的东西</h3>
+        <p class="ct__docs-sub">五份文档，都还在用，也还在改</p>
+      </header>
+
+      <ul class="ct__docs-list">
+        {DOCS.map((d) => (
+          <li class="ct__doc" data-rise>
+            <a class="ct__doc-link" href={`${BASE_URL}${d.href}`}>
+              <span class="ct__doc-no">{d.no}</span>
+              <span class="ct__doc-main">
+                <span class="ct__doc-label">{d.label}</span>
+                <span class="ct__doc-desc">{d.desc}</span>
+              </span>
+              <svg class="ct__doc-arrow" width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
     <footer class="ct__foot">
       <p class="ct__tagline d-quote" data-rise>{CODA.tagline}</p>
-      <nav class="ct__nav" aria-label="页脚导航">
-        {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
-        <a href={`${BASE_URL}reading/`}>阅读档案</a>
-        <a href={`${BASE_URL}workflow/`}>研发 SOP</a>
-        <a href={`${BASE_URL}design-sop/`}>设计 SOP</a>
-        <a href={`${BASE_URL}drama-sop/`}>短剧 SOP</a>
-        <a href={`${BASE_URL}prompts/`}>提示词库</a>
-      </nav>
-      <p class="ct__copy">© {new Date().getFullYear()} Orin · {CODA.copyright}</p>
+      <div class="ct__foot-row">
+        <nav class="ct__nav" aria-label="章节导航">
+          {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
+        </nav>
+        <p class="ct__copy">© {new Date().getFullYear()} Orin · {CODA.copyright}</p>
+      </div>
     </footer>
   </div>
 </section>
@@ -100,7 +124,7 @@ const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
     max-width: 50ch;
     font-size: 16px;
     line-height: 1.86;
-    opacity: 0.88;
+    color: color-mix(in srgb, currentColor 90%, transparent);
   }
   .ct__motto {
     margin-top: clamp(22px, 2.8vw, 34px);
@@ -125,7 +149,7 @@ const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
     font-family: var(--d-font-cjk-serif);
     font-size: 14.5px;
     line-height: 1.78;
-    opacity: 0.72;
+    color: color-mix(in srgb, currentColor 82%, transparent);
     max-width: 38ch;
   }
 
@@ -143,7 +167,7 @@ const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
     max-width: 44ch;
     font-size: var(--d-fs-lead);
     line-height: 1.74;
-    opacity: 0.84;
+    color: color-mix(in srgb, currentColor 88%, transparent);
   }
 
   /* 邮箱：全页最大的可点击物。灯色下划线从左长出来 */
@@ -181,14 +205,94 @@ const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
   .ct__plain {
     font-family: var(--d-font-data);
     font-size: var(--d-fs-small);
-    opacity: 0.6;
+    color: color-mix(in srgb, currentColor 78%, transparent);
+  }
+
+  /* ---------- 文档入口 ----------
+     做成有编号、有标题、有说明的条目：让入口自己说清"点进去是什么"。
+     hover 靠灯色标题与箭头位移给反馈，不用 opacity（会透出背景发灰）。 */
+  .ct__docs {
+    margin-top: clamp(88px, 12vw, 168px);
+    padding-top: clamp(36px, 4.6vw, 60px);
+    border-top: 1px solid currentColor;
+  }
+
+  .ct__docs-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 24px;
+    margin-bottom: clamp(24px, 3vw, 40px);
+  }
+  .ct__docs-title {
+    font-family: var(--d-font-cjk-serif);
+    font-weight: 600;
+    font-size: clamp(20px, 2.2vw, 30px);
+    letter-spacing: -0.008em;
+  }
+  .ct__docs-sub {
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-small);
+    color: color-mix(in srgb, currentColor 78%, transparent);
+  }
+
+  .ct__docs-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(28px, 4vw, 64px);
+    border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  }
+
+  .ct__doc { border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+
+  .ct__doc-link {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 16px;
+    gap: clamp(10px, 1.4vw, 18px);
+    align-items: center;
+    padding-block: clamp(18px, 2.2vw, 26px);
+  }
+
+  .ct__doc-no {
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-micro);
+    letter-spacing: 0.14em;
+    color: color-mix(in srgb, currentColor 74%, transparent);
+    transition: color var(--d-dur-micro) var(--d-ease-io);
+  }
+  .ct__doc-link:hover .ct__doc-no { color: var(--d-lamp); }
+
+  .ct__doc-main { display: grid; gap: 5px; min-width: 0; }
+  .ct__doc-label {
+    font-family: var(--d-font-cjk-serif);
+    font-weight: 600;
+    font-size: clamp(17px, 1.7vw, 22px);
+    letter-spacing: -0.004em;
+    transition: color var(--d-dur-micro) var(--d-ease-io);
+  }
+  .ct__doc-link:hover .ct__doc-label { color: var(--d-lamp); }
+  .ct__doc-desc {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: color-mix(in srgb, currentColor 82%, transparent);
+  }
+
+  .ct__doc-arrow {
+    opacity: 0.55;
+    transition: opacity var(--d-dur-micro) var(--d-ease-io),
+                transform var(--d-dur-micro) var(--d-ease-out);
+  }
+  .ct__doc-link:hover .ct__doc-arrow {
+    opacity: 1;
+    transform: translate(3px, -3px);
   }
 
   /* ---------- 页脚 ---------- */
   .ct__foot {
-    margin-top: clamp(88px, 12vw, 168px);
+    margin-top: clamp(56px, 7vw, 96px);
     padding-top: clamp(28px, 3.6vw, 44px);
-    border-top: 1px solid currentColor;
+    border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
     display: grid;
     gap: clamp(20px, 2.6vw, 32px);
   }
@@ -196,23 +300,38 @@ const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
     font-size: clamp(18px, 1.9vw, 26px);
     max-width: min(100%, 820px);
   }
+
+  /* 章节锚点与版权并排：它们是页脚的事，不是入口 */
+  .ct__foot-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px 32px;
+  }
   .ct__nav {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 22px;
-    font-size: var(--d-fs-small);
-    opacity: 0.72;
+    font-family: var(--d-font-data);
+    font-size: var(--d-fs-micro);
+    letter-spacing: 0.14em;
+    color: color-mix(in srgb, currentColor 76%, transparent);
   }
-  .ct__nav a { transition: opacity var(--d-dur-micro) var(--d-ease-io); }
-  .ct__nav a:hover { opacity: 1; }
+  .ct__nav a { transition: color var(--d-dur-micro) var(--d-ease-io); }
+  .ct__nav a:hover { color: var(--d-lamp); }
   .ct__copy {
     font-family: var(--d-font-data);
     font-size: var(--d-fs-micro);
     letter-spacing: 0.06em;
-    opacity: 0.5;
+    color: color-mix(in srgb, currentColor 72%, transparent);
   }
 
   @media (max-width: 900px) {
     .ct__body { grid-template-columns: 1fr; }
+    .ct__docs-list { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .ct__doc-link { grid-template-columns: 30px minmax(0, 1fr) 14px; }
   }
 </style>
